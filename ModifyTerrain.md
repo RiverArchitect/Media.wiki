@@ -1,4 +1,3 @@
-\newpage
 Modification of terrain (terraforming) assessment {#part:mt}
 =================================================
 
