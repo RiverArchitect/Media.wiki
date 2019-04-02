@@ -1,7 +1,7 @@
 Feature lifespan and design assessment {#part:lf}
 ======================================
 
-# Introduction to lifespan and design mapping {#sec:lfintro}
+## Introduction to lifespan and design mapping {#sec:lfintro}
 
 Survival thresholds applied to a sequence of habitat enhancement
 features, can be spatially compared with hydraulic and sediment data as
