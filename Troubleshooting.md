@@ -6,7 +6,7 @@ Error messages and Troubleshooting {#part:troub}
 Most errors occur when the wrong python interpreter is used or when
 rasters or layouts have bad formats or when the information stated in
 the input file (see
-Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
 reference="sec:inpfile"}) is erroneous. The package writes process
 errors and descriptions to logfiles. When the GUI encounters problems,
 it directly provides causes and remedies in pop-up infoboxes. The common
@@ -16,13 +16,13 @@ descriptions of causes and remedies. Most error messages are written to
 the logfiles, but some exception errors are only printed to the terminal
 because they occur before logging could even be started. Such non-logged
 `ExceptionErrors` are listed at the bottom of
-Sec. [1.1](#sec:errors){reference-type="ref" reference="sec:errors"}.
+Sec. [1.1](#sec:errors){reference-type="ref" reference="sec:errors"}.
 Some non-identifiable errors raised by the `arcpy` package disappear
 after rebooting the system.
 
 ## Error messages {#sec:errors}
 
--   **`ERROR 000641: Too few records for analysis.`**\
+-   **`ERROR 000641: Too few records for analysis.`**
 
     -   This `arcpy` error message occurs here when tries to compute the
         area of an empty shapefile.
@@ -30,23 +30,20 @@ after rebooting the system.
     -   If this error occurs within the calculation of AUA (annually
         usable habitat area) calculations, it may be ignored because
         some discharges do not provide any usable habitat area for a
-        target fish species within a defined project area.\
+        target fish species within a defined project area.
         Otherwise, trace back files and check the shapefile
-        consistency.\
+        consistency.
 
 -   **`ERROR 999998: Unexpected Error.`**\
-    This is an operating system error and it can indicate different
-    error conditions, i.e., the real reasons may have various error
-    sources. Some of the most probable causes are:
+    This is an operating system error and it can indicate different error conditions, i.e., the real reasons may have various error sources. Some of the most probable causes are:
 
     -   Usage of the wrong python interpreter
-
-    -   -- Make sure to use the `ArcGISx64XX.X` python interpreter (64
-        bit).\
-        -- Make sure that all input rasters are in *(Esri) Grid* format
-        and well placed in the folder
-        `LifespanDe sign/Input/condition/`.\
-        -- Rebooting the system can help in some cases.\
+    -   Make sure to use the `ArcGISx64XX.X` python interpreter (64
+        bit).
+    -   Make sure that all input rasters are in *(Esri) GRID* format
+        and well placed in the folder  `01_Conditions/condition`.
+    -   Ensure that GRID raster file names are have no more than 13 characters and that the rasters are `arcpy.sa.FLOAT()`s.
+    -   Finally, rebooting the system can help in some cases.
 
 -   **`ERROR: .cache folder in use.`**
 
@@ -54,9 +51,8 @@ after rebooting the system.
         and the output is probably affected.
 
     -   Close the software that blocks `.cache`, including
-        `explorer.exe`, other instances of `python` or `ArcGIS` and
-        rerun the code. Also re-logging may be required if the folder
-        cannot be unlocked.\
+        `explorer.exe`, other instances of `python` or `ArcGIS` and rerun the code. Also re-logging may be required if the folder
+        cannot be unlocked.
 
 -   **`ERROR: .cache folder will be removed by package controls.`**
 
@@ -67,7 +63,7 @@ after rebooting the system.
     -   Close the software that blocks `.cache`, including
         `explorer.exe`, other instances of *Python* or *ArcGIS* and
         rerun the code. Also re-logging may be required if the folder
-        cannot be unlocked.\
+        cannot be unlocked.
 
 -   **`ERROR: (arcpy) in PAR.`**
 
@@ -88,27 +84,27 @@ after rebooting the system.
     -   Trace back the error message in brackets. If a results raster
         could not be saved, it means that the analyzed feature has no
         application, i.e., the results raster is empty, and therefore,
-        it cannot be saved.\
+        it cannot be saved.
 
 -   **`ERROR: Area calculation failed.`**
 
     -   Raised by of *HabitatEvaluation*'s class in
         `HabitatEvaluation/cHSI.py` when it could not calculate the
         usable habitat area (see
-        Sec. [\[sec:heauamethods\]](#sec:heauamethods){reference-type="ref"
+        Sec. [\[sec:heauamethods\]](#sec:heauamethods){reference-type="ref"
         reference="sec:heauamethods"}).
 
-    -   -- Ensure that the AUA threshold has a meaningful value between
+    -   Ensure that the AUA threshold has a meaningful value between
         0.0 and 1.0
-        (Sec. [\[sec:heintro\]](#sec:heintro){reference-type="ref"
-        reference="sec:heintro"}).\
-        -- Ensure that neither the directory `HabitatEvaluation/.cache/`
+        (Sec. [\[sec:heintro\]](#sec:heintro){reference-type="ref"
+        reference="sec:heintro"}).
+    -   Ensure that neither the directory `HabitatEvaluation/.cache/`
         nor the directory `HabitatEvalu ation/AUA/` or their contents
-        are in use by other program.\
-        -- Review the input settings according to
-        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
-        reference="sec:hequick"}.\
-        -- Follow up earlier error messages.\
+        are in use by other program.
+    -   Review the input settings according to
+        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
+        reference="sec:hequick"}.
+    -   Follow up earlier error messages.
 
 -   **`ERROR: Bad assignment of x/y values in coordinate input file.`**
 
@@ -120,8 +116,8 @@ after rebooting the system.
     -   Ensure that the coordinate definitions in `mapping.inp`
         (`LifespanDesign/.templates/` or `Act ionPlanner/.templates/`)
         correspond to the definitions in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
 
 -   **`ERROR: Bad call of map centre coordinates. Creating squared-x layouts.`**
 
@@ -130,19 +126,19 @@ after rebooting the system.
         `MaxLifespan/cReadActionInput.py` when `mapping.inp` has bad
         assignments of $x$-$y$ coordinates.
 
-    -   -- *LifespanDesign*: Ensure that the file `mapping.inp` exists
+    -   *LifespanDesign*: Ensure that the file `mapping.inp` exists
         in the directory `LifespanDesign/.templates/` corresponding to
         the definitions in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
-        -- *MaxLifespan*: Ensure that the file `mapping.inp` exists in
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
+    -   *MaxLifespan*: Ensure that the file `mapping.inp` exists in
         the directory `MaxLifespan/.temp lates/` corresponding to the
         definitions in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
-        -- General: Replace `mapping.inp` with the original file and
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
+    -   General: Replace `mapping.inp` with the original file and
         re-apply modifications strictly following
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
         reference="sec:inpmaps"}.
 
 -   **`ERROR: Bad mapping input file.`**
@@ -161,9 +157,9 @@ after rebooting the system.
         boundaries to a raster and load it as .
 
     -   Verify that a the selected boundary shapefile
-        (Sec. [\[sec:hebound\]](#sec:hebound){reference-type="ref"
+        (Sec. [\[sec:hebound\]](#sec:hebound){reference-type="ref"
         reference="sec:hebound"}) has a valid rectangle and an `Id`
-        field value of `1` for that rectangle.\
+        field value of `1` for that rectangle.
 
 -   **`ERROR: Boundary shapefile provided but [...].`**
 
@@ -178,28 +174,28 @@ after rebooting the system.
     -   Raised by of *MaxLifespan*'s class in
         `MaxLifes span/cActionAssessment.py` when could not be executed.
 
-    -   -- The latest feature added to the internal best lifespan raster
+    -   The latest feature added to the internal best lifespan raster
         may contain inconsistent data. Manually load the last feature
         raster (the logfile tells the feature name) into *ArcMap* and
         trace back the error. If needed, re-run lifespan/design Raster
-        Maker.\
-        -- In the case that the error occurs already with the first
+        Maker.
+    -   In the case that the error occurs already with the first
         feature added, the *MaxLifespan*'s `zero` raster may be
         corrupted. The remedy described for the error message
         `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required`
-        can be used to manually re-create the `zero` raster.\
+        can be used to manually re-create the `zero` raster.
 
 -   **`ERROR: Calculation of volume from RASTER failed.`**
 
     -   The function of the class in `ModifyTerrain/cModify Terrain.py`
         raises this error when the command failed.
 
-    -   -- Ensure that an *ArcGIS* `3D` extension license is available.\
-        -- Ensure that manually modified (Customary Feature) raster DEMs
-        contain valid data.\
-        -- Ensure that the input directory of manually modified
+    -   Ensure that an *ArcGIS* `3D` extension license is available.
+    -   Ensure that manually modified (Customary Feature) raster DEMs
+        contain valid data.
+    -   Ensure that the input directory of manually modified
         (Customary Feature) raster DEMs is correct (default:
-        `ModifyTerrain/Input/DEM/condition/`).\
+        `ModifyTerrain/Input/DEM/condition/`).
 
 -   **`ERROR: Cannot find FEAT max. lifespan raster.`**
 
@@ -215,7 +211,7 @@ after rebooting the system.
         the defined input folder (default
         `MaxLifespan/Output/Rasters/condition/`) and that the names of
         the rasters contain the feature shortname, i.e., `grade` and/or
-        `widen`.\
+        `widen`.
 
 -   **`ERROR: Cannot find flow depth raster.`**
 
@@ -224,16 +220,16 @@ after rebooting the system.
         depth raster based on the name of a habitat suitability index
         (HSI) raster name.
 
-    -   -- Ensure that the flow depth raster names in
+    -   Ensure that the flow depth raster names in
         `RiverArchitect/01Conditions/condition/` strictly comply with
         the naming conventions described in
-        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
-        reference="sec:input"}.\
-        -- Ensure that the HSI rasters are stored in
+        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
+        reference="sec:input"}.
+    -   Ensure that the HSI rasters are stored in
         `.../HabitatEvaluation/HSI/condition/`, with the correct raster
         names including information about the discharge (see
-        Sec. [\[sec:heoutputhhsi\]](#sec:heoutputhhsi){reference-type="ref"
-        reference="sec:heoutputhhsi"}).\
+        Sec. [\[sec:heoutputhhsi\]](#sec:heoutputhhsi){reference-type="ref"
+        reference="sec:heoutputhhsi"}).
 
 -   **`ERROR: Cannot find modified DEM. Ensure that file names contain ’dem’.`**
 
@@ -246,7 +242,7 @@ after rebooting the system.
         input folder (default `ModifyTerrain/Input/DEM/condition/`) and
         that the names of the rasters contain the keyword `dem`, e.g., a
         valid raster name is `dem14mod`, or feature shortname, i.e.,
-        `cust`.\
+        `cust`.
 
 -   **`ERROR: Could not access Fish.xlsx (...).`**
 
@@ -257,7 +253,7 @@ after rebooting the system.
 
     -   Ensure that neither `HabitatEvaluation/.templates/Fish.xlsx` nor
         any file in `/HabitatEva luation/AUA/condition` is used by
-        another program.\
+        another program.
 
 -   **`ERROR: Could not add cover HSI.`**
 
@@ -266,8 +262,8 @@ after rebooting the system.
 
     -   Manually verify cover HSI rasters in `HabitatEvaluation / HSI/`
         and recompile cover HSI rasters if needed (see
-        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
-        reference="sec:hemakecovhsi"}).\
+        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
+        reference="sec:hemakecovhsi"}).
 
 -   **`ERROR: Could not append PDF page XX to map assembly.`**
 
@@ -276,17 +272,17 @@ after rebooting the system.
         `ModifyTerrain/cMapModifiedTerrain.py` raise this error when
         they failed to map the current page (extent).
 
-    -   -- *MaxLifespan*: Ensure that the definitions of
+    -   *MaxLifespan*: Ensure that the definitions of
         `MaxLifespan/.templates/mapping.inp` are correct, analog to the
         descriptions of the *LifespanDesign* module in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
-        -- *ModifyTerrain*: Also refer to error message
-        `ERROR: Could not create PDF`.\
-        -- General: Ensure that no other program accesses the
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
+    -   *ModifyTerrain*: Also refer to error message
+        `ERROR: Could not create PDF`.
+    -   General: Ensure that no other program accesses the
         `MaxLifespan/.cache/`, `ModifyTerrain/.cache/` or
         `MaxLifespan/Output/`, `ModifyTerrain/Output/` directories or
-        its contents.\
+        its contents.
 
 -   **`ERROR: Could not calculate CellStatistics (raster comparison).`**
 
@@ -297,8 +293,8 @@ after rebooting the system.
 
     -   Manually open the input rasters and ensure that they comply with
         the requirements stated in
-        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
-        reference="sec:input"}.\
+        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
+        reference="sec:input"}.
 
 -   **`ERROR: Could not create PDF`**
 
@@ -307,8 +303,8 @@ after rebooting the system.
         message when it failed.
 
     -   Ensure consistent layout template definitions according to
-        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
-        reference="sec:mtlyt"}.\
+        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
+        reference="sec:mtlyt"}.
 
 -   **`ERROR: Could not create Raster of the project area.`**
 
@@ -318,8 +314,8 @@ after rebooting the system.
         project extent.
 
     -   Ensure that the project was correctly delineated
-        (Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
-        reference="sec:pminp2"}).\
+        (Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
+        reference="sec:pminp2"}).
 
 -   **`ERROR: Could not crop raster to defined flow depth.`**
 
@@ -329,7 +325,7 @@ after rebooting the system.
 
     -   Ensure that the provided flow depth file (selected in the GUI)
         contains valid data and that `Fish.xlsx` contains a minimum flow
-        depth value for the selected fish species and lifestage.\
+        depth value for the selected fish species and lifestage.
 
 -   **`ERROR: Could not export PDF page no. XX`**
 
@@ -339,8 +335,8 @@ after rebooting the system.
 
     -   Ensure the definitions of `MaxLifespan/.templates/mapping.inp`
         analog to the descriptions of the *LifespanDesign* module in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
 
 -   **`ERROR: Could not find max. lifespan Rasters.`**
 
@@ -349,17 +345,17 @@ after rebooting the system.
         directory of max. lifespan rasters contains invalid or corrupted
         raster data.
 
-    -   -- Ensure the correct usage of variables and input definitions
-        (Sec. [\[sec:pmquick\]](#sec:pmquick){reference-type="ref"
-        reference="sec:pmquick"}).\
-        -- Ensure that max. lifespan Rasters were generated without
+    -   Ensure the correct usage of variables and input definitions
+        (Sec. [\[sec:pmquick\]](#sec:pmquick){reference-type="ref"
+        reference="sec:pmquick"}).
+    -   Ensure that max. lifespan Rasters were generated without
         errors; if necessary, visually control the consistency of max.
         lifespan rasters in
         `…/MaxLifespan/Products/Rasters/conditionreachl yr20plants/` and
         `…/MaxLifespan/Products/``Rasters/conditionreachlyr20plants/` or
         ...`bioengineering`(cf.
-        Sec. [\[sec:pmactm\]](#sec:pmactm){reference-type="ref"
-        reference="sec:pmactm"}).\
+        Sec. [\[sec:pmactm\]](#sec:pmactm){reference-type="ref"
+        reference="sec:pmactm"}).
 
 -   **`ERROR: Could not find any worksheet.`**
 
@@ -367,14 +363,14 @@ after rebooting the system.
         `ProjectMaker/cIO.py`) when the concerned workbook contains
         errors.
 
-    -   -- Ensure the correct usage of
+    -   Ensure the correct usage of
         `HabitatEvaluation/.templates/Fish.xlsx`
-        (Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
-        reference="sec:hefish"}).\
-        -- Ensure the correct adaptation of
+        (Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
+        reference="sec:hefish"}).
+    -   Ensure the correct adaptation of
         `ProjectMaker/.../REACHstnassessmentvii.xlsx`\
-        (Sec. [\[sec:pmcq\]](#sec:pmcq){reference-type="ref"
-        reference="sec:pmcq"}).\
+        (Sec. [\[sec:pmcq\]](#sec:pmcq){reference-type="ref"
+        reference="sec:pmcq"}).
 
 -   **`ERROR: Could not find sheet.`**
 
@@ -384,12 +380,12 @@ after rebooting the system.
 
     -   Ensure the correct usage of
         `HabitatEvaluation/.templates/Fish.xlsx`
-        (Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
+        (Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
         reference="sec:hefish"}) and the completeness of
         `HabitatEvaluation/.templates/Qdefhabtemplatesi.xlsx` and
         `Ha bitatEvaluation/.templates/Qdefhabtemplateus.xlsx`. If
         either template workbook is corrupted or does not exist,
-        re-install missing files.\
+        re-install missing files.
 
 -   **`ERROR: Could not find sheet “extents” in computationextents.xlsx.`**
 
@@ -401,8 +397,8 @@ after rebooting the system.
 
     -   Ensure the correct setup of
         `ModifyTerrain/.templates/computationextents.xlsx`\
-        (Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"}).\
+        (Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        reference="sec:mtsetreaches"}).
 
 -   **`ERROR: Could not find the cover input geofile [...]`**
 
@@ -414,8 +410,8 @@ after rebooting the system.
         specified `condition` folder for the specified cover type
         (checkbox activated in the GUI). The `Help` button in the GUI
         provides more information on required geofiles and
-        Sec. [\[sec:heprin\]](#sec:heprin){reference-type="ref"
-        reference="sec:heprin"}.\
+        Sec. [\[sec:heprin\]](#sec:heprin){reference-type="ref"
+        reference="sec:heprin"}.
 
 -   **`ERROR: Could not interpolate exceedance probability of Q = [...]`**
 
@@ -429,7 +425,7 @@ after rebooting the system.
         `flowdurationtempla te.xlsx` and all discharge values need to be
         positive floats. Review Sec.
         [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
-        reference="sec:hemakehsi"} for details.\
+        reference="sec:hemakehsi"} for details.
 
 -   **`ERROR: Could not open workbook.`**
 
@@ -438,8 +434,8 @@ after rebooting the system.
         errors.
 
     -   Ensure the correct usage of the concerned workbook
-        (Part [\[part:pm\]](#part:pm){reference-type="ref"
-        reference="part:pm"}.\
+        (Part [\[part:pm\]](#part:pm){reference-type="ref"
+        reference="part:pm"}.
 
 -   **`ERROR: Could not load newly created Raster of the project area.`**
 
@@ -447,8 +443,8 @@ after rebooting the system.
         when the converted the project area shapefile is corrupted.
 
     -   Ensure that the project was correctly delineated
-        (Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
-        reference="sec:pminp2"}).\
+        (Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
+        reference="sec:pminp2"}).
 
 -   **`ERROR: Could not perform spatial radius operations [...].`**
 
@@ -459,8 +455,8 @@ after rebooting the system.
 
     -   Ensure that the cover input files and habitat suitability
         (curve) parameters are properly defined according to
-        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
-        reference="sec:hemakecovhsi"}.\
+        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
+        reference="sec:hemakecovhsi"}.
 
 -   **`ERROR: Could not process information from [...].`**
 
@@ -470,9 +466,9 @@ after rebooting the system.
 
     -   Ensure that the variable (parameters) are properly defined
         according to
-        Sec. [\[sec:pmquick\]](#sec:pmquick){reference-type="ref"
+        Sec. [\[sec:pmquick\]](#sec:pmquick){reference-type="ref"
         reference="sec:pmquick"} and that the *HabitatEvaluation* module
-        contains the required information.\
+        contains the required information.
 
 -   **`ERROR: Could not read parameter type [...] from Fish.xlsx.`**
 
@@ -480,13 +476,13 @@ after rebooting the system.
         this error message when it cannot read a habtiat suitability
         curve from `Fish.xlsx`.
 
-    -   -- Ensure that`HabitatEvaluation/.templates/Fish.xlsx` is not
-        opened in any other program.\
-        -- Ensure that a habitat suitability curve is defined in
+    -   Ensure that`HabitatEvaluation/.templates/Fish.xlsx` is not
+        opened in any other program.
+    -   Ensure that a habitat suitability curve is defined in
         Fish.xlsx for the considered hydraulic or cover parameter
         according to
-        Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
-        reference="sec:hefish"}.\
+        Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
+        reference="sec:hefish"}.
 
 -   **`ERROR: Could not retrieve reach coordinates.`**
 
@@ -497,13 +493,13 @@ after rebooting the system.
         `ModifyTerrain/.templates/computationex tents.xlsx` are not
         readable. In particular, the command caused the error.
 
-    -   -- Follow the instructions in
-        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"} for correct reach definitions.\
-        -- If the *ModifyTerrain* module is externally loaded, ensure
+    -   Follow the instructions in
+        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        reference="sec:mtsetreaches"} for correct reach definitions.
+    -   If the *ModifyTerrain* module is externally loaded, ensure
         the correct definition of features and feature shortnames (see
-        Sec. [\[sec:mtaltrun\]](#sec:mtaltrun){reference-type="ref"
-        reference="sec:mtaltrun"}).\
+        Sec. [\[sec:mtaltrun\]](#sec:mtaltrun){reference-type="ref"
+        reference="sec:mtaltrun"}).
 
 -   **`ERROR: Could not run AUA analysis.`**
 
@@ -512,7 +508,7 @@ after rebooting the system.
 
     -   Trace back warning and other error messages. Ensure the correct
         definition of parameters, creation of required geodata, and file
-        naming (Part [\[part:pm\]](#part:pm){reference-type="ref"
+        naming (Part [\[part:pm\]](#part:pm){reference-type="ref"
         reference="part:pm"})\
 
 -   **`ERROR: Could not save best lifespan raster.`**
@@ -521,10 +517,10 @@ after rebooting the system.
         `MaxLifespan/cActionAssessment.py` when the calculated internal
         best lifespan raster is corrupted.
 
-    -   -- Check prior WARNING and ERROR messages.\
-        -- Ensure that neither the directory `MaxLifespan/.cache/` nor
+    -   Check prior WARNING and ERROR messages.
+    -   Ensure that neither the directory `MaxLifespan/.cache/` nor
         the directory `MaxLifespan/Output/` or their contents are in use
-        by other programs.\
+        by other programs.
 
 -   **`ERROR: Could not save CSI raster associated with ...`**
 
@@ -532,12 +528,12 @@ after rebooting the system.
         `HabitatEvalua tion/cHSI.py` when the calculated cHSI raster is
         empty or corrupted.
 
-    -   -- Ensure that neither the directory `HabitatEvaluation/.cache/`
+    -   Ensure that neither the directory `HabitatEvaluation/.cache/`
         nor the directory `HabitatEval uation/AUA/` or their contents
-        are used by another program.\
-        -- Review the input settings according to
-        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
-        reference="sec:hequick"}.\
+        are used by another program.
+    -   Review the input settings according to
+        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
+        reference="sec:hequick"}.
 
 -   **`ERROR: Could not save cover / H HSI [...] raster ...`**
 
@@ -545,12 +541,12 @@ after rebooting the system.
         `HabitatEvalua tion/cHSI.py` when the calculated HHSI raster is
         empty or corrupted.
 
-    -   -- Ensure that no other software uses data from neither the
+    -   Ensure that no other software uses data from neither the
         `HabitatEvaluation/` nor the `Stream Restoration/01Conditions/`
-        directories.\
-        -- Review the input flow velocity and depth rasters according to
-        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
-        reference="sec:input"}.\
+        directories.
+    -   Review the input flow velocity and depth rasters according to
+        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
+        reference="sec:input"}.
 
 -   **`ERROR: Could not save WORKBOOK.`**
 
@@ -558,7 +554,7 @@ after rebooting the system.
         error message when it could not save `AUAevaluationunit.xlsx`.
 
     -   Ensure that the workbook exists, has valid contents, and is not
-        opened by another program.\
+        opened by another program.
 
 -   **`ERROR: Could not save AUA-CHSI raster.`**
 
@@ -566,16 +562,16 @@ after rebooting the system.
         `HabitatEvaluation/cHSI.py` when the calculated cHSI raster is
         empty or corrupted.
 
-    -   -- Ensure that the AUA threshold has a meaningful value between
+    -   Ensure that the AUA threshold has a meaningful value between
         0.0 and 1.0
-        (Sec. [\[sec:heintro\]](#sec:heintro){reference-type="ref"
-        reference="sec:heintro"}).\
-        -- Ensure that neither the directory `HabitatEvaluation/.cache/`
+        (Sec. [\[sec:heintro\]](#sec:heintro){reference-type="ref"
+        reference="sec:heintro"}).
+    -   Ensure that neither the directory `HabitatEvaluation/.cache/`
         nor the directory `HabitatEval uation/AUA/` or their contents
-        are in use by other programs.\
-        -- Review the input settings according to
-        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
-        reference="sec:hequick"}.\
+        are in use by other programs.
+    -   Review the input settings according to
+        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
+        reference="sec:hequick"}.
 
 -   **`ERROR: Could not load existing Raster of the project area.`**
 
@@ -585,10 +581,10 @@ after rebooting the system.
         raster conversion to limit applicable rasters to the project
         extent range, which is done with raster calculator operations.
 
-    -   -- Ensure that the project was correctly delineated
-        (Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
-        reference="sec:pminp2"}).\
-        -- Manually inspect the project delineation raster.\
+    -   Ensure that the project was correctly delineated
+        (Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
+        reference="sec:pminp2"}).
+    -   Manually inspect the project delineation raster.
 
 -   **`ERROR: Could not transfer net AUA gain.`**
 
@@ -598,7 +594,7 @@ after rebooting the system.
 
     -   Open `AUAevaluationtemplateunit.xlsx` and verify the calculated
         values. Trace back potential error sources in the CHSI rasters
-        `/HabitatEvaluation/` folder and other error messages.\
+        `/HabitatEvaluation/` folder and other error messages.
 
 -   **`ERROR: Could not transfer AUA data for [FISH].`**
 
@@ -608,7 +604,7 @@ after rebooting the system.
 
     -   Open `AUAevaluationtemplateunit.xlsx` and verify the calculated
         values. Trace back potential error sources in the CHSI rasters
-        `/HabitatEvaluation/` folder and other error messages.\
+        `/HabitatEvaluation/` folder and other error messages.
 
 -   **`ERROR: Could not write value to CELL [...]`**
 
@@ -620,8 +616,8 @@ after rebooting the system.
         `RiverArchitect/HabitatEvaluation/AUA/condition fill.xlsx`.
         Detailed information on *HabitatEvaluation* workbook outputs are
         available in
-        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
-        reference="sec:hemakehsi"}.\
+        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
+        reference="sec:hemakehsi"}.
 
 -   **`ERROR: Could not write AUA data for [FISH].`**
 
@@ -631,7 +627,7 @@ after rebooting the system.
 
     -   Ensure that the workbook is not opened by another program and /
         or visually verify that the concerned `CHSI` rasters contain
-        valid values.\
+        valid values.
 
 -   **`ERROR: Cover raster calculation (check input data).`**
 
@@ -641,8 +637,8 @@ after rebooting the system.
 
     -   Ensure that the input geofiles (raster or shapefile) are
         correctly set up according to
-        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
-        reference="sec:hemakecovhsi"} ff.\
+        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
+        reference="sec:hemakecovhsi"} ff.
 
 -   **`ERROR: Extent is not FLOAT. Substituting to extent = 7000.00.`**
 
@@ -654,7 +650,7 @@ after rebooting the system.
 
     -   Ensure that no other program uses the raster output folder and
         consider moving existing files in that folder to
-        `LifespanDesign/Products/Rasters/condition`.\
+        `LifespanDesign/Products/Rasters/condition`.
 
 -   **`ERROR: Existing files are locked. Consider deleting [...] file structure.`**
 
@@ -670,14 +666,14 @@ after rebooting the system.
     -   Special case of **`ERROR: Function analysis`**, which may occur
         after code modifications.
 
-    -   -- Make sure that the s of features
-        (Sec. [\[sec:add-feat\]](#sec:add-feat){reference-type="ref"
+    -   Make sure that the s of features
+        (Sec. [\[sec:add-feat\]](#sec:add-feat){reference-type="ref"
         reference="sec:add-feat"}) has valid entries that also occur in
-        (`LifespanDesign/featureanalysis.py`).\
-        -- Make sure that valid function names exist in
+        (`LifespanDesign/featureanalysis.py`).
+    -   Make sure that valid function names exist in
         `LifespanDesign/cLifespanDesignAnalysis.py`
-        (Sec. [\[sec:add-ana\]](#sec:add-ana){reference-type="ref"
-        reference="sec:add-ana"}).\
+        (Sec. [\[sec:add-ana\]](#sec:add-ana){reference-type="ref"
+        reference="sec:add-ana"}).
 
 -   **`ERROR: Failed to access computationextents.xlsx.`**
 
@@ -689,7 +685,7 @@ after rebooting the system.
     -   Ensure correct setup of
         `ModifyTerrain/.templates/computationextents.xlsx` (Sec.
         [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"}).\
+        reference="sec:mtsetreaches"}).
 
 -   **`ERROR: Failed to access /load Fish.xlsx / Qdefhab ...`**
 
@@ -699,12 +695,12 @@ after rebooting the system.
 
     -   Ensure the correct usage of
         `HabitatEvaluation/.templates/Fish.xlsx`
-        (Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
+        (Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
         reference="sec:hefish"}) and the completeness of
         `HabitatEvaluation/.templates/Qdefhabtemplatesi.xlsx` and
         `Ha bitatEvaluation/.templates/Qdefhabtemplateus.xlsx`. If
         either template workbook is corrupted or does not exist,
-        re-install missing files.\
+        re-install missing files.
 
 -   **`ERROR: Failed to access WORKBOOK.`**
 
@@ -714,7 +710,7 @@ after rebooting the system.
         inaccessible or locked by another program.
 
     -   Ensure that the concerned workbook exists and no other program
-        uses the workbook.\
+        uses the workbook.
 
 -   **`ERROR: Failed to add raster.`**
 
@@ -722,12 +718,12 @@ after rebooting the system.
         `HabitatEvaluation/cHSI.py` when is could not find hydraulic
         input rasters.
 
-    -   -- Ensure that no other software uses data from neither the
+    -   Ensure that no other software uses data from neither the
         `HabitatEvaluation/` nor the `Stream Restoration/01Conditions/`
-        directories.\
-        -- Review the input flow velocity and depth rasters according to
-        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
-        reference="sec:input"}.\
+        directories.
+    -   Review the input flow velocity and depth rasters according to
+        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
+        reference="sec:input"}.
 
 -   **`ERROR: Failed to create WORKBOOK.`**
 
@@ -742,7 +738,7 @@ after rebooting the system.
         locked `ModifyTerrain/Output/Spreadsheets/conditionvolumes.xlsx`
         and ensure that
         `ModifyTerrain/Output/Spr eadsheets/volumetemplate.xlsx` was not
-        deleted.\
+        deleted.
 
 -   **`ERROR: Failed to open Fish.xlsx. Ensure that the workbook is not open.`**
 
@@ -752,7 +748,7 @@ after rebooting the system.
         program or non-existent.
 
     -   Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx`
-        exists and close any software that may use the workbook.\
+        exists and close any software that may use the workbook.
 
 -   **`ERROR: Failed to read coordinates from computationextents.xlsx (return 0).`**
 
@@ -765,7 +761,7 @@ after rebooting the system.
     -   Ensure correct setup of
         `ModifyTerrain/.templates/computationextents.xlsx` (Sec.
         [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"}).\
+        reference="sec:mtsetreaches"}).
 
 -   **`ERROR: Failed to read maximum depth to water value for [...].`**
 
@@ -777,10 +773,10 @@ after rebooting the system.
 
     -   Ensure the correct setup of
         `LifespanDesign/.templates/thresholdvalues.xlsx`
-        (Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
+        (Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
         reference="sec:modthresh"}). Note that starts reading depth to
         ground water values column by column, until it meets a
-        non-numeric value.\
+        non-numeric value.
 
 -   **`ERROR: Failed to save PDF map assembly.`**
 
@@ -790,7 +786,7 @@ after rebooting the system.
 
     -   Ensure that no other program accesses the `MaxLifespan/.cache/`,
         `ModifyTerrain/.cache/` or `MaxLifespan/Output/`,
-        `ModifyTerrain/Output/` directories or their contents.\
+        `ModifyTerrain/Output/` directories or their contents.
 
 -   **`ERROR: Failed to save WORKBOOK.`**
 
@@ -799,7 +795,7 @@ after rebooting the system.
         `conditionfill.xlsx`.
 
     -   Ensure that no other software uses
-        `HabitatEvaluation/AUA/conditionfill.xlsx`.\
+        `HabitatEvaluation/AUA/conditionfill.xlsx`.
 
 -   **`ERROR: Failed to set reach extents – output is corrupted.`**
 
@@ -811,8 +807,8 @@ after rebooting the system.
         readable.
 
     -   Follow the instructions in
-        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"} for correct reach definitions.\
+        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        reference="sec:mtsetreaches"} for correct reach definitions.
 
 -   **`ERROR: Feature identification failed. Using default layout.`**
 
@@ -820,14 +816,14 @@ after rebooting the system.
         `MaxLifespan /cMapActions.py` when there no layout could be
         assigned to the argument. The argument is not either , , , or .
 
-    -   -- If code was modified: Ensure that the new feature set can be
+    -   If code was modified: Ensure that the new feature set can be
         recognized by the function. If needed, expand the statement by
-        the new feature set.\
-        -- Check consistency of suspected lifespan/design rasters, the
+        the new feature set.
+    -   Check consistency of suspected lifespan/design rasters, the
         correctness of lifespan/design input directory definitions
-        (Sec. [\[sec:actquick\]](#sec:actquick){reference-type="ref"
+        (Sec. [\[sec:actquick\]](#sec:actquick){reference-type="ref"
         reference="sec:actquick"}) and if needed re-run lifespan/design
-        Raster Maker.\
+        Raster Maker.
 
 -   **`ERROR: FEAT SHORTNAME contains non-valid data or is empty.`**
 
@@ -835,23 +831,23 @@ after rebooting the system.
         raster is empty or the itself does not match the code
         conventions.
 
-    -   -- If code was modified: Review code modifications and ensure to
+    -   If code was modified: Review code modifications and ensure to
         define feature s as listed in
-        Sec. [\[sec:featoverview\]](#sec:featoverview){reference-type="ref"
+        Sec. [\[sec:featoverview\]](#sec:featoverview){reference-type="ref"
         reference="sec:featoverview"}. If a new feature was added, it
         also needs to be appended in the container lists () of the class
         in `.sitepackages/riverpy/cDefinit ions.py`. A new feature also
         requires modifications of the
         `RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`
         spreadsheet
-        (Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
+        (Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
         reference="sec:modthresh"}), in line with the column state in
-        the list of the class.\
-        -- Check consistency of suspected lifespan/design rasters, the
+        the list of the class.
+    -   Check consistency of suspected lifespan/design rasters, the
         correctness of lifespan/design input directory definitions
-        (Sec. [\[sec:actquick\]](#sec:actquick){reference-type="ref"
+        (Sec. [\[sec:actquick\]](#sec:actquick){reference-type="ref"
         reference="sec:actquick"}) and if needed re-run lifespan/design
-        Raster Maker.\
+        Raster Maker.
 
 -   **`ERROR: Function analysiscall received bad arguments.`**
 
@@ -864,12 +860,12 @@ after rebooting the system.
     -   If the `.cache` folder is in use, delete it manually (works
         sometimes only after logging of and on). If the error occurs
         after code modifications, make sure that the s of features
-        (Sec. [\[sec:add-feat\]](#sec:add-feat){reference-type="ref"
+        (Sec. [\[sec:add-feat\]](#sec:add-feat){reference-type="ref"
         reference="sec:add-feat"}) has valid entries that occur in
         (`LifespanDesign/featureanalysis.py`) and that valid function
         names exist in `LifespanDesign/cLifespanDesignAnalysis.py`
-        (Sec. [\[sec:add-ana\]](#sec:add-ana){reference-type="ref"
-        reference="sec:add-ana"}).\
+        (Sec. [\[sec:add-ana\]](#sec:add-ana){reference-type="ref"
+        reference="sec:add-ana"}).
 
 -   **`ERROR: Incoherent data in RAS (raster comparison).`**
 
@@ -878,14 +874,14 @@ after rebooting the system.
         input raster `RAS` (hydraulic or scour fill or morphological
         units) are invalid.
 
-    -   -- Manually open the concerned `RAS` raster and ensure that it
+    -   Manually open the concerned `RAS` raster and ensure that it
         complies with the requirements for input rasters stated in
-        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
-        reference="sec:input"}.\
-        -- Verify that the Rasters defined in
+        Sec. [\[sec:input\]](#sec:input){reference-type="ref"
+        reference="sec:input"}.
+    -   Verify that the Rasters defined in
         `LifespanDesign/.templates/inputdefinitions.inp` (lines 8 to 18)
         correspond to the GRID raster names in the select conditions
-        folder in `01Conditions/`.\
+        folder in `01Conditions/`.
 
 -   **`ERROR: Input file not available.`**
 
@@ -893,22 +889,22 @@ after rebooting the system.
         `LifespanDesign/cRead InpLifespan.py` when it cannot access
         input files.
 
-    -   -- Ensure that the file
+    -   Ensure that the file
         `LifespanDesign/.templates/inputdefinitions.inp` exists in the
         directory `LifespanDesign/.templates/` corresponding to the
         definitions in
-        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
-        reference="sec:inpfile"}.\
-        -- Ensure that the file `mapping.inp` exists in the directory
+        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+        reference="sec:inpfile"}.
+    -   Ensure that the file `mapping.inp` exists in the directory
         `LifespanDesign/.templates/` corresponding to the definitions in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
-        -- In case of doubts: Replace
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
+    -   In case of doubts: Replace
         `LifespanDesign/.templates/inputdefinitions.inp` and
         `mapping.inp` with the original files and re-apply modifications
         strictly following
-        Sec. [\[sec:inp\]](#sec:inp){reference-type="ref"
-        reference="sec:inp"}.\
+        Sec. [\[sec:inp\]](#sec:inp){reference-type="ref"
+        reference="sec:inp"}.
 
 -   **`ERROR: Insufficient data. Check raster consistency and add more flows(?).`**
 
@@ -917,17 +913,17 @@ after rebooting the system.
         provided or when the provided hydraulic rasters have
         inconsistent data.
 
-    -   -- Make sure to provide at least two pairs of hydraulic (`u` and
+    -   Make sure to provide at least two pairs of hydraulic (`u` and
         `h`) rasters that correspond to two different discharges (one
-        `u` and one `h` raster per discharge).\
-        -- As a rule of thumb: the more hydraulic rasters provided, the
+        `u` and one `h` raster per discharge).
+    -   As a rule of thumb: the more hydraulic rasters provided, the
         better are the lifespan maps. However, for reasons of
         consistency, the maximum number of hydraulic rasters in six per
-        `u` and one `h`, i.e., six lifespans.\
-        -- Verify raster and corresponding lifespan definitions in
+        `u` and one `h`, i.e., six lifespans.
+    -   Verify raster and corresponding lifespan definitions in
         `LifespanDesign/.templates/inputd efinitions.inp` (Sec.
-         [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
-        reference="sec:inpfile"}).\
+         [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+        reference="sec:inpfile"}).
 
 -   **`ERROR: Invalid cell assignment for discharge / rasters.`**
 
@@ -937,10 +933,10 @@ after rebooting the system.
         `RiverArchitect/Habit atEvaluation/AUA/conditionfill.xlsx`.
 
     -   Ensure that the flow duration curve is well defined (see
-        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
+        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
         reference="sec:hemakehsi"}) and that
         `RiverArchitect/Habitat Evaluation/AUA/conditionfill.xlsx` is
-        not used by any other application.\
+        not used by any other application.
 
 -   **`ERROR: Invalid feature names for column headers.`**
 
@@ -954,11 +950,11 @@ after rebooting the system.
     -   Ensure that
         `ModifyTerrain/Output/Spreadsheets/conditionvolumes.xlsx` or\
         `...volumetemplate.xlsx` contain consistent header names
-        (Sec. [\[sec:mtoutspread\]](#sec:mtoutspread){reference-type="ref"
+        (Sec. [\[sec:mtoutspread\]](#sec:mtoutspread){reference-type="ref"
         reference="sec:mtoutspread"}) corresponding to the definitions
         in
-        Sec. [\[sec:featoverview\]](#sec:featoverview){reference-type="ref"
-        reference="sec:featoverview"}.\
+        Sec. [\[sec:featoverview\]](#sec:featoverview){reference-type="ref"
+        reference="sec:featoverview"}.
 
 -   **`ERROR: Invalid feature ID.`**
 
@@ -968,12 +964,12 @@ after rebooting the system.
         `/LifespanDesign/.templates/thresholdvalues.xlsx` are
         incorrectly defined.
 
-    -   -- Ensure correct definitions in
+    -   Ensure correct definitions in
         `/LifespanDesign/.templates/thresholdvalues.xlsx`
-        (Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
-        reference="sec:modthresh"}).\
-        -- Consider replacing corrupted threshold workbooks with the
-        original file.\
+        (Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
+        reference="sec:modthresh"}).
+    -   Consider replacing corrupted threshold workbooks with the
+        original file.
 
 -   **`ERROR: Invalid file name or data.`**
 
@@ -983,17 +979,17 @@ after rebooting the system.
         `RiverArchitect/Habi tatEvaluation/AUA/conditionfill.xlsx` or a
         copy of the cost master workbook.
 
-    -   -- *HabitatEvaluation*: Close all applications that may use
+    -   *HabitatEvaluation*: Close all applications that may use
         `conditionfill.xlsx` and ensure that its template exists.
         Detailed information on *HabitatEvaluation* workbook outputs are
         available in
-        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
-        reference="sec:hemakehsi"}.\
-        -- *ProjectMaker*: Close all applications that may use the cost
+        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
+        reference="sec:hemakehsi"}.
+    -   *ProjectMaker*: Close all applications that may use the cost
         master workbook (`REACHstncostsver sion.xlsx`) and ensure that
         it exists. Detailed information are available in
-        Sec. [\[sec:pmcq\]](#sec:pmcq){reference-type="ref"
-        reference="sec:pmcq"}.\
+        Sec. [\[sec:pmcq\]](#sec:pmcq){reference-type="ref"
+        reference="sec:pmcq"}.
 
 -   **`ERROR: Invalid interpolation data type (type(Q flowdur) == ...)`**
 
@@ -1005,8 +1001,8 @@ after rebooting the system.
         `HabitatEvaluation/FlowDurationCu rves/`. The file structure
         must correspond to that of the provided template
         `flowdurationtemplate.xlsx`. Review
-        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
-        reference="sec:hemakehsi"} for details.\
+        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
+        reference="sec:hemakehsi"} for details.
 
 -   **`ERROR: Invalid x-y coordinates in mapping.inp`**
 
@@ -1016,8 +1012,8 @@ after rebooting the system.
 
     -   Ensure the definitions of `MaxLifespan/.templates/mapping.inp`
         analog to the descriptions of the *LifespanDesign* module in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
 
 -   **`ERROR: Invalid x-y coordinates in reach spreadsheet.`**
 
@@ -1030,9 +1026,9 @@ after rebooting the system.
     -   Ensure the definitions in
         `ModifyTerrain/.templates/computationextents.xlsx` correspond to
         the descriptions in
-        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
         reference="sec:mtsetreaches"}, using consistent coordinate and
-        unit systems.\
+        unit systems.
 
 -   **`ERROR: Invalid xy-extents.`**
 
@@ -1045,8 +1041,8 @@ after rebooting the system.
         with coherent coordinate and units systems and that rasters are
         in the stated directory for customary DEMs (default directory:
         `ModifyTerrain/Input/DEM/condition/`), as described in
-        Sec. [\[sec:mtcustdem\]](#sec:mtcustdem){reference-type="ref"
-        reference="sec:mtcustdem"}.\
+        Sec. [\[sec:mtcustdem\]](#sec:mtcustdem){reference-type="ref"
+        reference="sec:mtcustdem"}.
 
 -   **`ERROR: Invalid keyword for feature type.`**
 
@@ -1056,12 +1052,12 @@ after rebooting the system.
         `MaxLif espan/actionplanner.py` was executed as standalone or
         imported as a package in an external application.
 
-    -   -- Ensure that code extensions comply with coding conventions
+    -   Ensure that code extensions comply with coding conventions
         and instructions in
-        Sec. [\[sec:actcode\]](#sec:actcode){reference-type="ref"
-        reference="sec:actcode"}.\
-        -- Ensure that external calls of contain an acceptable , i.e.,
-        either , , , or .\
+        Sec. [\[sec:actcode\]](#sec:actcode){reference-type="ref"
+        reference="sec:actcode"}.
+    -   Ensure that external calls of contain an acceptable , i.e.,
+        either , , , or .
 
 -   **`ERROR: Lifespan data fetch failed.`**
 
@@ -1070,11 +1066,11 @@ after rebooting the system.
         could not retrieve lifespan or design maps from the defined
         lifespan/design input directory.
 
-    -   -- Check lifespan/design folder definitions (review
-        Sec. [\[sec:actquick\]](#sec:actquick){reference-type="ref"
-        reference="sec:actquick"}).\
-        -- Ensure that lifespan and/or design rasters are in the defined
-        folder.\
+    -   Check lifespan/design folder definitions (review
+        Sec. [\[sec:actquick\]](#sec:actquick){reference-type="ref"
+        reference="sec:actquick"}).
+    -   Ensure that lifespan and/or design rasters are in the defined
+        folder.
 
 -   **`ERROR: Mapping failed.`**
 
@@ -1083,25 +1079,25 @@ after rebooting the system.
         (`ModifyTerrain/cMapModifiedTerrain.py`) raise this error
         message when it could not create `PDF` maps.
 
-    -   -- *LifespanDesign (1)*: The layout files in
+    -   *LifespanDesign (1)*: The layout files in
         `LifespanDesign/Output/Mapping/condition/Layou ts/` are either
         corrupted or non-existent. Re-run or successively re-run and .
         Follow exactly the instructions for preparing map files (see
-        Sec. [\[sec:outmaps\]](#sec:outmaps){reference-type="ref"
-        reference="sec:outmaps"}).\
-        -- *LifespanDesign (2)*: Make sure that the file
+        Sec. [\[sec:outmaps\]](#sec:outmaps){reference-type="ref"
+        reference="sec:outmaps"}).
+    -   *LifespanDesign (2)*: Make sure that the file
         `legend.ServerStyle` exists in
         `LifespanDesign/Output/Mapping/.ReferenceLayouts`\
-        -- *MaxLifespan*: Ensure consistent layout files in
+    -   *MaxLifespan*: Ensure consistent layout files in
         `MaxLifespan/.templates/layouts/` (see
-        Sec. [\[sec:actoutmaps\]](#sec:actoutmaps){reference-type="ref"
+        Sec. [\[sec:actoutmaps\]](#sec:actoutmaps){reference-type="ref"
         reference="sec:actoutmaps"}) and trace back earlier warning and
-        error messages.\
-        -- *ModifyTerrain*: Ensure consistent layout files in
+        error messages.
+    -   *ModifyTerrain*: Ensure consistent layout files in
         `ModifyTerrain/Input/Layouts/` (see
-        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
+        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
         reference="sec:mtlyt"}) and trace back earlier warning and error
-        messages.\
+        messages.
 
 -   **`ERROR: Map layout preparation failed.`**
 
@@ -1112,25 +1108,25 @@ after rebooting the system.
         when they encounter problems with either the provided rasters or
         layout (`.mxd`) files.
 
-    -   -- *LifespanDesign*: If a layout (`.mxd`) in
+    -   *LifespanDesign*: If a layout (`.mxd`) in
         `LifespanDesign/Output/Mapping/.ReferenceLay outs/` was
         modified, ensure similar layer structures in the `.mxd` files
         corresponding to the existing templates (default directory:
         `LifespanDesign/Output/Rasters/condition/`) or layout templates
         (`.mxd` files in
-        `LifespanDesign/Output/Mapping/.ReferenceLayouts`).\
-        -- *MaxLifespan*: Ensure that all relevant `.mxd` layouts (, , ,
+        `LifespanDesign/Output/Mapping/.ReferenceLayouts`).
+    -   *MaxLifespan*: Ensure that all relevant `.mxd` layouts (, , ,
         or ) are contained in the `MaxLifespan/.templates/layouts/`
         directory (see also
-        Sec. [\[sec:actoutmaps\]](#sec:actoutmaps){reference-type="ref"
+        Sec. [\[sec:actoutmaps\]](#sec:actoutmaps){reference-type="ref"
         reference="sec:actoutmaps"}). If needed, add new layouts after
         code modifications
-        (Sec. [\[sec:actcode\]](#sec:actcode){reference-type="ref"
-        reference="sec:actcode"}).\
-        -- *ModifyTerrain*: Ensure that a layout template exists
+        (Sec. [\[sec:actcode\]](#sec:actcode){reference-type="ref"
+        reference="sec:actcode"}).
+    -   *ModifyTerrain*: Ensure that a layout template exists
         (explanations in
-        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
-        reference="sec:mtlyt"}).\
+        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
+        reference="sec:mtlyt"}).
 
 -   **`ERROR: Mapping could not assign xy-values. Undefined zoom.`**
 
@@ -1140,14 +1136,14 @@ after rebooting the system.
         `ModifyTerrain/cMapModified Terrain.py`) when it receives a bad
         format of $x$-$y$ values.
 
-    -   -- Ensure the correct format of `mapping.inp` (LifespanDesign or
+    -   Ensure the correct format of `mapping.inp` (LifespanDesign or
         *MaxLifespan* module) corresponding to the definitions in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
-        -- Ensure correct setup of
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
+    -   Ensure correct setup of
         `ModifyTerrain/.templates/computationextents.xlsx`\
-        (Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"}).\
+        (Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        reference="sec:mtsetreaches"}).
 
 -   **`ERROR: Missing (or wrong format of) raster input definitions.`**
 
@@ -1159,12 +1155,12 @@ after rebooting the system.
         `LifespanDesign/.templates/inputdefinitions.inp` exists in the
         directory `LifespanDesign/.templates/` corresponding to the
         definitions in
-        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
         reference="sec:inpfile"}. In case of doubts: Replace
         `LifespanDesign/.templates/inputdefinitions.inp` with the
         original file and re-apply modifications strictly following
-        Sec. [\[sec:inp\]](#sec:inp){reference-type="ref"
-        reference="sec:inp"}.\
+        Sec. [\[sec:inp\]](#sec:inp){reference-type="ref"
+        reference="sec:inp"}.
 
 -   **`ERROR: Multiple openings of Fish.xlsx. Close all office apps ...`**
 
@@ -1174,7 +1170,7 @@ after rebooting the system.
         program or non-existent.
 
     -   Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx`
-        exists and close any software that may use the workbook.\
+        exists and close any software that may use the workbook.
 
 -   **`ERROR: No HSI assigned for parameter type ...`**
 
@@ -1185,8 +1181,8 @@ after rebooting the system.
 
     -   Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx`
         has valid contents according to
-        Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
-        reference="sec:hefish"}.\
+        Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
+        reference="sec:hefish"}.
 
 -   **`ERROR: No custom (DEM/feature) raster found.`**
 
@@ -1198,8 +1194,8 @@ after rebooting the system.
     -   Ensure that customary defined DEM rasters are in the stated
         directory for customary DEMs (default directory:
         `ModifyTerrain/Input/DEM/condition/`), as described in
-        Sec. [\[sec:mtcustdem\]](#sec:mtcustdem){reference-type="ref"
-        reference="sec:mtcustdem"}.\
+        Sec. [\[sec:mtcustdem\]](#sec:mtcustdem){reference-type="ref"
+        reference="sec:mtcustdem"}.
 
 -   **`ERROR: No HSI assigned for parameter type ...`**
 
@@ -1210,8 +1206,8 @@ after rebooting the system.
 
     -   Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx`
         has valid contents according to
-        Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
-        reference="sec:hefish"}.\
+        Sec. [\[sec:hefish\]](#sec:hefish){reference-type="ref"
+        reference="sec:hefish"}.
 
 -   **`ERROR: No layout template found (feature ID: FEAT.`**
 
@@ -1223,8 +1219,8 @@ after rebooting the system.
     -   Ensure that a layout is available in
         `ModifyTerrain/Input/Layouts/condition/` according to the
         descriptions in
-        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
-        reference="sec:mtlyt"}.\
+        Sec. [\[sec:mtlyt\]](#sec:mtlyt){reference-type="ref"
+        reference="sec:mtlyt"}.
 
 -   **`ERROR: PAR - raster copy to Output/Rasters folder failed.`**
 
@@ -1232,11 +1228,11 @@ after rebooting the system.
         rasters or the output folder is not accessible. This error is
         likely to occur when other errors occurred previously.
 
-    -   -- Follow trouble shooting of other error messages and re-run.\
-        -- Avoid modifications of any folder in the code directory while
+    -   Follow trouble shooting of other error messages and re-run.
+    -   Avoid modifications of any folder in the code directory while
         the program is running, in particular,\
         `.cache`, `01Conditions/`, `LifespanDesign/Output/Rasters/` and
-        `Lifespan Design/Output/Mapping/`.\
+        `Lifespan Design/Output/Mapping/`.
 
 -   **`ERROR: Raster copy to Output folder failed.`**
 
@@ -1244,7 +1240,7 @@ after rebooting the system.
         raises this error when saving a terrain differences or new DEM
         raster failed.
 
-    -   Refer to the error `ERROR: Raster could not be saved.` message.\
+    -   Refer to the error `ERROR: Raster could not be saved.` message.
 
 -   **`ERROR: Raster could not be saved.`**
 
@@ -1253,18 +1249,18 @@ after rebooting the system.
         is corrupted.
 
     -   Potential reasons for corrupted rasters are:\
-        -- The computed volume difference or new DEM raster is empty or
+    -   The computed volume difference or new DEM raster is empty or
         contains `NoData` pixels only. The design parameters or raster
-        of the concerned feature need to be reviewed.\
-        -- The `ModifyTerrain/.cache/` folder is locked by another
+        of the concerned feature need to be reviewed.
+    -   The `ModifyTerrain/.cache/` folder is locked by another
         program. Close potential applications, and if necessary, reboot
         the system. -- If `ModifyTerrain/.cache/` was not empty before
         the module execution, error may occur. Manually delete
-        `ModifyTerrain/.cache/` if it still exists after a run task.\
-        -- The directory `ModifyTerrain/Output/Rasters/condition/` was
+        `ModifyTerrain/.cache/` if it still exists after a run task.
+    -   The directory `ModifyTerrain/Output/Rasters/condition/` was
         deleted or it is locked by another program. Ensure that the
         directory exists and no other program uses
-        `ModifyTerrain/Output/Rasters/condition/` or its contents.\
+        `ModifyTerrain/Output/Rasters/condition/` or its contents.
 
 -   -   **`ERROR: Raster identification failed. Omitting layout creation of ...`**
 
@@ -1275,21 +1271,21 @@ after rebooting the system.
         (default storage directory:
         `LifespanDesign/Out put/Rasters/condition/`).
 
-    -   -- If a layout (`.mxd`) in
+    -   If a layout (`.mxd`) in
         `LifespanDesign/Output/Mapping/.ReferenceLayouts/` was modified,
         make sure to implement changes also in the function
-        (`Life spanDesign/cMapLifespanDesign.py`).\
-        -- If a new output raster type results from modifications or
+        (`Life spanDesign/cMapLifespanDesign.py`).
+    -   If a new output raster type results from modifications or
         extensions of the parameters, analysis or feature methods
-        (Sections [\[sec:add-par\]](#sec:add-par){reference-type="ref"
+        (Sections [\[sec:add-par\]](#sec:add-par){reference-type="ref"
         reference="sec:add-par"},
-         [\[sec:add-ana\]](#sec:add-ana){reference-type="ref"
+         [\[sec:add-ana\]](#sec:add-ana){reference-type="ref"
         reference="sec:add-ana"} and
-         [\[sec:add-feat\]](#sec:add-feat){reference-type="ref"
+         [\[sec:add-feat\]](#sec:add-feat){reference-type="ref"
         reference="sec:add-feat"}, respectively), ensure that the
         conditional phrases in (`LifespanDesign/cMapLifespanDesign.py`)
         can identify it and assign an existing layout (`.mxd`) from
-        `LifespanDesign/Output/Mapping/.Referen ceLayouts/` .\
+        `LifespanDesign/Output/Mapping/.Referen ceLayouts/` .
 
 -   **`ERROR: Received request for volume calculation but not input directory ...`**
 
@@ -1302,7 +1298,7 @@ after rebooting the system.
     -   Ensure that the input directory of manually modified (Customary
         Feature) raster DEMs (default:
         `Modify Terrain/Input/DEM/condition/`) is correctly passed to
-        the *ModifyTerrain* object.\
+        the *ModifyTerrain* object.
 
 -   **`ERROR: Scale is not INT. Substituting scale: 2000.`**
 
@@ -1315,8 +1311,8 @@ after rebooting the system.
         `LifespanDesign/.templates/` or `MaxLifespan /.templates/`) has
         a correct assignment of the map scale according to the
         descriptions in
-        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
-        reference="sec:inpmaps"}.\
+        Sec. [\[sec:inpmaps\]](#sec:inpmaps){reference-type="ref"
+        reference="sec:inpmaps"}.
 
 -   **`ERROR: Shapefile conversion failed.`**
 
@@ -1324,17 +1320,17 @@ after rebooting the system.
         `HabitatEvaluation/cHSI.py` when it could not convert the CHSI
         raster to a shapefile.
 
-    -   -- Ensure that the AUA threshold has a meaningful value between
+    -   Ensure that the AUA threshold has a meaningful value between
         0.0 and 1.0
-        (Sec. [\[sec:heintro\]](#sec:heintro){reference-type="ref"
-        reference="sec:heintro"}).\
-        -- Ensure that neither the directory `HabitatEvaluation/.cache/`
+        (Sec. [\[sec:heintro\]](#sec:heintro){reference-type="ref"
+        reference="sec:heintro"}).
+    -   Ensure that neither the directory `HabitatEvaluation/.cache/`
         nor the directory `HabitatEval uation/AUA/` or their contents
-        are in use by other programs.\
-        -- Review the input settings according to
-        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
-        reference="sec:hequick"}.\
-        -- Follow up earlier error messages.\
+        are in use by other programs.
+    -   Review the input settings according to
+        Sec. [\[sec:hequick\]](#sec:hequick){reference-type="ref"
+        reference="sec:hequick"}.
+    -   Follow up earlier error messages.
 
 -   **`ERROR: TEMPLATE sheet does not exist.`**
 
@@ -1347,14 +1343,14 @@ after rebooting the system.
         `HabitatEvaluation/.templates/Qdefhabtemplate....xlsx`) are
         corrupted.
 
-    -   -- *ModifyTerrain*: Ensure that
+    -   *ModifyTerrain*: Ensure that
         `ModifyTerrain/Output/Spreadsheets/conditionvolumes.xlsx` or\
         `...volumetemplate.xlsx` contain the `template` sheet
-        (Sec. [\[sec:mtoutspread\]](#sec:mtoutspread){reference-type="ref"
-        reference="sec:mtoutspread"}).\
-        -- *HabitatEvaluation*: Ensure that
+        (Sec. [\[sec:mtoutspread\]](#sec:mtoutspread){reference-type="ref"
+        reference="sec:mtoutspread"}).
+    -   *HabitatEvaluation*: Ensure that
         `HabitatEvaluation/.templates/Qdefhabtemplate....xlsx` contains
-        the `summary` sheet; re-install the templates if necessary.\
+        the `summary` sheet; re-install the templates if necessary.
 
 -   **`ERROR: u/h/hyd–raster analysis does not accept rasname raster.`**
 
@@ -1363,7 +1359,7 @@ after rebooting the system.
 
     -   Move new model downward in the processing hierarchy and avoid
         calling an u/h/hyd--raster with the optional argument
-        `rasterinfo`.\
+        `rasterinfo`.
 
 -   **`ERROR: Volume value assignment failed.`**
 
@@ -1374,7 +1370,7 @@ after rebooting the system.
     -   Ensure that no other program uses
         `ModifyTerrain/Output/Spreadsheets/conditionvol ume.xlsx` and
         trace back earlier errors (modified DEM rasters may be
-        corrupted).\
+        corrupted).
 
 -   **`ERROR: Writing failed.`**
 
@@ -1385,7 +1381,7 @@ after rebooting the system.
         write to copies of
         `ModifyTerrain/Output/Spreadsheets/volumetemplate.xlsx`.
 
-    -   See error message `ERROR: Failed to create WORKBOOK`.\
+    -   See error message `ERROR: Failed to create WORKBOOK`.
 
 -   **`ERROR: Wrong format of lifespan list (.inp)`**
 
@@ -1399,8 +1395,8 @@ after rebooting the system.
         `Lifespan Design/.templates/`) contains a lifespan list (return
         periods list) with not more than six comma-separated entries
         according to the definitions in
-        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
-        reference="sec:inpfile"}.\
+        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+        reference="sec:inpfile"}.
 
 -   **`ExceptionERROR: (arcpy) [...].`**
 
@@ -1412,27 +1408,27 @@ after rebooting the system.
         expressions are possible reasons. The error can also occur when
         the `Spatial` license is not available.
 
-    -   -- Make sure that a `Spatial` license is available.\
-        -- Trace back previous error and warning messages.\
-        -- Verify raster calculation expressions in concerned and
+    -   Make sure that a `Spatial` license is available.
+    -   Trace back previous error and warning messages.
+    -   Verify raster calculation expressions in concerned and
         functions\
-        (`LifespanDesign/cLifespanDesignAnalysis.py`).\
-        -- Verify raster definitions in concerned and functions
-        (`LifespanDesign/cLifespanDesignAnalysis.py`).\
-        -- Verify raster definitions of used parameters
+        (`LifespanDesign/cLifespanDesignAnalysis.py`).
+    -   Verify raster definitions in concerned and functions
+        (`LifespanDesign/cLifespanDesignAnalysis.py`).
+    -   Verify raster definitions of used parameters
         (`cParameters.py` and input files `*.inp` according to
-        Sec. [\[sec:inp\]](#sec:inp){reference-type="ref"
-        reference="sec:inp"}).\
-        -- If further system errors are stated, trace back error
-        messages.\
+        Sec. [\[sec:inp\]](#sec:inp){reference-type="ref"
+        reference="sec:inp"}).
+    -   If further system errors are stated, trace back error
+        messages.
 
 -   **`ExceptionERROR: Cannot find package files [...].`**
 
     -   The program cannot retrieve the listed internal files.
 
     -   Check the installation of the package and its file structure
-        according to Sec. [\[sec:req\]](#sec:req){reference-type="ref"
-        reference="sec:req"}.\
+        according to Sec. [\[sec:req\]](#sec:req){reference-type="ref"
+        reference="sec:req"}.
 
 -   **`ExceptionERROR: Cannot open reference (condition) ...`**
 
@@ -1449,8 +1445,8 @@ after rebooting the system.
         terrain modification of grading and/or widen features cannot be
         automated. In this case, consider adding a new DEM automation
         function (explained in
-        Sec. [\[sec:addmtmod\]](#sec:addmtmod){reference-type="ref"
-        reference="sec:addmtmod"}) or modifying the DEM manually.\
+        Sec. [\[sec:addmtmod\]](#sec:addmtmod){reference-type="ref"
+        reference="sec:addmtmod"}) or modifying the DEM manually.
 
 -   **`ExceptionERROR: Could not find base raster for assigning lifespans.`**
 
@@ -1461,7 +1457,7 @@ after rebooting the system.
     -   Follow the instructions for the error message
         `ExceptionERROR: Unable to create ZERO Ras ter. Manual intervention required:...`
         to manually create the `MaxLifespan/.templates/rasters/zeros`
-        raster.\
+        raster.
 
 -   **`ExceptionERROR: Could not retrieve zero raster from MaxLifespan.`**
 
@@ -1472,15 +1468,15 @@ after rebooting the system.
     -   Follow the instructions for the error message
         `ExceptionERROR: Unable to create ZERO Ras ter. Manual intervention required:...`
         to manually create the `MaxLifespan/.templates/rasters/zeros`
-        raster.\
+        raster.
 
 -   **`ExceptionERROR: Missing fundamental packages (required: ...).`**
 
     -   The listed (required) packages are not available.
 
     -   Check installation of required packages and code structure files
-        according to Sec. [\[sec:req\]](#sec:req){reference-type="ref"
-        reference="sec:req"}.\
+        according to Sec. [\[sec:req\]](#sec:req){reference-type="ref"
+        reference="sec:req"}.
 
 -   **`ExceptionERROR: Unable to create ZERO Raster. Manual intervention required`**
 
@@ -1537,9 +1533,9 @@ after rebooting the system.
     -   Files in the `.cache`--folder or the `Output`--folder are used
         by another program.
 
-    -   -- Make sure that `ArcGIS` Desktop is not running.\
-        -- Make sure that no other code copy (Python) uses these
-        folders.\
+    -   Make sure that `ArcGIS` Desktop is not running.
+    -   Make sure that no other code copy (Python) uses these
+        folders.
 
 ## Warning messages
 
@@ -1551,7 +1547,7 @@ after rebooting the system.
 
     -   Ensure that no other software uses the temporary rasters stored
         in `HabitatEvaluation/.cache/`, and if necessary, delete the
-        folder manually after quitting the module.\
+        folder manually after quitting the module.
 
 -   -   **`WARNING: Bad value ( ... ).`**
 
@@ -1559,7 +1555,7 @@ after rebooting the system.
         `HabitatEvaluation/cHSI.py` when a CHSI polygon contains an
         invalid value.
 
-    -   Review cHSI rasters `HabitatEvaluation/CHSI/condition/`.\
+    -   Review cHSI rasters `HabitatEvaluation/CHSI/condition/`.
 
 -   **`WARNING: computationextents.xls contains too many reach names.`**
 
@@ -1570,8 +1566,8 @@ after rebooting the system.
     -   Ensure that `ModifyTerrain/.templates/computationextents.xlsx`
         does not contain more than eight reaches, i.e., only cells
         `B6:C13` contain reach names and identifiers (cf.
-        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"}).\
+        Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        reference="sec:mtsetreaches"}).
 
 -   **`WARNING: Conversion to polygon failed (FEAT).`**
 
@@ -1581,7 +1577,7 @@ after rebooting the system.
     -   An empty raster of best lifespans occurs when the feature has no
         spatial relevance. Consider other terrain modifications or
         maintenance features to increase the features lifespans and
-        start over planning the feature (set).\
+        start over planning the feature (set).
 
 -   **`WARNING: Could not clear/remove .cache.`**
 
@@ -1589,7 +1585,7 @@ after rebooting the system.
         the `.cache` folder was accessed and locked by another software.
 
     -   Make sure that no other software, including *ArcMap* Desktop or
-        `explorer.exe` uses the `MODULE/.cache` folder.\
+        `explorer.exe` uses the `MODULE/.cache` folder.
 
 -   **`WARNING: Could not clean up PDF map temppages.`**
 
@@ -1604,7 +1600,7 @@ after rebooting the system.
         when it cannot remove temporary .
 
     -   Ensure that no other program is using the `PDF` files in
-        `MODULE/Output/Maps/condition/` while mapping is in progress.\
+        `MODULE/Output/Maps/condition/` while mapping is in progress.
 
 -   **`WARNING: Could not clear temp.lyr`**
 
@@ -1613,7 +1609,7 @@ after rebooting the system.
         the layout template.
 
     -   Ensure that no other program is using the `.mxd` files (layout),
-        which is used for the map preparation, or the `.cache` folder.\
+        which is used for the map preparation, or the `.cache` folder.
 
 -   **`WARNING: Could not divide [...] by [...]"`**
 
@@ -1626,8 +1622,8 @@ after rebooting the system.
         file structure must correspond to that of the provided template
         `flowduration template.xlsx` and all discharge values need to be
         positive floats. Review
-        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
-        reference="sec:hemakehsi"} for details.\
+        Sec. [\[sec:hemakehsi\]](#sec:hemakehsi){reference-type="ref"
+        reference="sec:hemakehsi"} for details.
 
 -   **`WARNING: Could not get flow depth raster properties. Setting [...]`**
 
@@ -1636,7 +1632,7 @@ after rebooting the system.
         defined input flow depth raster.
 
     -   Make sure that the defined flow depth raster exists in
-        `RiverArchitect/01Conditions/condition/`.\
+        `RiverArchitect/01Conditions/condition/`.
 
 -   **`WARNING: Could not get minimum flow depth [...]. Setting h min [...]`**
 
@@ -1648,8 +1644,8 @@ after rebooting the system.
     -   Make sure that the defined Fish species / lifestage is assigned
         a cover value and at least one flow depth value in `Fish.xlsx`
         according to the definitions in
-        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
-        reference="sec:hemakecovhsi"}.\
+        Sec. [\[sec:hemakecovhsi\]](#sec:hemakecovhsi){reference-type="ref"
+        reference="sec:hemakecovhsi"}.
 
 -   **`WARNING: Could not reset styles.`**
 
@@ -1661,7 +1657,7 @@ after rebooting the system.
     -   Ensure that no other program uses
         `ModifyTerrain/Output/Spreadsheets/conditionvol umes.xlsx` or
         `...volumetemplate.xlsx` and that both workbooks have not been
-        accidentally deleted.\
+        accidentally deleted.
 
 -   **`WARNING: Could not read project area extents.`**
 
@@ -1671,8 +1667,8 @@ after rebooting the system.
 
     -   Ensure that the textttProjectArea.shp shapefile is correctly
         created (in particular the *Attributes Table*), according to
-        Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
-        reference="sec:pminp2"}.\
+        Sec. [\[sec:pminp2\]](#sec:pminp2){reference-type="ref"
+        reference="sec:pminp2"}.
 
 -   **`WARNING: Could not set project area extents ().`**
 
@@ -1683,8 +1679,8 @@ after rebooting the system.
         is empty. Ignore this Warning if the CHSI Raster was correctly
         identified as being empty, otherwise, revise CHSI Raser creation
         with the *HabitatEvaluation* module
-        (part [\[part:he\]](#part:he){reference-type="ref"
-        reference="part:he"}).\
+        (part [\[part:he\]](#part:he){reference-type="ref"
+        reference="part:he"}).
 
 -   **`WARNING: Design map - Could not assign frequency threshold. [...]`**
 
@@ -1694,41 +1690,41 @@ after rebooting the system.
         particular value, functions automatically try to use hydraulic
         data related to the first entry of (`Return periods` entry in
         `LifespanDesign/.templates/inputdefini tions.inp`, see
-        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
         reference="sec:inpfile"}).
 
-    -   -- Assign a float value to the concerned feature in the
+    -   Assign a float value to the concerned feature in the
         `Mobility frequency threshold` row of the
         `LifespanDesign/.templates/thresholdvalues.xlsx[thresholds]`
         spreadsheet (see also
-        Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
-        reference="sec:modthresh"}).\
-        -- Make sure that the defined defined
+        Sec. [\[sec:modthresh\]](#sec:modthresh){reference-type="ref"
+        reference="sec:modthresh"}).
+    -   Make sure that the defined defined
         `Mobility frequency threshold` float is consistent with the
         defined `Return periods` in
         `LifespanDesign/.templates/inputdefinitions.inp` (see
-        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
-        reference="sec:inpfile"}).\
+        Sec. [\[sec:inpfile\]](#sec:inpfile){reference-type="ref"
+        reference="sec:inpfile"}).
 
 -   **`WARNING: Empty design raster [...]`**
 
     -   The analyzed feature is not applicable in the defined range.
 
-    -   -- If the feature is not intended to be applied anyway, ignore
-        the warning message.\
-        -- If the feature is intended to be applied, manual terrain
+    -   If the feature is not intended to be applied anyway, ignore
+        the warning message.
+    -   If the feature is intended to be applied, manual terrain
         modifications adapting the feature's threshold values may be
-        necessary.\
+        necessary.
 
 -   **`WARNING: Empty lifespan raster [...]`**
 
     -   The analyzed feature is not applicable in the defined range.
 
-    -   -- If the feature is not intended to be applied anyway, ignore
-        the warning message.\
-        -- If the feature is intended to be applied, manual terrain
+    -   If the feature is not intended to be applied anyway, ignore
+        the warning message.
+    -   If the feature is intended to be applied, manual terrain
         modifications adapting the feature's threshold values may be
-        necessary.\
+        necessary.
 
 -   -   **`WARNING: Failed to arrange worksheets.`**
 
@@ -1743,7 +1739,7 @@ after rebooting the system.
         other program uses
         `ModifyTerrain/Output/Spreadsheets/conditionvolumes.xlsx` or
         `...volumetemplate.xlsx` and that both workbooks have not been
-        accidentally deleted.\
+        accidentally deleted.
 
 -   **`WARNING: Failed to write unit system to worksheet.`**
 
@@ -1758,7 +1754,7 @@ after rebooting the system.
         other program uses
         `ModifyTerrain/Output/Spreadsheets/conditionvolumes.xlsx` or
         `...volumetemplate.xlsx` and that both workbooks have not been
-        accidentally deleted.\
+        accidentally deleted.
 
 -   **`WARNING: Flowduration[...].xlsx has different lengths of [...]"`**
 
@@ -1768,7 +1764,7 @@ after rebooting the system.
 
     -   Ensure that columns `B` and `C` of the flow duration curve
         workbook have the same length (in particular the last value /
-        row must be the same) and check for empty cells.\
+        row must be the same) and check for empty cells.
 
 -   **`WARNING: Identification failed (FEAT).`**
 
@@ -1779,7 +1775,7 @@ after rebooting the system.
     -   Features with very low lifespan may result in empty rasters.
         Consider other terrain modifications or maintenance features to
         increase the features lifespans and start over planning the
-        feature (set).\
+        feature (set).
 
 -   **`WARNING: Invalid feature names for column headers.`**
 
@@ -1790,15 +1786,15 @@ after rebooting the system.
         `...volume`\
         `template.xlsx`).
 
-    -   -- Ensure that
+    -   Ensure that
         `ModifyTerrain/.templates/computationextents.xlsx` contains
         valid reach descriptions
-        (Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
-        reference="sec:mtsetreaches"}).\
-        -- Ensure that no other program uses
+        (Sec. [\[sec:mtsetreaches\]](#sec:mtsetreaches){reference-type="ref"
+        reference="sec:mtsetreaches"}).
+    -   Ensure that no other program uses
         `ModifyTerrain/Output/Spreadsheets/condition volumes.xlsx` or
         `...volumetemplate.xlsx` and that both workbooks have not been
-        accidentally deleted.\
+        accidentally deleted.
 
 -   **`WARNING: Invalid type assignment – setting reach names to IDs.`**
 
@@ -1812,7 +1808,7 @@ after rebooting the system.
         changed or when the *ModifyTerrain* module is externally called
         with bad argument order. Review the argument order/assignments
         in the external call and ensure that the variable is in the
-        list.\
+        list.
 
 -   **`WARNING: Invalid unitsystem identifier.`**
 
@@ -1823,7 +1819,7 @@ after rebooting the system.
     -   This warning message only occurs if the GUI application was
         changed or when the *ModifyTerrain* module is externally called
         with bad argument order. Review the argument order/assignments
-        in the external call .\
+        in the external call .
 
 -   **`WARNING: Old logfile is locked [...].`**
 
@@ -1832,7 +1828,7 @@ after rebooting the system.
         concerned run task.
 
     -   Ensure that the logfiles of the concerned module are not opened
-        in any other process/program.\
+        in any other process/program.
 
 -   **`WARNING: Overwriting existing/old ...`**
 
@@ -1842,7 +1838,7 @@ after rebooting the system.
     -   Ensure to save important layout files in another directory if
         overwriting is not desired. Cut and paste relevant layouts and
         maps after every run of Layout Maker or Map Maker to
-        `LifespanDesign/Products/.../condition/` and modify file names.\
+        `LifespanDesign/Products/.../condition/` and modify file names.
 
 -   **`WARNING: Raster / layout identification failed. Using lifespan ...`**
 
@@ -1852,13 +1848,13 @@ after rebooting the system.
         raster. In this case, the layer symbology of lifespan maps is
         assign by default, which can cause errors later on.
 
-    -   -- Verify the layout templates (`.mxd`) in
+    -   Verify the layout templates (`.mxd`) in
         `LifespanDesign/Output/Mapping/.ReferenceLay outs/` for correct
-        layer names, i.e., for lifespan and for design map templates.\
-        -- Ensure that all layout templates (`.mxd`) in
+        layer names, i.e., for lifespan and for design map templates.
+    -   Ensure that all layout templates (`.mxd`) in
         `LifespanDesign/Output/Mapping/.Reference Layouts/` names either
         start with `lf` or `ds` for lifespan and design layouts,
-        respectively.\
+        respectively.
 
 -   **`WARNING: Volume value assignment failed.`**
 
@@ -1873,4 +1869,4 @@ after rebooting the system.
         other program uses
         `ModifyTerrain/Output/Spreadsheets/conditionvolumes.xlsx` or
         `...volumetemplate.xlsx` and that both workbooks have not been
-        accidentally deleted.\
+        accidentally deleted.
