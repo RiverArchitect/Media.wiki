@@ -52,7 +52,7 @@ features. Moreover, discharges related to specific flood-return periods enable p
     success of a feature, e.g., the minimum required block (grain) sizes
     for angular boulders (rocks) stability.
 
-This Wiki page explains the usage of the *LifespanDesign* module and it is structured as follows:\
+This Wiki page explains the usage of the *LifespanDesign* module and it is structured as follows:
 
  * A [Quick Guide](#lfgui) to the application of the code using GUI with descriptions of required input rasters and alternative launch options.
  * [Physical explanations of relevant parameters](#par).
