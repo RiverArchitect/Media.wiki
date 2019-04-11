@@ -1,4 +1,4 @@
-Welcome to the [River Architect](https://github.com/sschwindt/RiverArchitect/tree/master/images/logo.png) Wiki
+Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchitect/raw/master/images/logo_small.ico) Wiki
 ==============================
 **Table of Contents**
 1. [Install River Architect][1]
@@ -22,54 +22,42 @@ benefit. A main graphical user interface (GUI) provides five modules for
 generating lifespan and design maps, action (optimum lifespan) maps,
 terrain modification (terraforming) assessment of digital elevation
 models (DEM), habitat evaluation, and project cost-benefit analyses.\
-**Lifespan maps** indicate the expected longevity of restoration
+[**Lifespan maps**][3] indicate the expected longevity of restoration
 features as a function of terrain change, morphological characteristics,
 and 2D hydrodynamic modeling results. **Design maps** are a side product
-of lifespan mapping and indicate required feature dimensions for
+of [lifespan mapping][3] and indicate required feature dimensions for
 stability, such as the minimum required size of angular boulders to
-avoid their mobilization during floods [see
-Part [\[part:lf\]](#part:lf){reference-type="ref" reference="part:lf"}
-and @schwindt19a].\
+avoid their mobilization during floods (more information in [Schwindt et al.2019][11]).\
 **Best lifespan maps** result from the comparison of lifespan and design
 maps of multiple restoration features and assign features with the
-highest longevity to each pixel of a raster. Thus, the *Action Planner*
+highest longevity to each pixel of a raster. Thus, the [**Max Lifespan**][4]
 module assess optimum features as a function of highest lifespans among
 comparable feature groups such as terraforming or vegetation planting
-species(see Part [\[part:ap\]](#part:ap){reference-type="ref"
-reference="part:ap"}).\
-The **Modify Terrain** module prepares DEMs of particular reaches for or
+species.\
+The [**Modify Terrain**][5] module prepares DEMs of particular reaches for or
 after the virtual application of stream restoration features. Moreover,
 this module can compare \"exiting\" (pre-project) and \"with
 implementation\" (post-feature application) Rasters to determine
-required earth movement (terraforming) works (see
-Part [\[part:mt\]](#part:mt){reference-type="ref"
-reference="part:mt"}).\
-The **Habitat Evaluation** module applies a user-defined set of
+required earth movement (terraforming) works.\
+The [**Habitat Evaluation**][6] module applies a user-defined set of
 discharges for the spatial evaluation of the habitat suitability index
 (HSI). The hydraulic habitat suitability results from 2D hydrodynamic
 numerical model outputs of flow depth and velocity. In addition, the
 option \"cover\" can be used to assess cobble, boulder, vegetation and
-streamwood habitats (see
-Part [\[part:he\]](#part:he){reference-type="ref"
-reference="part:he"}).\
-The **Project Maker** module evaluates the costs for gained area in
+streamwood habitats.\
+The [**Project Maker**][7] module evaluates the costs for gained area in
 usable habitat for target fish species and lifestages. A unit cost
 workbook provides relevant costs and the gain in usable habitat area
-results from the *Habitat Evaluation* module. The usage of the *Project
-Maker* module is explained in Part
- [\[part:pm\]](#part:pm){reference-type="ref" reference="part:pm"}.\
-A set of **Tools** provides console Python scripts to generate required
+results from the *Habitat Evaluation* module.\
+A set of [**Tools**][8] provides console Python scripts to generate required
 input files and to support terraforming drawing efforts.\
-Fig. [[flowchart\]](#fig:flowchart){reference-type="ref"
-reference="fig:flowchart"} shows a flowchart for the application of
+The flowchart below illustrates the application principle of
 *River Architect*'s modules and external input data for designing
-habitat enhancement projects. The modules and tool-scripts can also be
+river modification and habitat enhancing projects. The modules and tool-scripts can also be
 individually applied for other purposes than suggested in the
 flowchart.\
 
-[Flowchart for designing habitat enhancing stream restoration projects
-with the *River Architect*'s modules.[[flowchart\]]{#fig:flowchart
-label="fig:flowchart"}](https://github.com/sschwindt/RiverArchitect/tree/master/images/flowchart.pdf){width="1.0\columnwidth"}
+![flowchart](https://github.com/sschwindt/RiverArchitect/raw/master/images/flowchart.png)
 
 The procedure of project design following the flowchart involves the
 following steps:
@@ -99,26 +87,23 @@ following steps:
 
     -   Flow depth and velocity for multiple discharges Rasters from 2D
         hydrodynamic modeling (see
-        Sec. [5](#sec:input){reference-type="ref"
+        Sec. [5](#sec:input){reference-type="ref"
         reference="sec:input"});
 
     -   A substrate map (`dmean` for metric or `dmeanft` for U.S.
-        customary units); relevant methods are described in @detert18
-        [@staehly17; @jackson13];
+        customary units); relevant methods are described in [Detert et al. (2018)][12]; [Stähly et al. (2017)][13]; and [Jackson et al. (2013)][14];
 
     -   Datasets that can be used to assess design feature stability,
-        such as side channel design criteria (e.g.,
-        Sec. [\[sec:sidechnl\]](#sec:sidechnl){reference-type="ref"
-        reference="sec:sidechnl"});
+        such as side channel design criteria (see descriptions of the [LifespanDesign module][3]);
 
-    -   Terrain change Rasters [Topographic Change Detection or DEM
-        differencing according to @wyrick16];
+    -   Terrain change Rasters (Topographic Change Detection or DEM
+        differencing according to [Wyrick and Pasternack 2016][15]);
 
     -   A depth to groundwater table Raster (see *River Architect*'s
         *Tools*);
 
-    -   A morphological unit Raster [see *River Architect*'s *Tools*
-        applying methods from @wyrick14b].
+    -   A morphological unit Raster (see *River Architect*'s *Tools*
+        applying methods from [Wyrick and Pasternack (2014)][16]).
 
 5.  Apply *LifespanDesign* module to framework (terraforming) features.
 
@@ -173,21 +158,9 @@ following steps:
 13. Use the *ProjectMaker* to calculate costs, net gain in AUA, and
     their ratio as a metric defining the project trade-off.
 
-The working principles of the *LifespanDesign*, *MaxLifespan*,
-*ModifyTerrain*, *HabitatEvaluation*, and *ProjectMaker* modules are
-explained in chapters [\[part:lf\]](#part:lf){reference-type="ref"
-reference="part:lf"}, [\[part:ap\]](#part:ap){reference-type="ref"
-reference="part:ap"}, [\[part:mt\]](#part:mt){reference-type="ref"
-reference="part:mt"}, [\[part:he\]](#part:he){reference-type="ref"
-reference="part:he"}, and [\[part:pm\]](#part:pm){reference-type="ref"
-reference="part:pm"}, respectively. The differentiation between
-terraforming (framework), planting and other bioengineering, and
-maintenance features is described in
-Sec. [4](#sec:featoverview){reference-type="ref"
-reference="sec:featoverview"}. The correct installation of the *River
-Architect* package and setting the good code environment is explained in
-the following Sec. [2](#sec:req){reference-type="ref"
-reference="sec:req"}.
+The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4],
+[*ModifyTerrain*][5], [*HabitatEvaluation*][6], and [*ProjectMaker*][7] modules are
+explained in their own Wiki pages. The differentiation between terraforming (framework), planting and other bioengineering, and maintenance features is described on [Signposts pages][2], where also file organization and environement of *River Architect* are explained.
 
 ***
 
@@ -201,6 +174,11 @@ reference="sec:req"}.
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
 [10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
-
+[11]: https://www.sciencedirect.com/science/article/pii/S0301479718312751
+[12]: http://www.sciencedirect.com/science/article/pii/S1001627918300350
+[13]: https://ascelibrary.org/doi/abs/10.1061/%28ASCE%29HY.1943-7900.0001286
+[14]: http://www.yubaaccordrmt.com/Annual$\%$20Reports/Mapping$\%$20and$\%$20Modeling/LYRsubstrate20131218.pdf
+[15]: https://onlinelibrary.wiley.com/doi/full/10.1002/esp.3854
+[16]: http://www.sciencedirect.com/science/article/pii/S0169555X14000099
 
 
