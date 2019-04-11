@@ -1,5 +1,15 @@
 # Getting started
+***
+- [Prepare file structure](#prepare-file-structure)
+- [Program environment setup and batchfile modification](#program-environment-setup-and-batchfile-modification)
+- [Welcome GUI](#welcome-gui)
+- [River Design and Restoration features](#featoverview)
+- [Conditions, input Rasters and folder management](#conditions--input-rasters-and-folder-management)
+- [Define Reaches and Features](#define)
+  * [Set Reaches](#introsetreaches)
+  * [Define or modify features](#modfeat)
 
+***
 
 ## Prepare file structure 
 
@@ -127,7 +137,7 @@ they significantly increase the pertinence of lifespan maps; Rasters written in 
 | -                               |  mu       | generated with make mu.py                   | -                              |  dmean\_ft     | mean valley grain size                                                   |
 | DEM (in ft a.s.l.):             |           |                                             | **DEM detrended** (in ft):         |               |                                                                          |
 | -                               |  dem      | *Digital Elevation Model*                     | -                              |  dem\_detrend  | generated with make det.py                                               |
-| Side channel                    |           |                                             | *Wildcard*                       |               |                                                                          |
+| *Side channel*                    |           |                                             | *Wildcard*                       |               |                                                                          |
 | -                               |  sidech   | *Side channel delineation*                    | -                              |  wild         | 0/nodata (= off) and 1 (= on) values for any purpose to confine analyses |
 
 Some parameters, such as the dimensionless bed shear stress or the mobile grain size, can be directly computed from the flow velocity, depth, and present grain size. Additional input Rasters could be used for every parameter to shorten calculation duration, but this approach required large storage capacity on the hard disk and it is less flexible regarding computation methods. Therefore, the *River Architect* uses its own routines for calculating parameters such as the dimensionless bed
