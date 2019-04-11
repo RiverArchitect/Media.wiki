@@ -54,11 +54,11 @@ features. Moreover, discharges related to specific flood-return periods enable p
 
 This Wiki page explains the usage of the *LifespanDesign* module and it is structured as follows:\
 
- * A [Quick Guide](#lfgui) to the application of the code using GUI with descriptions of required input rasters and alternative launch options.\
- * [Physical explanations of relevant parameters](#par).\
- * [Explanations of hypotheses in the design of river modification and restoration features](#feat).\
- * [Detailed explanation of input file usage](#inp).\
- * [Coding conventions with descriptions of extension possibilities](#code).\
+ * A [Quick Guide](#lfgui) to the application of the code using GUI with descriptions of required input rasters and alternative launch options.
+ * [Physical explanations of relevant parameters](#par).
+ * [Explanations of hypotheses in the design of river modification and restoration features](#feat).
+ * [Detailed explanation of input file usage](#inp).
+ * [Coding conventions with descriptions of extension possibilities](#code).
 
 
 # Quick GUIde to lifespan and design maps<a name="lfgui"></a>
