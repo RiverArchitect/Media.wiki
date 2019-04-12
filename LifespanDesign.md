@@ -2,39 +2,39 @@ Feature lifespan and design assessment
 ======================================
 
 - [Feature lifespan and design assessment](#feature-lifespan-and-design-assessment)
-- [Introduction to lifespan and design mapping <a name="lfintro"></a>](#introduction-to-lifespan-and-design-mapping--a-name--lfintro----a-)
-- [Quick GUIde to lifespan and design maps<a name="lfgui"></a>](#quick-guide-to-lifespan-and-design-maps-a-name--lfgui----a-)
+- [Introduction to lifespan and design mapping](#lfintro)
+- [Quick GUIde to lifespan and design maps](#lfgui)
   * [Interface and choice of features](#interface-and-choice-of-features)
-  * [Input: Condition and preparation of rasters<a name="inpras"></a>](#input--condition-and-preparation-of-rasters-a-name--inpras----a-)
-  * [Input: Modify threshold values<a name="modthresh"></a>](#input--modify-threshold-values-a-name--modthresh----a-)
+  * [Input: Condition and preparation of rasters](#inpras)
+  * [Input: Modify threshold values](#modthresh)
   * [Input: Optional arguments](#input--optional-arguments)
   * [Run](#run)
-  * [Alternative run options<a name="lfrun"></a>](#alternative-run-options-a-name--lfrun----a-)
-  * [Output<a name="output"></a>](#output-a-name--output----a-)
-- [Parameter hypothesis<a name="par"></a>](#parameter-hypothesis-a-name--par----a-)
-- [Feature hypothesis<a name="feat"></a>](#feature-hypothesis-a-name--feat----a-)
-  * [Backwater<a name="backwtr"></a>](#backwater-a-name--backwtr----a-)
-  * [Bioengineering<a name="bioeng"></a>](#bioengineering-a-name--bioeng----a-)
-  * [Berm Setback / Widen<a name="berms"></a>](#berm-setback---widen-a-name--berms----a-)
-  * [Streamwood and Engineered Log Jams<a name="elj"></a>](#streamwood-and-engineered-log-jams-a-name--elj----a-)
-  * [Fine sediment<a name="finesed"></a>](#fine-sediment-a-name--finesed----a-)
-  * [Grading<a name="grading"></a>](#grading-a-name--grading----a-)
-  * [Plantings<a name="plants"></a>](#plantings-a-name--plants----a-)
-  * [Angular boulders (rocks) and grain mobility<a name="rocks"></a>](#angular-boulders--rocks--and-grain-mobility-a-name--rocks----a-)
-  * [Sediment replenishment / gravel augmentation<a name="gravel"></a>](#sediment-replenishment---gravel-augmentation-a-name--gravel----a-)
-  * [Side cavities<a name="sidecav"></a>](#side-cavities-a-name--sidecav----a-)
-  * [Side channels / anabranches<a name="sidechnl"></a>](#side-channels---anabranches-a-name--sidechnl----a-)
-- [Input definition files<a name="inp"></a>](#input-definition-files-a-name--inp----a-)
-  * [Raster data <a name="inpfile"></a>](#raster-data--a-name--inpfile----a-)
-  * [Mapping<a name="inmaps"></a>](#mapping-a-name--inmaps----a-)
-- [Code extension and modification<a name="code"></a>](#code-extension-and-modification-a-name--code----a-)
+  * [Alternative run options](#lfrun)
+  * [Output](#output)
+- [Parameter hypothesis](#par)
+- [Feature hypothesis](#feat)
+  * [Backwater](#backwtr)
+  * [Bioengineering](#bioeng)
+  * [Berm Setback / Widen](#berms)
+  * [Streamwood and Engineered Log Jams](#elj)
+  * [Fine sediment](#finesed)
+  * [Grading](#grading)
+  * [Planting](#plants)
+  * [Angular boulders (rocks) and grain mobility](#rocks)
+  * [Sediment replenishment / gravel augmentation](#gravel)
+  * [Side cavities](#sidecav)
+  * [Side channels / anabranches](#sidechnl)
+- [Input definition files](#inp)
+  * [Raster data](#inpfile)
+  * [Mapping](#inmaps)
+- [Code extension and modification](#code)
   * [Conventions](#conventions)
-  * [Order of analysis and temp (.cache) raster names<a name="order"></a>](#order-of-analysis-and-temp--cache--raster-names-a-name--order----a-)
-  * [Add parameters<a name="addpar"></a>](#add-parameters-a-name--addpar----a-)
-  * [Add analysis<a name="addana"></a>](#add-analysis-a-name--addana----a-)
-  * [Extend features<a name="addfeat"></a>](#extend-features-a-name--addfeat----a-)
+  * [Order of analysis and temp (.cache) raster names](#order)
+  * [Add parameters](#addpar)
+  * [Add analysis](#addana)
+  * [Extend features](#addfeat)
 
-
+***
 
 # Introduction to lifespan and design mapping <a name="lfintro"></a>
 
@@ -112,7 +112,7 @@ Three "Run" drop-down menu provides the following routines:
 Either "Run" option causes a run confirmation window popping up and clicking "OK" calls the analysis, which will run in the background python window and it freezes the GUI windows. Running the Raster Maker takes 1 to 10 hours, depending on the feature set and habitat matching. The Layout Maker requires that rasters exist in the `Output/Rasters/condition/` directory. After the Layout creation, manual intervention is required to run [Map Maker](#outmaps).\
 After the analysis, the GUI unfreezes and a red button will appear, which invites reading the logfiles with information, error and warning messages that occurred during the analysis.\
 See the [Input](#input) section for more input settings.\
-The directory `Output/Mapping/.ReferenceLayouts` is essential for the `class Mapper()` (see [mapping section](#inpmaps) for layout and pdf map generation).\
+The directory `Output/Mapping/.ReferenceLayouts` is essential for the `class Mapper()` (see [mapping section](#inpmaps) for layout and pdf map generation).
 
 ## Alternative run options<a name="lfrun"></a>
 
@@ -175,7 +175,7 @@ The following steps illustrate the application for creating rasters.
 
     - `args[5] = feature_list`is either `True` or `False` (default).
 
-The code creates a temp folder called `.cache` where it stores temp variables, databases, and rasters. Avoid accessing `.cache` while the code is running and ensure its (manual) deletion in the case that the code crashed.\
+The code creates a temp folder called `.cache` where it stores temp variables, databases, and rasters. Avoid accessing `.cache` while the code is running and ensure its (manual) deletion in the case that the code crashed.
 
 `fa.layout_maker("condition", ∗args)` creates layout files (`.mxd`) and it can be used as follows.
 
@@ -302,7 +302,7 @@ the [Signposts][2]).
 
 -   `sidech` delineation of priority regions for side channels ([Van Denderen et al. 2017][vandenderen17])
 
--   `taux` (or *\tau<sub>\*</sub>*) is the dimensionless bed shear stress and its critical value *\tau<sub>\*, cr</sub>* (--)
+-   `taux` (or *&tau;<sub>\*</sub>*) is the dimensionless bed shear stress and its critical value *&tau;<sub>\*, cr</sub>* (--)
 
 -   `tcd` combines `scour` and `fill` analysis
 
@@ -337,13 +337,57 @@ The code uses the `mu` raster to identify feature-adequate morphological units t
 The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008 condition. For the topographic change, scour and fill rates are considered over a six-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The base case stores the below stated threshold
 parameters in `RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`.
 
+## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
+
+The punctual placing of boulders and comprehensive rock cover is referred to as "angular boulders" for stabilizing banks or erosion-prone surfaces (e.g., [Maynord and Neill 2008][maynord08]). The mobility of the present terrain refers to the present grain size and indicates the necessity of boulder placement on the basis of lifespan maps. The required minimum diameter for boulders or mobile grains results from the spatial evaluation of *D<sub>cr</sub>* on mobile grain design maps, where the following parameters apply:
+
+ **Lifespan Maps**
+
+-   `taux` with mobility threshold of *&tau;<sub>\*,cr</sub>* equal to 0.047.
+
+-   `scour` with a threshold value of 1 ft (0.3 m) multiplied with 6 years (in the sample case).
+
+**Design Maps**
+
+-   `stable_grains` for design maps (see below formulae), with a frequency threshold of 20.0 years (sample case) and *&tau;<sub>\*,cr</sub>* threshold of     0.047.
+
+The minimum required grain sizes are determined in a two-way analysis (i.e., two minimum angular boulders (rocks) size maps are produced based on the highest discharge where hydraulic data is available):
+
+1.  `ds_rocks_Dcr` is a derivative of the Gauckler-Manning-Strickler formula using [Manning\'s *n*][manningsn]:\
+    *D<sub>cr</sub>* =  *SF* *\* u<sup>2</sup> \* n<sup>2</sup>* / *\[(s - 1) \* h<sup>1/3</sup> \* &tau;<sub>\*,cr</sub> \]*
+
+2.  `ds_rocks_Dcr` is a derivative of the Chézy formula using the energy slope:\
+    *D<sub>cr</sub>* = *SF* *\* h \* S<sub>e</sub>* / *\[(s - 1) \* &tau;<sub>\*,cr</sub> ]*
+
+where:
+
+- *D<sub>cr</sub>* is the minimum required angular boulders (rocks) size (in inches or m);
+
+- *h* is the flow depth (pixel-wise, in ft);
+
+- *n* is [Manning\'s *n*][manningsn] can be changed in the GUI (in s/ft<sup>1/3</sup> or s/m<sup>1/3</sup> -- an internal conversion factor of k = 1.49 applies in the case of the US customary system);
+
+- *s* is the dimensionless relative grain density (ratio of sediment and water density, equal to 2.68);
+
+- *S<sub>e</sub>* is the energy slope (derived from 's "Slope" function, dimensionless);
+
+- *SF* is a safety factor equal to 1.3 (dimensionless);
+
+- *u* is the flow velocity (pixel-wise, in fps or m/s);
+
+- *&tau;<sub>\*,cr</sub>* is the threshold value of dimensionless bed shear stress for incipient grain motion, equal to 0.047.
+
+The energy slope maps result from computing the theoretic energy height maps as `ras_energy` = `dem.raster` + `h.raster` + `u.raster`<sup>2</sup>/(2 *g*), where *g* denotes gravitational acceleration and the hydraulic rasters correspond to the highest modeled discharge.
+
+
+
 ## Backwater<a name="backwtr"></a>
 
 The creation of artificial backwaters and swales, or more generally calm water zones, makes sense where the stream power is low and the observed topographic changes are small. The following parameters identify relevant areas for backwater creation:
 
 -   `u` with a threshold of 0.1 fps (0.03 m/s).
 
--   `mobile_grains` with frequency threshold of 4.7 years (in the sample case) and *\tau<sub>\*,cr</sub>* threshold of 0.047.
+-   `mobile_grains` with frequency threshold of 4.7 years (in the sample case) and *&tau;<sub>\*,cr</sub>* threshold of 0.047.
 
 -   `tcd` with scour and fill thresholds of *>= 0.1 ft\*6 years* (in the sample case).
 
@@ -372,7 +416,7 @@ The lifespan maps of bioengineering features can take three values:
 
 Berms are artificial lateral confinements that are represented by man-made bars and dikes. Also, levees represent a lateral confinement but their flood protection-function should not be deleted, and therefore, levees are not considered for setback action. The code replaces the keyword "Bermsetback" with "Widen" because the removal of lateral confinements represents a river widening.
 
--   `mu` using the inclusive method with `mu_good = [”bank”, ” floodplain ”, ”high floodplain”, ”island floodplain ”, ”island high floodplain ”, ” lateral bar”, ”levee”, ”spur dike”, ”terrace”]`.
+-   `mu` using the inclusive method with `mu_good = ["bank", " floodplain ", "high floodplain", "island floodplain ", "island high floodplain ", " lateral bar", "levee", "spur dike", "terrace"]`.
 
 -   `det` detrended DEM with a lower limit of 17 ft (5.18 m) and an upper limit of 25 ft (7.62 m).
 
@@ -384,7 +428,7 @@ Lifespan maps and design maps are created for streamwood placement and engineere
 
 **Lifespan Maps**
 
--   `h` with mobility threshold of 1.7 multiplied with the log diameter of 2 ft (0.6 m) (see details in [Lange and Bezzola 2006][lange06].
+-   `h` with mobility threshold of 1.7 multiplied with the log diameter of 2 ft (0.6 m) (see details in [Lange and Bezzola 2005][lange05].
 
 -   `Fr` with a threshold of 1 (critical flow conditions).
 
@@ -396,9 +440,9 @@ Lifespan maps and design maps are created for streamwood placement and engineere
     motion for a 20-years flood.
 
 Regarding morphological units, riffle-pool and plane bed morphologies are favorable for streamwood placement, where side channel and tributary systems are not convenient for wood placement. Streamwood inclusive list is defined as\
-`mu_good = [”riffle”, ”riffle transition ”, ”pool”, ” floodplain ”, ”island floodplain ”, ” lateral bar”, ”medial bar”, "run"]`\
+`mu_good = ["riffle", "riffle transition", "pool", "floodplain", "island floodplain", "lateral bar", "medial bar", "run"]`\
 and the exclusive list is defined as\
-`mu_bad = [”tributary channel”, ” tributary delta”]`.\
+`mu_bad = ["tributary channel", "tributary delta"]`.\
 For streamwood, the exclusive approach based on `mu_bad` applies (see [parameters](#par)).\
 The design maps for the minimum required log diameter *D_w* result from [Ruiz-Villanueva et al. (2016)][ruiz16b]'s interpolation curve as a function of the flow depth. The module applies on the single-thread formula because it returns larger values for the log diameter than the multi-thread formula when the probability of motion is set to zero: `Dw` = 0.32 / 0.18 *\** `h`. The output map limits to regions where `Dw` is smaller than 300 in (7.6 m).
 
@@ -408,7 +452,7 @@ Artificially introduced fine sediment facilitates root growth of new plantings b
 
  **Lifespan Maps**
 
--   `taux` with a threshold of *\tau<sub>\*,cr</sub></sub>* = 0.030.
+-   `taux` with a threshold of *&tau;<sub>\*,cr</sub></sub>* = 0.030.
 
 -   `Dcf` is the maximum admissible size of fine sediment including the (*D<sub>max, fine</sub> < \* 0.08 in \[ or 2 mm\]) that results from [grain mobility](#rocks).
 
@@ -430,9 +474,9 @@ The topographic change and depth to water table thresholds correspond to the lar
 
 Grading aims at the reconnection of high floodplains and isolated islands by means of floodplain terracing and bar lowering. Grading is from an interest in areas where potential plantings cannot reach the groundwater table or where even high discharges cannot rework the channel. Low dimensionless shear stress, infrequent grain mobilization or low scour rates indicate relevant sites. The following parameter Rasters and hypothesis apply to lifespan maps for grading measures (no design maps).
 
--   `mobile_grains` with frequency threshold of 12.7 years (in the sample case) and *\tau<sub>\*,cr</sub>* threshold of 0.047.
+-   `mobile_grains` with frequency threshold of 12.7 years (in the sample case) and *&tau;<sub>\*,cr</sub>* threshold of 0.047.
 
--   `taux` with mobility threshold of *\tau<sub>\*,cr</sub>* equal to 0.047.
+-   `taux` with mobility threshold of *&tau;<sub>\*,cr</sub>* equal to 0.047.
 
 -   `scour` with a threshold value of 0.1 ft (0.03 m) multiplied with 6 years (in the sample case) and the `inverse` argument (i.e., areas of interest correspond to regions where the scour threshold is not exceeded).
 
@@ -468,48 +512,6 @@ The survival analysis of plantings assumes a general cutting length of min. 7 ft
     Willow cuttings have a maximum submergence survival that defines the as 0.7 ft + 0.2*\**7 ft and maximum scour survival of  0.1*\**0.8*\**7 ft*\**6 years (in the sample case).
 
 
-## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
-
-The punctual placing of boulders and comprehensive rock cover is referred to as "angular boulders" for stabilizing banks or erosion-prone surfaces (e.g., [Maynord and Neill 2008][maynord08]). The mobility of the present terrain refers to the present grain size and indicates the necessity of boulder placement on the basis of lifespan maps. The required minimum diameter for boulders or mobile grains results from the spatial evaluation of *D<sub>cr</sub>* on mobile grain design maps, where the following parameters apply:
-
- **Lifespan Maps**
-
--   `taux` with mobility threshold of *\tau<sub>\*,cr</sub>* equal to 0.047.
-
--   `scour` with a threshold value of 1 ft (0.3 m) multiplied with 6 years (in the sample case).
-
-**Design Maps**
-
--   `stable_grains` for design maps (see below formulae), with a frequency threshold of 20.0 years (sample case) and *\tau<sub>\*,cr</sub>* threshold of     0.047.
-
-The minimum required grain sizes are determined in a two-way analysis (i.e., two minimum angular boulders (rocks) size maps are produced based on the highest discharge where hydraulic data is available):
-
-1.  `ds_rocks_Dcr` is a derivative of the Gauckler-Manning-Strickler formula using [Manning\'s *n*][manningsn]:\
-    *D<sub>cr</sub>* =  *SF* *\* u<sup>2</sup> \* n<sup>2</sup>* / *\[(s - 1) \* h<sup>1/3</sup> \* \tau<sub>\*,cr</sub> \]*
-
-2.  `ds_rocks_Dcr` is a derivative of the Chézy formula using the energy slope:\
-    *D<sub>cr</sub>* = *SF* *\* h \* S<sub>e</sub>* / *\[(s - 1) \* &tau;<sub>\*,cr</sub> ]*
-
-where:
-
-- *D<sub>cr</sub>* is the minimum required angular boulders (rocks) size (in inches or m);
-
-- *h* is the flow depth (pixel-wise, in ft);
-
-- *n* is [Manning\'s *n*][manningsn] can be changed in the GUI (in s/ft<sup>1/3</sup> or s/m<sup>1/3</sup> -- an internal conversion factor of k = 1.49 applies in the case of the US customary system);
-
-- *s* is the dimensionless relative grain density (ratio of sediment and water density, equal to 2.68);
-
-- *S<sub>e</sub>* is the energy slope (derived from 's "Slope" function, dimensionless);
-
-- *SF* is a safety factor equal to 1.3 (dimensionless);
-
-- *u* is the flow velocity (pixel-wise, in fps or m/s);
-
-- *tau<sub>\*,cr</sub>* is the threshold value of dimensionless bed shear stress for incipient grain motion, equal to 0.047.
-
-The energy slope maps result from computing the theoretic energy height maps as `ras_energy` = `dem.raster` + `h.raster` + `u.raster`<sup>2</sup>/(2 *g*), where *g* denotes gravitational acceleration and the hydraulic rasters correspond to the highest modeled discharge.
-
 ## Sediment replenishment / gravel augmentation<a name="gravel"></a>
 
 Large dams tend to retain the nearby-totality of the catchment sediment supply. The missing sediment causes channel incision and the morphological depletion of rivers in the long term. Regular artificial gravel injections can antagonize this artificial sediment scarcity (e.g., [Pasternack et al. 2010][pasternack10a]). Other authors ([Gaeuman 2008][gaeuman08] and [Ock et al. 2013][ock13]) distinguish replenishment techniques inside and outside of the main channel. According to this differentiation, two types of gravel augmentation are considered in the *LifespanDesign* module:
@@ -525,27 +527,27 @@ two different interpretations inside and outside of the main channel: High lifes
 
      **Lifespan Maps**
 
-    -   `mobile_grains` analysis with a minimum frequency of 1.0 year and *\tau<sub>\*,cr</sub>* threshold of 0.047 (see [grain mobility formulae](#rocks)).
+    -   `mobile_grains` analysis with a minimum frequency of 1.0 year and *&tau;<sub>\*,cr</sub>* threshold of 0.047 (see [grain mobility formulae](#rocks)).
 
-    -   `mu` uses the inclusive method with `mu_good = [”chute”, ”fast glide”, ”flood runner”, ”bedrock”, ”lateral bar”, ”medial bar”, ”pool”, ”riffle”, ”riffle transition”, ”run”, ”slackwater”, ”slow glide”, ”swale”, ” tailings”]`
+    -   `mu` uses the inclusive method with `mu_good = ["chute", "fast glide", "flood runner", "bedrock", "lateral bar", "medial bar", "pool", "riffle", "riffle transition", "run", "slackwater", "slow glide", "swale", " tailings"]`
 
     **Design Maps**
 
-    -   `stable_grains` for design maps (see grain mobility formulae in the [angular boulders](#rocks) section), with of 1.0 years and *\tau<sub>\*,cr</sub>*--threshold of 0.047.
+    -   `stable_grains` for design maps (see grain mobility formulae in the [angular boulders](#rocks) section), with of 1.0 years and *&tau;<sub>\*,cr</sub>*--threshold of 0.047.
 
 -   Floodplain / overbank gravel stockpiles
 
      **Lifespan Maps**
 
-    -   `mobile_grains` analysis with a minimum frequency of 1.0 year and *\tau<sub>\*,cr</sub>* threshold of 0.047 (see grain mobility formulae in the [angular boulders](#rocks) section).
+    -   `mobile_grains` analysis with a minimum frequency of 1.0 year and *&tau;<sub>\*,cr</sub>* threshold of 0.047 (see grain mobility formulae in the [angular boulders](#rocks) section).
 
     -   `scour` with a threshold value of 1 ft (0.3 m) per year.
 
-    -   `mu` uses the inclusive method with `mu_good = [”agriplain”, ”backswamp”, ”bank”, ”cutbank”, ”flood runner”, ”floodplain”, ”high floodplain”, ” hillside”, ”island high floodplain”, ”island floodplain”, ”lateral bar”, ”levee”, ”medial bar”, ”mining pit”, ”point bar”, ”pond”, ”spur dike”, ”tailings ”, ”terrace”]`
+    -   `mu` uses the inclusive method with `mu_good = ["agriplain", "backswamp", "bank", "cutbank", "flood runner", "floodplain", "high floodplain", " hillside", "island high floodplain", "island floodplain", "lateral bar", "levee", "medial bar", "mining pit", "point bar", "pond", "spur dike", "tailings ", "terrace"]`
 
     **Design Maps**
 
-    -   `stable_grains` for design maps (see grain mobility formulae in the [angular boulders](#rocks) section), with of 1.0 years and *\tau<sub>\*,cr</sub>*--threshold of 0.047.
+    -   `stable_grains` for design maps (see grain mobility formulae in the [angular boulders](#rocks) section), with of 1.0 years and *&tau;<sub>\*,cr</sub>*--threshold of 0.047.
 
 ## Side cavities<a name="sidecav"></a>
 
@@ -553,7 +555,7 @@ From a parametric point of view, side cavities make sense at channel banks to cr
 
 -   `tcd` with a fill threshold value of 1 ft (0.3 m) multiplied with 6 years (in the sample case) and a scour threshold of 100 ft (30.5 m) leads to the exclusion of fill-prone sites.
 
--   `mu` using the inclusive method with `mu_good = [”bank”, ”cutbank”, ”lateral bar”, ”spur dike”, ”tailings”]`.
+-   `mu` using the inclusive method with `mu_good = ["bank", "cutbank", "lateral bar", "spur dike", "tailings"]`.
 
  
 ## Side channels / anabranches<a name="sidechnl"></a>
@@ -563,16 +565,16 @@ An initial decision support on the basis of design maps was contemplated by comp
 *H*-*h* diagram ([Glenn 2015][glenn15]), based on the assumption that the minimum energy per unit force and pixel *H<sub>min</sub>* corresponds to the Froude number *Fr* = 1 with the critical flow velocity *u<sub>c</sub>* and flow
 depth *h<sub>c</sub>*. The pixel unitary discharge results from *q* = *u \* h*, where *u* and *h* are pixel values from the `u` and `h` rasters. Thus, the following system of equations can be used:
 
-  *Fr = 1 <-> 1 = u<sub>c</sub> / (g \* h<sub>c</sub>)<sup>0.5</sup> <-> u<sub>c</sub> = (g \* h<sub>c</sub>)<sup>0.5</sup>*\
+  *Fr = 1 <-> 1 = u<sub>c</sub> / (g \* h<sub>c</sub>)<sup>0.5</sup> <-> u<sub>c</sub> = (g \* h<sub>c</sub>)<sup>0.5</sup>*
 
-  *h<sub>c</sub> = (q<sup>2</sup> / g)<sup>1/3</sup>*\
+  *h<sub>c</sub> = (q<sup>2</sup> / g)<sup>1/3</sup>*
 
-  *q = u\*h*\
+  *q = u\*h*
 
-*-> H<sub>min</sub> = h<sub>c</sub> + u<sub>c</sub><sup>2</sup> / (2g) = 1.5\*(q<sup>2</sup> / g)<sup>1/3</sup>*\
+*-> H<sub>min</sub> = h<sub>c</sub> + u<sub>c</sub><sup>2</sup> / (2g) = 1.5\*(q<sup>2</sup> / g)<sup>1/3</sup>*
 
 
-Thus, the available discharges and related flow velocity `u` / depth `h` rasters could be used for the following calculation (python script sample):\
+Thus, the available discharges and related flow velocity `u` and depth `h` rasters could be used for the following calculation (python script sample):
 
 ```python
 S0 = Slope(dem.raster, "PERCENT_RISE", 1.0))/100
@@ -590,9 +592,9 @@ This sample function uses `arcpy.sa`'s `Slope` function with the arguments `PERC
 However, the underlying 2D numerical model uses the critical flow depth as an iteration criterion for stability, which causes that *S<sub>e,min</sub>* approximately equals *S<sub>0</sub>*. Thus, the *S<sub>e,min</sub>* / *S<sub>0</sub>* ratio is approximately unity and not meaningful. Otherwise, the ratio *S<sub>e,min</sub>* / *S<sub>0</sub>* indicates pixels with excess energy (*S<sub>e,min</sub>* / *S <sub>0</sub> >* 1) allegedly cause erosion. Pixels with energy shortage  (*S<sub>e,min</sub>* / *S <sub>0</sub> <* 1) allegedly result in sediment deposition. Minor topographic change would be expected where the *S<sub>e,min</sub>* / *S <sub>0</sub>*-ratio is close to unity.\
 Unless this problem is not solved, the package indicates the adequacy of side channel construction on lifespan maps using the following criteria:
 
--   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet](#modthresh)
+-   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet](#modthresh).
 
--   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook](#modthresh)
+-   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook](#modthresh).
 
 -   `sidech` needs to be a manually created *GeoTIFF* (or GRID) raster in the `01_Conditions/condition/` directory. The delineation is typically made in a shape file, which is then converted into a raster file. The delineation criteria are [Van Denderen et al. 2017][vandenderen17]:
 
@@ -607,7 +609,7 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
 
 ## Raster data <a name="inpfile"></a>
 
-The file `input_definitions.inp` is stored on the directory `/.templates/`. `input_definitions.inp` contains information about lifespan duration and raster names, which link to Rasters containing spatial information as described in the [Parameters](#par) section. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). The following definitions apply line by line:\
+The file `input_definitions.inp` is stored on the directory `/.templates/`. `input_definitions.inp` contains information about lifespan duration and raster names, which link to Rasters containing spatial information as described in the [Parameters](#par) section. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). The following definitions apply line by line:
 
 |Line No.| [Par.](#par) | Description|
 |:-------|:-------------|:-----------|
@@ -718,9 +720,9 @@ class PARAMETERNAME():
 
 The analysis routines are differentiated between and -functions, which are contained in the file `cLifespanDesignAnalysis.py`.\
 `analyse_`-functions return rasters containing estimated survival times (in years) or on/off values (1/0). An `analyse_`-function will always try to find existing rasters produced from previous analysis functions according to the
-[analysis hierarchy](#order), unless a dimensional hydraulic analysis (`u`, `h` or their combination) is performed. For this reason, `analyse_`-functions use the `verify_raster_info`-function to look up for previous analyses that are stored in `raster_dict_lf`. At the end of an `analyse_`-function,  `raster_dict_lf` is updated using `raster_dict_lf.update(”ras_current”)`. This serial raster analysis produces lifespan rasters, which can be regardlessly converted to design rasters by the `save_manager`-function when the feature properties are set to `self.ds = True` while `self.lf = False` (read more about [adding features](#addfeat)).\
+[analysis hierarchy](#order), unless a dimensional hydraulic analysis (`u`, `h` or their combination) is performed. For this reason, `analyse_`-functions use the `verify_raster_info`-function to look up for previous analyses that are stored in `raster_dict_lf`. At the end of an `analyse_`-function,  `raster_dict_lf` is updated using `raster_dict_lf.update("ras_current")`. This serial raster analysis produces lifespan rasters, which can be regardlessly converted to design rasters by the `save_manager`-function when the feature properties are set to `self.ds = True` while `self.lf = False` (read more about [adding features](#addfeat)).\
 `design_`-functions produce rasters containing specific parameter values, such as the critical grain size in inches. A `design_`-function will update the `raster_dict_ds`-dictionary which is passed to the `save_manager`-function when the feature variable `self.ds = True`.\
-The major difference between the `raster_dict_lf` and `raster_dict_ds`-dictionaries is that the `save_manager()` saves only the last hierarchy-based entry of to produced lifespan rasters but all entries of `raster_dict_ds` to produced design rasters. The combination of multiple parameters into one design raster can be achieved anyway by setting `self.ds = True` while `self.lf = False` (see [add features](#add-feat) section). The latter settings convert lifespan rasters to design
+The major difference between the `raster_dict_lf` and `raster_dict_ds`-dictionaries is that the `save_manager()` saves only the last hierarchy-based entry of to produced lifespan rasters but all entries of `raster_dict_ds` to produced design rasters. The combination of multiple parameters into one design raster can be achieved anyway by setting `self.ds = True` while `self.lf = False` (see [add features](#addfeat) section). The latter settings convert lifespan rasters to design
 rasters.\
 Use the following workflow to implement a new parameter in the code:
 
@@ -737,7 +739,7 @@ Use the following workflow to implement a new parameter in the code:
 
     -   All required threshold values are defined (`feature.threshold_NEW1 = ...`)
 
-5.  In `featureanalysis.py`, add a call of the new function:\
+5.  In `featureanalysis.py`, add a call of the new function:
 
 ```python
 	  if parameter_name == "NEW":
@@ -745,7 +747,7 @@ Use the following workflow to implement a new parameter in the code:
 ```  
 
  
-The template for a new `analyse_NEW`-function in the file `cLifespanDesignAnalysis.py` starts with the general statement of unit conversion (controlled by user input) and continues as follows (pay attention on indentation):\
+The template for a new `analyse_NEW`-function in the file `cLifespanDesignAnalysis.py` starts with the general statement of unit conversion (controlled by user input) and continues as follows (pay attention on indentation):
 
 ```python
  def analyse_NEW(self, threshold_NEW1, ...):
@@ -787,7 +789,7 @@ The template for a new `analyse_NEW`-function in the file `cLifespanDesignAnalys
         self.logger.info(arcpy.GetMessages())
 ```
 
-The template for a new -function in the file `cLifespanDesignAnalysis.py` is as follows (pay attention on indentation):\
+The template for a new -function in the file `cLifespanDesignAnalysis.py` is as follows (pay attention on indentation):
 
 ```python
  def design_NEW(self, threshold_NEW1, ...):
@@ -836,18 +838,17 @@ The currently implemented features are listed in the [Signposts][2] pages and in
 
 3.  Choose a name for the new feature beginning with an uppercase letter followed by lowercase letters only; the name `NewFeature` is subsequently used for illustrative purposes
 
-4.  In `cFeatureLifespan.py` modify the `class RestorationFeature`:\
-
+4.  In `cFeatureLifespan.py` modify the `class RestorationFeature`:
     -   Implement the new feature instantiation when called by adding the following code to `def __init__(self, feature_name, ∗sub_feature )`:
 
 	`if feature_name == "NewFeature" and not(sub_feature):`\
 	`     self.feature = NewFeature()`\
 	`     self.sub = False`\
-	`     self.name = feature_name`\
+	`     self.name = feature_name`
 
 
     -   Please note: the shortname should not have more than 6 characters; otherwise the code will cutoff the shortname
-        automatically.\
+        automatically.
 
     -   Both the `__init__(self)` initiation  and the `NewFeature` instantiation are necessary to facilitate the external access to Methods and Properties.
 
@@ -859,11 +860,11 @@ The currently implemented features are listed in the [Signposts][2] pages and in
 
 6.  Commit changes in `RiverArchitect/ModifyTerrain/cDefinitions.py` :
 
-    -   Append the shortname to `self.id_list = [”backwt”, ”widen”, ”grade”, ”sideca”, ”sidech”, ”elj”, ”fines”, ”box”, ”cot”, ”whi”, ”wil”, ”rocks”, ”gravin”, ”gravou”, ”cust”]`
+    -   Append the shortname to `self.id_list = ["backwt", "widen", "grade", "sideca", "sidech", "elj", "fines", "box", "cot", "whi", "wil", "rocks", "gravin", "gravou", "cust"]`
 
-    -   Append full feature name to `self.name_ _list = [”Backwater”, ”Bermsetback (Widen)”, ”Grading”, ”Sidecavity”, ”Sidechannel”, ”Streamwood”, ”Finesediment”, ”Plantings: Box Elder”, ”Plantings: Cottonwood”, ”Plantings : White Alder”, ”Plantings: Willows”, ”Boulders/rocks”, ”Gravel replenishment”, ”Gravel stockpile ”, ”Custom DEM”]`
+    -   Append full feature name to `self.name_ _list = ["Backwater", "Bermsetback (Widen)", "Grading", "Sidecavity", "Sidechannel", "Streamwood", "Finesediment", "Plantings: Box Elder", "Plantings: Cottonwood", "Plantings : White Alder", "Plantings: Willows", "Boulders/rocks", "Gravel replenishment", "Gravel stockpile ", "Custom DEM"]`
 
-    -   Append feature threshold column (`thresholdvalues.xlsx`) name in  `self.threshold_cols = [”E”, ”Q”, ”G”, ”O”, ”P”, ”R”, ”F”, ”J”, ”K”, ”L”, ”M”, ”N”, ”H”, ”I”, ”S”]`
+    -   Append feature threshold column (`thresholdvalues.xlsx`) name in  `self.threshold_cols = ["E", "Q", "G", "O", "P", "R", "F", "J", "K", "L", "M", "N", "H", "I", "S"]`
 
  
 The template for a new `NewFeature`-class in the file `cFeatureLifespan.py` is as follows (pay attention on indentation), given that no subfeatures apply:
@@ -892,7 +893,7 @@ class Newfeature():
       pass
 ```  
 
-Valid `ID_i` strings are either string of: `”mu bad”, ”mu good”, ”mu method”,”D”, ”d2w low”, ”d2w up”, ”det low”, ”det up”, ”fill”, ”Fr”, ”freq”, ”h”, ”inverse_tcd ”, ”scour”, ”sf”, ”taux”, ”u”`. The `get_thresh_value(”ID_i”)` -function is a routine of the `ThresholdDirector` class which is stored in `LifespanDesign/cThresholdDirector.py`. Modifications of the `ThresholdDirector` class are deprecated and threshold values should be modified in the spreadsheet [`LifespanDesign/.templates/thresholdvalues.xlsx`](#modthresh).
+Valid `ID_i` strings are either string of: `"mu bad", "mu good", "mu method","D", "d2w low", "d2w up", "det low", "det up", "fill", "Fr", "freq", "h", "inverse_tcd ", "scour", "sf", "taux", "u"`. The `get_thresh_value("ID_i")` -function is a routine of the `ThresholdDirector` class which is stored in `LifespanDesign/cThresholdDirector.py`. Modifications of the `ThresholdDirector` class are deprecated and threshold values should be modified in the spreadsheet [`LifespanDesign/.templates/thresholdvalues.xlsx`](#modthresh).
 
  
 If the new feature has subfeatures, the following template applies:
