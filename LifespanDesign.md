@@ -11,10 +11,6 @@ Feature lifespan and design assessment
   * [Run](#run)
   * [Alternative run options<a name="lfrun"></a>](#alternative-run-options-a-name--lfrun----a-)
   * [Output<a name="output"></a>](#output-a-name--output----a-)
-    + [Rasters](#rasters)
-    + [Layouts and Maps<a name="outmaps"></a>](#layouts-and-maps-a-name--outmaps----a-)
-    + [Interpretation](#interpretation)
-    + [Quit module and logfiles](#quit-module-and-logfiles)
 - [Parameter hypothesis<a name="par"></a>](#parameter-hypothesis-a-name--par----a-)
 - [Feature hypothesis<a name="feat"></a>](#feature-hypothesis-a-name--feat----a-)
   * [Backwater<a name="backwtr"></a>](#backwater-a-name--backwtr----a-)
@@ -314,7 +310,7 @@ the [Signposts][2]).
 
 -   `wild` wildcard parameter that can only take on/off values (noData, 0 or 1)
 
-The code uses the `mu` raster to identify feature-adequate morphological units that are stored a `feature.mu_good` list and feature-inadequate units that are stored in a `feature.mu_bad` list. Thus, two approaches are possible: an inclusive approach that limits relevant areas using the `feature.mu_good` list and an exclusive approach that excludes non-relevant areas using the `feature.mu_bad` list. The following morphological units are considered [Wyrick and Pasternack 2014][wyrick14]:\
+The code uses the `mu` raster to identify feature-adequate morphological units that are stored a `feature.mu_good` list and feature-inadequate units that are stored in a `feature.mu_bad` list. Thus, two approaches are possible: an inclusive approach that limits relevant areas using the `feature.mu_good` list and an exclusive approach that excludes non-relevant areas using the `feature.mu_bad` list. The following morphological units are considered [Wyrick and Pasternack 2014][wyrick14]:
 
 |Morphological Units |  |
 |:-------------------|:-|
@@ -457,7 +453,7 @@ The survival analysis of plantings assumes a general cutting length of min. 7 ft
 -   Box Elder\
     Parameters as used in the sample case (extracted from [Friedman and Auble 1999][friedman99] and [Kui and Stella 2016][kui16a]): `h` (exclude all
     submerged regions for more than 1'000 cfs), `taux` (threshold of 0.047) and `d2w` (lower threshold is 3 ft (1 m) and upper threshold is 6 ft (2 m));\
-    The maximum submergence duration supported by Box Elder cuttings is 85 days per year. The *LifespanDesign* module uses the  the discharge that is exceeded during 85 days per year to limit Box Elder plantings to regions that are not inundated at that discharge ()85-days submergence criterion).
+    The maximum submergence duration supported by Box Elder cuttings is 85 days per year. The *LifespanDesign* module uses the  discharge that is exceeded during 85 days per year to limit Box Elder plantings to regions that are not inundated at that discharge ()85-days submergence criterion).
 
 -   Cottonwood\
     Parameters as used in the sample case (extracted from [Stromberg et al. 1993][stromberg93]; [Polzin and Rood 2006][polzin06]; [Wilcox and Shafroth 2013][wilcox13]; [Bywater-Reyes 2015][bywater15]; [Kui and Stella][kui16a]): `hyd` (*h >=* 1.5*\**0.2*\**7 ft \[2.13 m\] and *u >=* 3.0 fps), `tcd` (scour*>=* 0.1*\**0.8*\**7 ft \[2.13 m\] *\**6 years and fill *>=* 0.8*\**0.2*\**7 ft*\**6 years) and `d2w` (lower threshold is 5 ft and upper threshold is 10 ft);\
@@ -492,7 +488,7 @@ The minimum required grain sizes are determined in a two-way analysis (i.e., two
     *D<sub>cr</sub>* =  *SF* *\* u<sup>2</sup> \* n<sup>2</sup>* / *\[(s - 1) \* h<sup>1/3</sup> \* \tau<sub>\*,cr</sub> \]*
 
 2.  `ds_rocks_Dcr` is a derivative of the Chézy formula using the energy slope:\
-    *D<sub>cr</sub>* = *SF* *\* h \* S<sub>e</sub>* / *\[(s - 1) \* \tau<sub>\*,cr</sub> ]*
+    *D<sub>cr</sub>* = *SF* *\* h \* S<sub>e</sub>* / *\[(s - 1) \* &tau;<sub>\*,cr</sub> ]*
 
 where:
 
@@ -510,7 +506,7 @@ where:
 
 - *u* is the flow velocity (pixel-wise, in fps or m/s);
 
-- *\tau<sub>\*,cr</sub>* is the threshold value of dimensionless bed shear stress for incipient grain motion, equal to 0.047.
+- *tau<sub>\*,cr</sub>* is the threshold value of dimensionless bed shear stress for incipient grain motion, equal to 0.047.
 
 The energy slope maps result from computing the theoretic energy height maps as `ras_energy` = `dem.raster` + `h.raster` + `u.raster`<sup>2</sup>/(2 *g*), where *g* denotes gravitational acceleration and the hydraulic rasters correspond to the highest modeled discharge.
 
@@ -607,11 +603,9 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
     -   Structures should be placed in the side channel to control the flow re-partitioning and to avoid flow separation in the main channel.
 
 
-
 # Input definition files<a name="inp"></a>
 
 ## Raster data <a name="inpfile"></a>
-
 
 The file `input_definitions.inp` is stored on the directory `/.templates/`. `input_definitions.inp` contains information about lifespan duration and raster names, which link to Rasters containing spatial information as described in the [Parameters](#par) section. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). The following definitions apply line by line:\
 
@@ -687,7 +681,7 @@ The best position of restoration features and their lifespans depend on multiple
     Internal raster name: `ras_d2w` (relevant, e.g., for plantings and terrain grading)
 
 The dimensional hydraulic maps need to be invoked before any other analysis is performed because the *u* and *h* maps are the only ones that entirely cover the area of interest, without "`noData`" pixels.\
-Every `feature` has a `feature.parameter_list` attribute containing a list of parameters that determine the feature lifespan and applicability space. The parameters are ordered in the `feature.parameter_list` according to the hierarchy. Once the last element of `feature.parameter_list` is processed and stored in the cache folder, the code exits the loop and copies the last `ras_parameter` to the `Output/Rasters/condition/` folder. This copy is renamed `lfshortname`, where the usage of shortnames (see list in the [Signposts][2] pages) is necessary because `arcpy` cannot save or copy raster with names exceeding 13 characters when GRID rasters are used.
+Every `feature` has a `feature.parameter_list` attribute containing a list of parameters that determine the feature lifespan and applicability space. The parameters are ordered in the `feature.parameter_list` according to the hierarchy. Once the last element of `feature.parameter_list` is processed and stored in the cache folder, the code exits the loop and copies the last `ras_parameter` to the `Output/Rasters/condition/` folder. This copy is renamed `lf_shortname`, where the usage of shortnames (see list in the [Signposts][2] pages) is necessary because `arcpy` cannot save or copy raster with names exceeding 13 characters when GRID rasters are used.
 
 ## Add parameters<a name="addpar"></a>
 
@@ -696,7 +690,7 @@ parameters require new input rasters in addition to the list in the [Signposts][
 
 1.  Create *GeoTIFF* parameter rasters in the folder `01_Conditions/condition/`.
 
-2.  Add a new parameter class in the file `cParameters.py` (cf. below explanations).
+2.  Add a new parameter class in the file `cParameters.py` (see below explanations).
 
 3.  Add a new function called `analyse_parameter` to the `ArcPyAnalysis` class in the file (see the [add-analysis](#addana) section ) or change existing analysis for using the new parameter.
 
