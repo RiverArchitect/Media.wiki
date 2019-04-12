@@ -42,7 +42,7 @@ The GUI start-up takes a couple of seconds because the module updates reach info
 ![mtgui](https://github.com/sschwindt/RiverArchitect/tree/master/images/gui_start_mt.PNG)
 
 To start with the *ModifyTerrain* module, first a feature set must be chosen from the dropdown menu, which limits to "CUSTOM", "Widen" and "Grading". Second, a `condition` (see [Signposts][2]) needs to be defined, which requires a click on
-the "Verify" button to update the windows. This behavior differs from the [[*LifespanDesign*][3]][3] and [[*MaxLifespan*][4]][4] modules, where the verification is integrated in the run dropdown menu.
+the "Verify" button to update the windows. This behavior differs from the [*LifespanDesign*][3] and [*MaxLifespan*][4] modules, where the verification is integrated in the run dropdown menu.
 
 
 ## Input: Set initial DEM input folder
@@ -53,6 +53,7 @@ For terrain modifications, the module requires an input topo (DEM), which it loo
 
 A particularity of this module is that it enables running analysis for specific river reaches, which can be renamed and the reach extents can be modified. By default, the module analyzes all reaches which are defined in a spreadsheet stored in
 `/ModifyTerrain/.templates/computationextents.xlsx`.
+
 ![compextents](https://github.com/sschwindt/RiverArchitect/raw/master/images/computation_extents_illu.jpg)
 
 This spreadsheet can be opened by clicking on the `Modify Reaches` dropdown menu and then "`DEFINE REACHES`".
@@ -119,7 +120,7 @@ The *ModifyTerrain* module has no standalone statement and it is recommended to 
     `unit_system` must be either "us" or "si"\
     `feature_ids` is a list of features shortnames ([Signposts][2])\
     `topo_in_dir` is an input directory for DEM and depth to groundwater table rasters\
-    `feat_in_dir` is an input directory for feature max. lifespan rasters; for custom DEMs, this can be a dummy directory\
+    `feat_in_dir` is an input directory for feature max. lifespan rasters; for custom DEMs `feat_in_dir` can be a dummy directory\
     `reach_ids` is a list of reach names to limit the analysis
 
 7.  The DEM Modification is launched by calling the *ModifyTerrain* object that outputs the calculation logfile with volume change information: `logfile = mt()`
@@ -132,7 +133,7 @@ The *ModifyTerrain* module has no standalone statement and it is recommended to 
 
 11. Automatically generated DEMs of adapted terrain after grading or widening can be mapped by looping over relevant reach IDs as []defined in the reach-defining workbook](#mtsetreaches)\
 	`for rID in reach_ids:`\
-	`    mapper.map_reach(rID, feature_shortname , volume_type=-1)`\
+	    `    mapper.map_reach(rID, feature_shortname , volume_type=-1)`\
     If `volume_type` is -1, excavation areas are mapped and if the is 1, fill areas are mapped.
 
 12. Terrain elevation differences between an initial (condition-defined) DEM and a customary modified DEM can be mapped with: `mapper.map_custom(self. in vol , volume_type=...)`
@@ -213,54 +214,54 @@ Other routines for the automated generation of modified terrains can be added as
 1.  Create new function in the `ModifyTerrain` class (file `.../ModifyTerrain/cModifyTerrain.py`), which contains routines for creating a new DEM, for example:
 
 ```python
-	  def create_new_dem(self, feat_id, extents):
-	    self.logger.info("") 
-	    feature_name = self.features.feat_name_dict[feat_id]
-	    self.logger.info("* *   * *   * * " + feature_name.capitalize() + " * *   * *  * *")
-	    # set arcpy env
-	    arcpy.gp.overwriteOutput = True
-	    arcpy.env.workspace = self.cache
-	    if not (type(extents) == str):
-	      try:
-	        # XMin, YMin, XMax, YMax
-	        arcpy.env.extent = arcpy.Extent(extents[0], extents[1], extents[2], extents[3])
-	      except:
-	        self.logger.info("ERROR: Failed to set reach extents.")
-	        return (-1)
-	    else:
-	      arcpy.env.extent = extents
-	    # arcpy.CheckOutExtension('Spatial')  # check out license if needed
+  def create_new_dem(self, feat_id, extents):
+    self.logger.info("") 
+    feature_name = self.features.feat_name_dict[feat_id]
+    self.logger.info("* *   * *   * * " + feature_name.capitalize() + " * *   * *  * *")
+    # set arcpy env
+    arcpy.gp.overwriteOutput = True
+    arcpy.env.workspace = self.cache
+    if not (type(extents) == str):
+      try:
+        # XMin, YMin, XMax, YMax
+        arcpy.env.extent = arcpy.Extent(extents[0], extents[1], extents[2], extents[3])
+      except:
+        self.logger.info("ERROR: Failed to set reach extents.")
+        return (-1)
+    else:
+      arcpy.env.extent = extents
+    # arcpy.CheckOutExtension('Spatial')  # check out license if needed
 	
-	    # get feature maximum lifepsan raster (or any other input raster):
-	    feat_act_ras = self.get_action_raster(feat_id)
-	    # set NoData values to 0:
-	    feat_ras_cor = Con(IsNull(feat_act_ras), self.null_ras, feat_act_ras)
-	    self.logger.info("  >> Calculating DEM after terrain " + feature_name + " ... ")
+    # get feature maximum lifepsan raster (or any other input raster):
+    feat_act_ras = self.get_action_raster(feat_id)
+    # set NoData values to 0:
+    feat_ras_cor = Con(IsNull(feat_act_ras), self.null_ras, feat_act_ras)
+    self.logger.info("  >> Calculating DEM after terrain " + feature_name + " ... ")
 	
-	    # assign a dem for modification (see descriptions below)
-	    if self.raster_info.__len__() > 0 and not ("diff" in self.raster_info):
-	      # use modified DEM if there was a prior automated modification
-	      self.logger.info("   ... based on " + str(self.raster_info) + "-DEM  ... ")
-	      dem = self.raster_dict[self.raster_info]
-	      ...add other required rasters
-	    else:
-	      # use condition DEM if there was no prior raster modification 
-	      dem = self.ras_dem
-	      ...add other required rasters
+    # assign a dem for modification (see descriptions below)
+    if self.raster_info.__len__() > 0 and not ("diff" in self.raster_info):
+      # use modified DEM if there was a prior automated modification
+      self.logger.info("   ... based on " + str(self.raster_info) + "-DEM  ... ")
+      dem = self.raster_dict[self.raster_info]
+      ...add other required rasters
+    else:
+      # use condition DEM if there was no prior raster modification 
+      dem = self.ras_dem
+      ...add other required rasters
 	
-	    # IMPLEMENT FORMULAE HERE
-	    new_dem = ...some function...
-	    # calculated difference DEM for volume calculation
-	    new_dem_diff_neg = ...
-	    new_dem_diff_pos = ...
+    # IMPLEMENT FORMULAE HERE
+    new_dem = ...some function...
+    # calculated difference DEM for volume calculation
+    new_dem_diff_neg = ...
+    new_dem_diff_pos = ...
 	
-	    # update class dictionaries (communicate modifications)
-	    self.raster_dict.update({feat_id[0:3] + "_diffneg": new_dem_diff_neg})
-	    self.raster_dict.update({feat_id[0:3] + "_diffpos": new_dem_diff_pos})
-	    self.raster_info = feat_id[0:3]
-	    self.raster_dict.update({self.raster_info: new_dem})
+    # update class dictionaries (communicate modifications)
+    self.raster_dict.update({feat_id[0:3] + "_diffneg": new_dem_diff_neg})
+    self.raster_dict.update({feat_id[0:3] + "_diffpos": new_dem_diff_pos})
+    self.raster_info = feat_id[0:3]
+    self.raster_dict.update({self.raster_info: new_dem})
 	
-	    # arcpy.CheckInExtension('Spatial')  # release license if necessary	
+    # arcpy.CheckInExtension('Spatial')  # release license if necessary	
 ```
 
    
