@@ -6,7 +6,9 @@ In brief: Commandline scripts for creating input rasters for `conditions`.
 
 Beyond the fully automated generation of many Raster and shapefile types for stream design and restoration, an additional Toolbox is available that helps to prepare input files such as detrended digital elevation models, depth to groundwater Rasters or flow duration curves. Moreover, routines for the hydraulic design of pool-riffle sequences or flood analysis are available, where the flood analysis applies to the U.S. Army Corps of Engineers' [`HEC-SPP`][hecspp] software. The *Tools* routines are located in `RiverArchitect/Tools/`. Using the tool routines (*Python* files)requires basic knowledge of *Python* and manual modifications of particular codes.
 
-# Main Tool scripts
+# Scripts
+
+## Main Tool scripts
 
 Run the following scripts with Esri's *Python* environment (typically: `C:/Python27/ArcGISx6410.X`)
 
@@ -27,7 +29,7 @@ Run the following scripts with Esri's *Python* environment (typically: `C:/Pytho
  - `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows x64.
  
 
-# Class and Function files
+## Class and Function files
 
 The code execution depends on the following folders and scripts:
 
@@ -48,6 +50,29 @@ The code execution depends on the following folders and scripts:
  - `cPoolRiffle.py` provides routines for designing self-sustaining pool-riffle channels.
 
  - `fTools.py` is a set of functions used by other Python applications within this folder.
+ 
+
+# Make Morphological Unit Rasters
+
+The `make_mu.py` script calculates instream morphological unit Rasters according to [Wyrick and Pasternack (2014)][wyrick14].  The script requires:
+
+ -  `cMorphUnit.py`;
+ -  A flow velocity raster of the average annual low discharge;
+ -  A flow depth raster of the average annual low discharge.
+
+
+# Make Depth to Groundwater Raster
+The `make_d2w.py` script calculates a depth to the groundwater DEM.  The script requires:
+
+The script requires:
+
+ -  `cDepth2Groundwater.py`
+ -  A terrain DEM (or DTM)
+ -  A low-level discharge Raster.
+ 
+The low-level discharge raster should correspond to the minimum annual flow, based on the assumption that the groundwater table in the vicinity of the river corresponds to its water surface elevation, and that the minimum annual discharge marks the moment of highest water stress for plants.
+
+# Make Detrended DEM Raster
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
