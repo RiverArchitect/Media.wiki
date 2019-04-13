@@ -48,8 +48,7 @@ The below figure shows the *HabitatEvaluation* GUI at start-up.
 
 
 To begin a habitat evaluation, the module first requires a definition of relevant fish species and lifestages that it [reads from a workbook](#hefish).
-Second, []hydraulic habitat suitability rasters](#hemakehsi) and related discharge exceedance probabilities need to be calculated. The latter step creates habitat conditions, which can now be selected. Once a habitat condition is selected, the next step [combines flow depth and velocity habitat suitability rasters](#herunchsi). Finally, [**AUA** is computed](#herunaua) based on combined habitat suitability rasters, with or without *cover*.
-
+Second, [hydraulic habitat suitability rasters](#hemakehsi) and related discharge exceedance probabilities need to be calculated. The latter step creates habitat conditions, which can now be selected. Once a habitat condition is selected, the next step [combines flow depth and velocity habitat suitability rasters](#herunchsi). Finally, [**AUA** is computed](#herunaua) based on combined habitat suitability rasters, with or without *cover*.
 
 
 ## Input: Fish<a name="hefish"></a>
