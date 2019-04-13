@@ -55,7 +55,7 @@ The flowchart below illustrates the application principle of
 *River Architect*'s modules and external input data for designing
 river modification and habitat enhancing projects. The modules and tool-scripts can also be
 individually applied for other purposes than suggested in the
-flowchart.\
+flowchart.
 
 ![flowchart](https://github.com/sschwindt/RiverArchitect/raw/master/images/flowchart.png)
 
