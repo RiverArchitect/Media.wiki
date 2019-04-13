@@ -170,7 +170,7 @@ the [Signposts][2] and the [*ModifyTerrain* Wiki][5].
 
     -   `cInputOutput.py` contains classes required for reading and writing data, as well as calculation progress logging.
 
-    -   `cMorphUnit.py` provides routines for calculating instream morphological units ([Wyrick and Pasternack 2014][wyrick14b]).
+    -   `cMorphUnit.py` provides routines for calculating instream morphological units ([Wyrick and Pasternack 2014][wyrick14]).
 
     -   `cPoolRiffle.py` provides routines for designing self-sustaining pool-riffle channels.
 
