@@ -7,7 +7,7 @@
 - [Parameter hypothesis](LifespanDesign-parameters)
 - [Feature hypothesis](River-design-features)
 - [Input definition files](LifespanDesign-input-files)
-- [**Code extension and modification**](LifespanDesign-code)
+- **Code extension and modification**
   * [Conventions](#conventions)
   * [Order of analysis and temp (.cache) raster names](#order)
   * [Add parameters](#addpar)
@@ -25,7 +25,7 @@ The code can be extended with new parameters (e.g., direct shear stress output f
 The rasters creation results from and functions that are stored in `cLifespanDesignAnalysis.py`. functions create rasters with lifespan data (0 to 20 years in the sample case) and functions create rasters with design parameters such as the required stables grain size of angular boulders (rocks).\
 Class names start with an upper case letter and do not contain any special characters, also excluding dash or underscore signs. Instantiations of classes are all lower case letters. Features, Parameters and Analysis classes are stored in separate files called `cFeatureLifespan.py`, `cParameters.py` and `cLifespanDesignAnalysis.py`, respectively. In addition, Feature classes may inherit subfeature classes from files names `cSubfeature.py`, for example `cPlants.py`.\
 Function names consist of lower case letters only and the underscore sign "\_" separates words.\
-All class names, variable names and function names are in alphabetic order (a = up, z = down), except the s, which determine the run hierarchy (see [Signposts][2] pages).
+All class names, variable names and function names are in alphabetic order (a = up, z = down), except the s, which determine the run hierarchy (see [Signposts][2]).
 
 ## Order of analysis and temp (.cache) raster names<a name="order"></a>
 
@@ -206,7 +206,7 @@ The template for a new -function in the file `cLifespanDesignAnalysis.py` is as 
  
 ## Extend features<a name="addfeat"></a>
 
-The currently implemented features are listed in the [Signposts][2] pages and in the above [Features](#feat) section. New features can be implemented in the `cFeatureLifespan.py` file using the following workflow:
+The currently implemented features are listed in the [Signposts][2] pages and on the [Features](River-design-features) page. New features can be implemented in the `cFeatureLifespan.py` file using the following workflow:
 
 1.  Ensure that all required parameters are available (see [Parameter lists](#par) and [Add parameters](#addpar).
 
