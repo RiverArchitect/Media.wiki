@@ -5,8 +5,8 @@ Feature lifespan and design assessment
 - [Feature lifespan and design assessment][3]
 - [Introduction to lifespan and design mapping][3]
 - [Quick GUIde to lifespan and design maps][3]
-- [**Parameter hypotheses**](LifespanDesign-parameters)
-- [Feature hypothesis](River-design-features)
+- **Parameter hypotheses**
+- [River design and restoration features](River-design-features)
 - [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](LifespanDesign-code)
 
@@ -32,7 +32,7 @@ the [Signposts][2]).
 
 -   `mu` are the morphological units (strings; see also [Wyrick and Pasternack 2014][wyrick14])
 
--   `Se` is the energy slope (dimensionless hydraulic vraible; cf. [angular boulders](#rocks) and [side channels](#sidechnl))
+-   `Se` is the energy slope (dimensionless hydraulic vraible; cf. [angular boulders](#rocks) and [side channels](River-design-features))
 
 -   `scour` corresponds to annual erosion rates (length units, see also[Wyrick and Pasternack 2016][wyrick16])
 
