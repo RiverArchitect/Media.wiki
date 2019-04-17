@@ -10,7 +10,7 @@ Maximum Lifespan Assessment (MaxLifespan)
     + [Layouts and Maps](actoutmaps)
   * [Quit module and logfiles](#actquit)
 - [Working principle](#actprin)
-- [Code modification: Add feature sets for maximum lifespan maps](#cactcode)
+- [Code modification: Add feature sets for maximum lifespan maps](#actcode)
 ***
 
 # Introduction to maxium (best) lifespan mapping<a name="actintro"></a>
