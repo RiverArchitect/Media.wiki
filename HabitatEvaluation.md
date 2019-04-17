@@ -23,6 +23,7 @@ Habitat Evaluation
   * [Usable habitat area calculation](Habitat-working-principles#hewuamethods)
 - [Modify Fish Template (Code modification)](Fish-modification#hecode)
 
+***
 
 # Introduction to Habitat Suitability evaluation<a name="heintro"></a>
 
