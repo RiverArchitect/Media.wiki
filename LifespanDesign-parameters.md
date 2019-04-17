@@ -2,7 +2,6 @@
 Feature lifespan and design assessment
 ======================================
 
-- [Feature lifespan and design assessment][3]
 - [Introduction to lifespan and design mapping][3]
 - [Quick GUIde to lifespan and design maps][3]
 - **Parameter hypotheses**
