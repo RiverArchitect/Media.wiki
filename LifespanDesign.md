@@ -1,7 +1,6 @@
 Feature lifespan and design assessment
 ======================================
 
-- [**Introduction to feature lifespan and design assessment**](#feature-lifespan-and-design-assessment)
 - [**Introduction to lifespan and design mapping**](#lfintro)
 - [**Quick GUIde to lifespan and design maps**](#lfgui)
   * [Interface and choice of features](#interface-and-choice-of-features)
@@ -11,7 +10,7 @@ Feature lifespan and design assessment
   * [Run](#run)
   * [Alternative run options](#lfrun)
   * [Output](#output)
-- [Parameter hypothesis](LifespanDesign-parameters)
+- [Parameter hypotheses](LifespanDesign-parameters)
 - [River design and restoration features](River-design-features)
 - [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](#code)
