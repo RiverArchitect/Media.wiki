@@ -13,19 +13,18 @@ Habitat Evaluation
   * [Calculate AUA](#herunaua)
   * [Output and application in stream restoration projects](#heoutput)
   * [Quit module and logfile](#quit-module-and-logfile)
-- [Working principles](#heprin)
-  * [Cover HSI: Substrate](#subshsi)
-  * [Cover HSI: Boulder](#bouhsi)
-  * [Cover HSI: Cobble](#cobhsi)
-  * [Cover HSI: Streamwood](#woohsi)
-  * [Cover HSI: Vegetation](#veghsi)
-  * [Cover HSI combination methods](#hecombinecov)
-  * [Usable habitat area calculation](#hewuamethods)
-- [Code modification: Changing the structure of Fish.xlsx](#hecode)
+- [Working principles](Habitat-working-principles#heprin)
+  * [Cover HSI: Substrate](Habitat-working-principles#subshsi)
+  * [Cover HSI: Boulder](Habitat-working-principles#bouhsi)
+  * [Cover HSI: Cobble](Habitat-working-principles#cobhsi)
+  * [Cover HSI: Streamwood](Habitat-working-principles#woohsi)
+  * [Cover HSI: Vegetation](Habitat-working-principles#veghsi)
+  * [Cover HSI combination methods](Habitat-working-principles#hecombinecov)
+  * [Usable habitat area calculation](Habitat-working-principles#hewuamethods)
+- [Modify Fish Template (Code modification)](Fish-modification#hecode)
 
 
-
-# Introduction to Habitat Suitability evaluation
+# Introduction to Habitat Suitability evaluation<a name="heintro"></a>
 
 The *HabitatEvaluation* module creates habitat suitability index (*HSI*) rasters for various fish species and combines multiple HSI rasters into a composite habitat suitability index raster (*cHSI* or *CSI*). The habitat suitability index ranges between 0.0 and 1.0, according to [Bovee (1986)][bovee86]. It uses a threshold value for defining valuable habitat, which is initially set to 0.4 (i.e., *HSI* values between 0.0 and 0.4 or `NoData` are considered as *"non-habitat"* and values between 0.4 and 1.0 correspond to valuable habitat). 
 A minimum of three normal discharges within the annual flow duration curve should be analyzed (e.g., the *Q<sub>300</sub>*, *Q<sub>200</sub>* and *Q<sub>100</sub>* denote the flows that are exceeded during 300, 200 and 100 days per year, respectively). The [*River Architect Tools*][8] provide the routine to produce flow duration curves if required. *HabitatEvaluation* uses the annual flow exceedance probabilities that are associated with the *cHSI* rasters for summing up
@@ -33,14 +32,14 @@ the surface where the *cHSI* is larger than the threshold value. This surface co
 
  - [Quick Guide](#hequick) to the application of the GUI.
 
- - [Working principles](#heprin) of the habitat asessment.
+ - [Working principles](Habitat-working-principles#heprin) of the habitat asessment.
 
- - [Code modification possibilities](#hecode).
+ - [Modify Fish templates (Code modification possibilities)](Fish-mdoficiation#hecode).
 
 
 # Quick GUIde to habitat suitability evaluation<a name="hequick"></a>
 
-## Main window set-up and run
+## Main window set-up and run<a name="hegui"></a>
 
 The below figure shows the *HabitatEvaluation* GUI at start-up.
 
@@ -69,7 +68,7 @@ Ensure the application of the correct unit system; the drop down menu in the `Fi
 
 The base scenario provides habitat suitability curves for four sample fish species. More fish species can easily be appended by copy-pasting the template frame (area in thick borders in the `template` sheet) after the last defined fish species. For example, if another fish species is added to the base scenario, cells `C2` to `J83` from the `template` sheet are copied and pasted at cell `AI2` in the `fish` sheet. However, the number of lifestages per fish species and the above-stated rows need
 to be respected when entering piece-wise linear habitat suitability functions.\
-The structure of `Fish.xlsx` must not be modified (inserting or deleting rows or columns), unless the module's source code is also changed (not recommended). If the structure is changed anyway, the module needs to be modified as explained in the [code section](#hecode).\
+The structure of `Fish.xlsx` must not be modified (inserting or deleting rows or columns), unless the module's source code is also changed (not recommended). If the structure is changed anyway, the module needs to be modified as explained in the [code section](Fish-modification#hecode).\
 Note that any relevant species-lifestage needs to have at least one entry for the velocity habitat suitability curve, as the module uses this first data cell in every column to verify if it contains data or not. For example, if a substrate habitat suitability curve is given, but the velocity habitat suitability curve is left blank, the concerned lifestage will not be considered relevant.\
 The module uses the piece-wise linear curves of habitat suitability indices to interpolate the HSI value of raster pixels. For example, if a velocity raster's pixel has a value of 0.51 (fps or m/s), the module looks up the HSI values related to the next smaller provided value (e.g., 0.5 fps or m/s) and the next higher value (e.g., 0.6 fps or m/s) and linearly interpolates the habitat suitability index for 0.51 (fps or m/s).
 
@@ -77,13 +76,13 @@ The module uses the piece-wise linear curves of habitat suitability indices to i
 
 The module provides the options of either using the geometric mean or the product to combine depth and velocity rasters (and eventually cover rasters). The following formulae are implemented to combine a depth HSI raster *DHSI* with a velocity HSI raster *VHSI* to a *cHSI* raster **if no cover applies**:
 
-Geometric mean: *cHSI = (DHSI · VHSI)<sup>1/2</sup>*
+Geometric mean: *cHSI = (DHSI · VHSI)<sup>1/2</sup>*\
 Product: *cHSI = DHSI · VHSI*
 
 
 **If** a **cover** HSI raster *covHSI* is used, the following formulae **apply**:
 
-Geometric mean: *cHSI = (DHSI · VHSI · covHSI)<sup>1/3</sup>*
+Geometric mean: *cHSI = (DHSI · VHSI · covHSI)<sup>1/3</sup>*\
 Product: *cHSI = DHSI · VHSI · covHSI*
 
 The cover HSI raster *covHSI* represents the maximum pixel values of applied [cover types](#hecombinecov).
@@ -155,64 +154,9 @@ The `RiverArchitect/HabitatEvaluation/AUA/condition_fil.xlsx` workbook contains 
 For example, a relevant question can be "What was the annually usable habitat area for juvenile Chinook salmon in the year 2008 compared with 2014?" Comparing both the AUA in `2008_chj.xlsx` and the AUA in `2014_chj.xlsx` answers the question.\
 Another relevant question is "How much did terraforming increase AUA?". To answer this question, the habitat conditions of a (hydraulic) `condition` need to be evaluated based on 2D hydrodynamic model outputs for multiple discharges within the annual flow duration curve. Then, layer 1 terraforming features (see [Introduction][1]) and the [*ModifyTerrain*][5] module, need to be implemented into the DEM of the `condition`. The 2D hydrodynamic model needs to be re-run using the modified DEM and the same set of multiple annual flow duration discharges. Based on the sets of hydraulic rasters (flow depth and velocity), the *HabitatEvaluation* module can compute the AUA for both conditions and selected fish species, e.g., AUA of a 2014 DEM for juvenile Chinook salmon is originally calculated in `2014_chj` and the AUA of the modified (terraformed) 2014 DEM will be contained in `2014_lyr10_chj`. Comparing the `J2` cells of both workbooks reveals the net gain in AUA. When multiple restoration variants have to be compared, the net gain in AUA of all variants can be vetted against construction costs to obtain a price in terms of US\$ per acre (or m<sup>2</sup>) gain in AUA.
 
-## Quit module and logfile
+## Quit module and logfile<a name="hequit"></a>
 
 The best option to quit the module is the `Close` dropdown menu if no background processes are going on (see terminal messages), where also the processing `habitat_evaluation.log` (or `logfile.log`) logfile can be opened and reviewed for any error messages.
-
-# Working principles<a name="heprin"></a>
-
-## Cover HSI: Substrate<a name="subshsi"></a>
-
-A `dmean` raster is needed in the `RiverArchitect/01_Conditions/condition/` folder. If this box is checked,
-a `substrate_hsi` raster is created in `RiverArchitect/HabitatEvaluation/HSI/condition/`. The applied Habitat
-Suitability Curves can be adapted by clicking on the `Edit HSCs` button.
-
-## Cover HSI: Boulder<a name="bouhsi"></a>
-
-A `boulder` shapefile containing polygons with boulder sizes (diameters) needs to be available in `RiverArchitect/HabitatEvaluation/Cover/condition/`. The polygons need to be manually delineated for the entire region of interest. The module will convert boulder size information into a raster and retain boulders with a size larger than a threshold value. Areas, where the boulder presence covers more than 30\% of the surface get assigned an HSI value of 0.5. Both the 30\% surface ratio and the associated HSI of 0.5 can be changed for every [fish species and lifestage](#hefish).
-
-## Cover HSI: Cobble<a name="cobhsi"></a>
-
-A `cobble` raster containing substrate sizes (cobble diameters) needs to be available in `RiverArchitect/HabitatEvaluation/HSI/condition/`. The module will evaluate the percentage of area that is covered with cobble larger than a threshold value (grain size). Areas, where the percentage area covers more than 30\% of the surface get assigned an HSI value of 0.3. Both the 30\% surface ratio and the associated HSI of 0.3 can be changed for every [fish species and lifestage](#hefish).
-
-
-## Cover HSI: Streamwood<a name="woohsi"></a>
-
-A `streamwood` shapefile containing polygons with single wood elements needs to be available in `RiverArchitect/HabitatEvaluation/HSI/condition/`. The module draws polygons with a user-defined radius around the streamwood polygons and
-assigns a value of `1` to these polygons. The new polygons are converted into a raster and an HSI value of 0.3 is assigned to `1`-pixels. The user-defined radius and the associated HSI of 0.3 can be changed for every [fish species and lifestage](#hefish).
-
-
-## Cover HSI: Vegetation<a name="veghsi"></a>
-
-A `plantings` shapefile containing polygons with single plants needs to be available in `RiverArchitect/HabitatEvaluation/HSI/condition/`. The module draws polygons with a user-defined radius around the plant polygons and assigns a value of `1` to these polygons. The new polygons are converted into a raster and an HSI value of 0.3 is assigned to `1`/pixels. The user-defined radius and the associated HSI of 0.3 can be changed for every [fish species and lifestage](#hefish).
-
-
-## Cover HSI combination methods<a name="hecombinecov"></a>
-
-The cover rasters are combined by selecting the maximum value of the superposition of applied cover types: `covHSI
-= arcpy.sa.Float(arcpy.sa.CellStatistics(applied_covers, ”MAXIMUM”, ”DATA”))`, where `applied_covers` is a list of `arcpy.Raster()`s of applied cover types.
-
-## Usable habitat area calculation<a name="hewuamethods"></a>
-
-The usable area is measured by converting *cHSI* rasters to polygon shapefiles using `arcpy.RasterToPolygon_conversion(cHSI, polygon_shp, ”NO_SIMPLIFY”)`. The area of single polygons is calculated by `arcpy.CalculateAreas_stats(polygon_shp, self.cache + ... + ”aua_eval.shp”)`. The polygon areas are summed up in a loop over the polygons (`with arcpy.da.UpdateCursor(self.cache + ... + ”aua_eval.shp”, ”F_AREA”)as cursor: for row in cursor: area += float (row[0])`). The `area` variable contains the usable habitat area for every discharge-related *cHSI* raster and it is eventually written in column `G` of `condition_fil.xlsx`.
-
-# Code modification: Changing the structure of Fish.xlsx<a name="hecode"></a>
-
-The `Fish.xlsx` workbook is read by the `Fish` class stored in `cFish.py`. The start rows for reading velocity, depth, substrate, mineral cover and vegetation cover habitat suitability curves from the workbook are hard-coded in the `self.parameter_rows` dictionary of the `Fish` class. If rows were deleted or inserted, `self.parameter_rows` needs to be adapted.
-
--   `"u": row - row` needs to correspond to the row number where the flow velocity-related habitat suitability curve starts.
-
--   `"h": row - row` needs to correspond to the row number where the flow depth-related habitat suitability curve starts.
-
--   `"substrate": row - row` needs to correspond to the row number where the substrate-related (*D*) habitat suitability curve starts.
-
--   `"cov_min": row - row` needs to correspond to the row number where the mineral cover (cobbles and boulders)-related habitat suitability curve starts.
-
--   `"cov_veg": row - row` needs to correspond to the row number where the vegetation cover (plants and wood)-related habitat suitability curve starts.
-
-The insertion or deletion of rows can be easily and robustly adapted by changing the above dictionary items.\
-However, changing or deleting columns is more complex because the module is coded in a manner that it can theoretically read an infinite number of fish species, but always limited to the same number of lifestages.
-Preferably omit non-relevant lifestages (do not put any number). Otherwise, change the code where read columns are relative incremental increases of numeric column values, starting at `self.species_row = 2`. For example, the `"spawning"` lifestage is at first place, and therefore, its relative column is `1`. The `"fry"` lifestage is at second place but it needs to jump over an extra column. Therefore, the relative column of `"fry"` is `3`, the relative column of `"juvenile"` is `5`, and the relative column of `"adult"` is `7`. If another lifestage is used for any fish species, it needs to match one of the before mentioned stored in the `self.ls_col_add` dictionary of the `Fish` class. For example, the base scenario uses *Lamprey* fish and an `"ammocoetes"` lifestage instead of `"fry"`. Therefore, the entry `{"ammocoetes": 3}` needs to be added to `self.ls_col_add`.
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
