@@ -1,5 +1,18 @@
-# Parameter hypothesis<a name="par"></a>
+***
+Feature lifespan and design assessment
+======================================
 
+- [Feature lifespan and design assessment][3]
+- [Introduction to lifespan and design mapping][3]
+- [Quick GUIde to lifespan and design maps][3]
+- [**Parameter hypothesis**](LifespanDesign-parameters)
+- [Feature hypothesis](River-design-features)
+- [Input definition files](LifespanDesign-input-files)
+- [Code extension and modification](LifespanDesign-code)
+
+***
+
+# Parameter hypotheses<a name="par"></a>
 Combinations of recurring parameters determine the lifespans of features. The code analyses the following parameters, where the application order (hierarchy) differs from the alphabetic order for reasons of map integrity (see coding conventions in
 the [Signposts][2]).
 
