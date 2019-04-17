@@ -1,0 +1,288 @@
+***
+River design and restoration features
+  * [Angular boulders (rocks) and grain mobility](#rocks)
+  * [Backwater](#backwtr)
+  * [Bioengineering](#bioeng)
+  * [Berm Setback / Widen](#berms)
+  * [Streamwood and Engineered Log Jams](#elj)
+  * [Fine sediment](#finesed)
+  * [Grading](#grading)
+  * [Planting](#plants)
+  * [Sediment replenishment / gravel augmentation](#gravel)
+  * [Side cavities](#sidecav)
+  * [Side channels / anabranches](#sidechnl)
+
+***
+
+# Feature hypothesis<a name="feat"></a>
+
+The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008 condition. For the topographic change, scour and fill rates are considered over a six-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The base case stores the below stated threshold
+parameters in `RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`.
+
+## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
+
+The punctual placing of boulders and comprehensive rock cover is referred to as "angular boulders" for stabilizing banks or erosion-prone surfaces (e.g., [Maynord and Neill 2008][maynord08]). The mobility of the present terrain refers to the present grain size and indicates the necessity of boulder placement on the basis of lifespan maps. The required minimum diameter for boulders or mobile grains results from the spatial evaluation of *D<sub>cr</sub>* on mobile grain design maps, where the following parameters apply:
+
+ **Lifespan Maps**
+
+-   `taux` with mobility threshold of *&tau;<sub>\*,cr</sub>* equal to 0.047.
+
+-   `scour` with a threshold value of 1 ft (0.3 m) multiplied with 6 years (in the sample case).
+
+**Design Maps**
+
+-   `stable_grains` for design maps (see below formulae), with a frequency threshold of 20.0 years (sample case) and *&tau;<sub>\*,cr</sub>* threshold of     0.047.
+
+The minimum required grain sizes are determined in a two-way analysis (i.e., two minimum angular boulders (rocks) size maps are produced based on the highest discharge where hydraulic data is available):
+
+1.  `ds_rocks_Dcr` is a derivative of the Gauckler-Manning-Strickler formula using [Manning\'s *n*][manningsn]:\
+    *D<sub>cr</sub>* =  *SF* *\* u<sup>2</sup> \* n<sup>2</sup>* / *\[(s - 1) \* h<sup>1/3</sup> \* &tau;<sub>\*,cr</sub> \]*
+
+2.  `ds_rocks_Dcr` is a derivative of the Chézy formula using the energy slope:\
+    *D<sub>cr</sub>* = *SF* *\* h \* S<sub>e</sub>* / *\[(s - 1) \* &tau;<sub>\*,cr</sub> ]*
+
+where:
+
+- *D<sub>cr</sub>* is the minimum required angular boulders (rocks) size (in inches or m);
+
+- *h* is the flow depth (pixel-wise, in ft);
+
+- *n* is [Manning\'s *n*][manningsn] can be changed in the GUI (in s/ft<sup>1/3</sup> or s/m<sup>1/3</sup> -- an internal conversion factor of k = 1.49 applies in the case of the US customary system);
+
+- *s* is the dimensionless relative grain density (ratio of sediment and water density, equal to 2.68);
+
+- *S<sub>e</sub>* is the energy slope (derived from 's "Slope" function, dimensionless);
+
+- *SF* is a safety factor equal to 1.3 (dimensionless);
+
+- *u* is the flow velocity (pixel-wise, in fps or m/s);
+
+- *&tau;<sub>\*,cr</sub>* is the threshold value of dimensionless bed shear stress for incipient grain motion, equal to 0.047.
+
+The energy slope maps result from computing the theoretic energy height maps as `ras_energy` = `dem.raster` + `h.raster` + `u.raster`<sup>2</sup>/(2 *g*), where *g* denotes gravitational acceleration and the hydraulic rasters correspond to the highest modeled discharge.
+
+
+
+## Backwater<a name="backwtr"></a>
+
+The creation of artificial backwaters and swales, or more generally calm water zones, makes sense where the stream power is low and the observed topographic changes are small. The following parameters identify relevant areas for backwater creation:
+
+-   `u` with a threshold of 0.1 fps (0.03 m/s).
+
+-   `mobile_grains` with frequency threshold of 4.7 years (in the sample case) and *&tau;<sub>\*,cr</sub>* threshold of 0.047.
+
+-   `tcd` with scour and fill thresholds of *>= 0.1 ft\*6 years* (in the sample case).
+
+-   `mu` using the inclusive method with `mu_good = ["agriplain", "backswamp", "mining pit", "pond", "pool", "slackwater", "swale"].`
+
+## Bioengineering<a name="bioeng"></a>
+
+Areas with a 1.0-year lifespan require bioengineering features that are independent of the depth to the groundwater table because plantings likely will not have sufficient water to survive. Such features typically imply the placement of angular boulders (see [angular boulders](#rocks)).
+
+In the context of river engineering, soil-bioengineering applies living materials (plants) to stabilize terrain and enhance habitat. Alas, dry conditions in arid and semi-arid (Mediterranean) climate zones limits the possibilities of application. The *LifespanDesign* module maps potential bioengineering areas, as a function of:
+
+-   `d2w` the maximum depth to groundwater distance indicates where vegetation plantings-based bioengineering applies.
+
+-   `dem` is used to compute the percentwise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/Lifespan Design/.templates/thresholdvalues.xlsx`, see [threshold modification section](#modthresh))
+
+The lifespan maps of bioengineering features can take three values:
+
+-   `20.0` years (or maximum value as defined in the [input definitions file](#inpras), if the terrain slope is greater than
+    defined in the thresholds workbook and the depth to groundwater is lower than defined in the [thresholds workbook](#modthresh);
+
+-   `1.0` year, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is greater than defined in the thresholds workbook;
+
+-   `NoData`, if the terrain slope is lower than defined in the thresholds workbook.
+
+## Berm Setback / Widen<a name="berms"></a>
+
+Berms are artificial lateral confinements that are represented by man-made bars and dikes. Also, levees represent a lateral confinement but their flood protection-function should not be deleted, and therefore, levees are not considered for setback action. The code replaces the keyword "Bermsetback" with "Widen" because the removal of lateral confinements represents a river widening.
+
+-   `mu` using the inclusive method with `mu_good = ["bank", " floodplain ", "high floodplain", "island floodplain ", "island high floodplain ", " lateral bar", "levee", "spur dike", "terrace"]`.
+
+-   `det` detrended DEM with a lower limit of 17 ft (5.18 m) and an upper limit of 25 ft (7.62 m).
+
+The complete detrended DEM range of the morphological unit covers values between -1.24 ft (0.38 m) to 29.5 ft (9.0 m) and the morphological unit covers `det`-values between 1.9 ft (0.58 m) to 25.9 ft (7.89 m) in the sample case. The other morphological units are in similar ranges. However, the detrended DEM limits the application of berm setback and widening to economically reasonable extents. The `det` limits in the code refer to empiric values.
+
+## Streamwood and Engineered Log Jams<a name="elj"></a>
+
+Lifespan maps and design maps are created for streamwood placement and engineered log jams (ELJs), where the following parameters apply:
+
+**Lifespan Maps**
+
+-   `h` with mobility threshold of 1.7 multiplied with the log diameter of 2 ft (0.6 m) (see details in [Lange and Bezzola 2005][lange05].
+
+-   `Fr` with a threshold of 1 (critical flow conditions).
+
+-   `mu` excluding tributary sections (see below descriptions).
+
+**Design maps**
+
+-   `h` is used to computed the minimum required log diameter to avoid
+    motion for a 20-years flood.
+
+Regarding morphological units, riffle-pool and plane bed morphologies are favorable for streamwood placement, where side channel and tributary systems are not convenient for wood placement. Streamwood inclusive list is defined as\
+`mu_good = ["riffle", "riffle transition", "pool", "floodplain", "island floodplain", "lateral bar", "medial bar", "run"]`\
+and the exclusive list is defined as\
+`mu_bad = ["tributary channel", "tributary delta"]`.\
+For streamwood, the exclusive approach based on `mu_bad` applies (see [parameters](#par)).\
+The design maps for the minimum required log diameter *D_w* result from [Ruiz-Villanueva et al. (2016)][ruiz16b]'s interpolation curve as a function of the flow depth. The module applies on the single-thread formula because it returns larger values for the log diameter than the multi-thread formula when the probability of motion is set to zero: `Dw` = 0.32 / 0.18 *\** `h`. The output map limits to regions where `Dw` is smaller than 300 in (7.6 m).
+
+## Fine sediment<a name="finesed"></a>
+
+Artificially introduced fine sediment facilitates root growth of new plantings but the flow may easily entrain artificially placed fine sediment. Moreover, spontaneous percolation of fine sediment into the voids of the coarser existing sediment may occur. Therefore, plantings-specific parameters apply to the introduction of fine sediment, as well as filter criteria. The analysis considers fine sediment with a maximum grain diameter of 0.08 in (2 mm sand). The module uses the following raster criteria:
+
+ **Lifespan Maps**
+
+-   `taux` with a threshold of *&tau;<sub>\*,cr</sub></sub>* = 0.030.
+
+-   `Dcf` is the maximum admissible size of fine sediment including the (*D<sub>max, fine</sub> < \* 0.08 in \[ or 2 mm\]) that results from [grain mobility](#rocks).
+
+-   `tcd` with the scour threshold of White Alder (largest for plantings) of 1 ft (0.308 m) multiplied with 6 years (sample case) and the fill threshold of Cottonwood (highest for plantings) of 0.8*\**0.2*\**7 ft \[2.13 m\]*\**6 years (in the sample case)
+
+-   `d2w` with a lower limit of 1 ft and an upper limit of 10 ft (3.1 m) corresponding to plantings limits.
+
+**Design Maps**
+
+-   `filter` criteria resulting in a design map according to the [USACE (2000)][usace00]:\
+    *D<sub>15, fine</sub> > D<sub>15, coarse</sub>* / 20;\
+    *D<sub>85, fine</sub> > D<sub>15, coarse</sub>* / 5;\
+    *D<sub>max, fine</sub>* must be finer than sand (i.e., *<* 0.08 in (2 mm)), to satisfy its "fine" character.
+
+The topographic change and depth to water table thresholds correspond to the largest values that any plantings type (cf.
+[Vegetation Plantings](#plants)) supports because only these areas are of interest for the incorporation of fine sediment in soils.
+
+## Grading<a name="grading"></a>
+
+Grading aims at the reconnection of high floodplains and isolated islands by means of floodplain terracing and bar lowering. Grading is from an interest in areas where potential plantings cannot reach the groundwater table or where even high discharges cannot rework the channel. Low dimensionless shear stress, infrequent grain mobilization or low scour rates indicate relevant sites. The following parameter Rasters and hypothesis apply to lifespan maps for grading measures (no design maps).
+
+-   `mobile_grains` with frequency threshold of 12.7 years (in the sample case) and *&tau;<sub>\*,cr</sub>* threshold of 0.047.
+
+-   `taux` with mobility threshold of *&tau;<sub>\*,cr</sub>* equal to 0.047.
+
+-   `scour` with a threshold value of 0.1 ft (0.03 m) multiplied with 6 years (in the sample case) and the `inverse` argument (i.e., areas of interest correspond to regions where the scour threshold is not exceeded).
+
+-   `d2w` with a lower limit of 7 ft (2.13 m) and an upper limit of 10 ft (3.08 m) according to the sample case.
+
+Further aspects may be considered in addition to the implemented parameters:
+
+-   Depth to groundwater\
+ 	Enable new [Vegetation Plantings](#plants) in Mediterranean climates to achieve depths to groundwater between 7 (2.13 m) and 10 ft (3.05 m).
+
+-   Morphological Units\
+    Currently not applied in the sample case, but can be optionally enabled.
+
+## Plantings<a name="plants"></a>
+
+The survival analysis of plantings assumes a general cutting length of min. 7 ft (2.13 m), where approximately 80 *\%* of the cuttings are planted in the ground and 20 *\%* protrude above the ground. The lifespan maps for plantings vary among four indigenous species, which have previously been determined to be relevant for habitat enhancement at lower Yuba River. No design maps are created because the lifespan maps already contain all relevant information.
+
+-   Box Elder\
+    Parameters as used in the sample case (extracted from [Friedman and Auble 1999][friedman99] and [Kui and Stella 2016][kui16a]): `h` (exclude all
+    submerged regions for more than 1'000 cfs), `taux` (threshold of 0.047) and `d2w` (lower threshold is 3 ft (1 m) and upper threshold is 6 ft (2 m));\
+    The maximum submergence duration supported by Box Elder cuttings is 85 days per year. The *LifespanDesign* module uses the  discharge that is exceeded during 85 days per year to limit Box Elder plantings to regions that are not inundated at that discharge ()85-days submergence criterion).
+
+-   Cottonwood\
+    Parameters as used in the sample case (extracted from [Stromberg et al. 1993][stromberg93]; [Polzin and Rood 2006][polzin06]; [Wilcox and Shafroth 2013][wilcox13]; [Bywater-Reyes 2015][bywater15]; [Kui and Stella][kui16a]): `hyd` (*h >=* 1.5*\**0.2*\**7 ft \[2.13 m\] and *u >=* 3.0 fps), `tcd` (scour*>=* 0.1*\**0.8*\**7 ft \[2.13 m\] *\**6 years and fill *>=* 0.8*\**0.2*\**7 ft*\**6 years) and `d2w` (lower threshold is 5 ft and upper threshold is 10 ft);\
+    Uses thresholds for combined hydraulics analysis (velocity and depth), scour and fill (tcd) and depth to water table. Given the minimum cutting length of 7 ft (2.13 m), cottonwood plantings have a of 0.1*\**0.8*\**7 ft*\**6 years (2008 to 2014) and a of 0.8*\**0.2*\**7 ft*\**6 years (in the sample case).
+
+-   White Alder\
+    Parameters: `taux` (threshold of 0.047), `scour` *>=* 1 ft*\**6 years in the sample case (extracted from [Jablkowski et al. 2017][jablkowski17]) and `d2w` (lower threshold is 1 ft (0.3 m) and upper threshold is 5 ft (1.5 m));\
+    In addition to the scour maps, potential scour resulting from a grain mobility frequency analysis provide information on the lifespans of White Alder plantings. is 1 ft*\**6 years (in the sample case).
+
+-   Willow\
+    Parameters as used in the sample case ([Stromberg et al. 1993][stromberg93]; [Pasquale et al. 2011, 2012, 2014][pasquale14]): `h` (*h >=* 0.7 ft + 0.2*\**7 ft (2.15 m)), `taux` (threshold of 0.1), `scour` (*>=* 0.1*\**0.8*\**7 ft*\**6 years) and `d2w` (lower threshold is 3 ft (0.3 m) and upper threshold is 5 ft (1.5 m));\
+    Willow cuttings have a maximum submergence survival that defines the as 0.7 ft + 0.2*\**7 ft and maximum scour survival of  0.1*\**0.8*\**7 ft*\**6 years (in the sample case).
+
+
+## Sediment replenishment / gravel augmentation<a name="gravel"></a>
+
+Large dams tend to retain the nearby-totality of the catchment sediment supply. The missing sediment causes channel incision and the morphological depletion of rivers in the long term. Regular artificial gravel injections can antagonize this artificial sediment scarcity (e.g., [Pasternack et al. 2010][pasternack10a]). Other authors ([Gaeuman 2008][gaeuman08] and [Ock et al. 2013][ock13]) distinguish replenishment techniques inside and outside of the main channel. According to this differentiation, two types of gravel augmentation are considered in the *LifespanDesign* module:
+
+1.  Gravel stockpiles on the floodplain and river banks; and
+
+2.  Gravel injections or stockpiles directly in the main channel.
+
+Gravel deposits on floodplains should be erodible by frequent floods, i.e., stockpiles make sense where only larger floods entrain grains. In contrast, gravel injections in the main channel aim at the immediate creation of spawning habitat that should not wash out with the next minor flood event. However, gravel injections with low longevity in the main channel can also serve for an urgent equilibrium of river sediment budget. Therefore, the lifespan maps for gravel replenishment require
+two different interpretations inside and outside of the main channel: High lifespans are desirable in the main channel for immediate habitat creation and low lifespans are desirable for equilibrating the sediment budget.
+
+-   In-channel gravel injections
+
+     **Lifespan Maps**
+
+    -   `mobile_grains` analysis with a minimum frequency of 1.0 year and *&tau;<sub>\*,cr</sub>* threshold of 0.047 (see [grain mobility formulae](#rocks)).
+
+    -   `mu` uses the inclusive method with `mu_good = ["chute", "fast glide", "flood runner", "bedrock", "lateral bar", "medial bar", "pool", "riffle", "riffle transition", "run", "slackwater", "slow glide", "swale", " tailings"]`
+
+    **Design Maps**
+
+    -   `stable_grains` for design maps (see grain mobility formulae in the [angular boulders](#rocks) section), with of 1.0 years and *&tau;<sub>\*,cr</sub>*--threshold of 0.047.
+
+-   Floodplain / overbank gravel stockpiles
+
+     **Lifespan Maps**
+
+    -   `mobile_grains` analysis with a minimum frequency of 1.0 year and *&tau;<sub>\*,cr</sub>* threshold of 0.047 (see grain mobility formulae in the [angular boulders](#rocks) section).
+
+    -   `scour` with a threshold value of 1 ft (0.3 m) per year.
+
+    -   `mu` uses the inclusive method with `mu_good = ["agriplain", "backswamp", "bank", "cutbank", "flood runner", "floodplain", "high floodplain", " hillside", "island high floodplain", "island floodplain", "lateral bar", "levee", "medial bar", "mining pit", "point bar", "pond", "spur dike", "tailings ", "terrace"]`
+
+    **Design Maps**
+
+    -   `stable_grains` for design maps (see grain mobility formulae in the [angular boulders](#rocks) section), with of 1.0 years and *&tau;<sub>\*,cr</sub>*--threshold of 0.047.
+
+## Side cavities<a name="sidecav"></a>
+
+From a parametric point of view, side cavities make sense at channel banks to create preservable habitat and/or endorse protection to prevent bank collapses. In the latter case, groin cavities are an adequate protection measure that can additionally improve habitat conditions. The code analyses relevant sites based on the morphological units and important scour rates at banks. It excludes fill zones where artificial side cavities are prone to sedimentation making the measure ecologically inefficient.
+
+-   `tcd` with a fill threshold value of 1 ft (0.3 m) multiplied with 6 years (in the sample case) and a scour threshold of 100 ft (30.5 m) leads to the exclusion of fill-prone sites.
+
+-   `mu` using the inclusive method with `mu_good = ["bank", "cutbank", "lateral bar", "spur dike", "tailings"]`.
+
+ 
+## Side channels / anabranches<a name="sidechnl"></a>
+
+Any discrete parameters exist for assessing design or lifespan maps for side channels, anabranches, anastomosed or multithread channels. The identification of splays and bank rigidity requires manual and visual proof.\
+An initial decision support on the basis of design maps was contemplated by comparing the minimum energy slope *S<sub>e,min</sub>* with the terrain slope*S<sub>0</sub>*. In the 1D-theory, the minimum energy slope results from the
+*H*-*h* diagram ([Glenn 2015][glenn15]), based on the assumption that the minimum energy per unit force and pixel *H<sub>min</sub>* corresponds to the Froude number *Fr* = 1 with the critical flow velocity *u<sub>c</sub>* and flow
+depth *h<sub>c</sub>*. The pixel unitary discharge results from *q* = *u \* h*, where *u* and *h* are pixel values from the `u` and `h` rasters. Thus, the following system of equations can be used:
+
+  *Fr = 1 <-> 1 = u<sub>c</sub> / (g \* h<sub>c</sub>)<sup>0.5</sup> <-> u<sub>c</sub> = (g \* h<sub>c</sub>)<sup>0.5</sup>*
+
+  *h<sub>c</sub> = (q<sup>2</sup> / g)<sup>1/3</sup>*
+
+  *q = u\*h*
+
+*-> H<sub>min</sub> = h<sub>c</sub> + u<sub>c</sub><sup>2</sup> / (2g) = 1.5\*(q<sup>2</sup> / g)<sup>1/3</sup>*
+
+
+Thus, the available discharges and related flow velocity `u` and depth `h` rasters could be used for the following calculation (python script sample):
+
+```python
+S0 = Slope(dem.raster, "PERCENT_RISE", 1.0))/100
+for h.ras in h.rasters and u.ras in u.rasters:
+          # compute energetic level
+          energy_level[discharge] = dem.raster + 1.5 * Power(Square(h.ras[discharge] * u.ras[discharge]) / g, 1/3)})
+          # compute energy slope Se,min
+          Se[discharge] = Slope(energy_level[discharge], "PERCENT_RISE", 1.0))/100
+          # result = compare Se and S0 (Se / S0)
+          Se_S0[discharge] = Se[discharge] / S0)})
+
+```
+
+This sample function uses `arcpy.sa`'s `Slope` function with the arguments `PERCENTRISE` for obtaining percent values instead of degrees and `zFactor` = 1.0 because the x-y-grid units are the same as in z-direction. `g` denotes gravity acceleration (SI metric: 9.81 m/s<sup>2</sup> or U.S. customary: 32.2 ft/s*<sup>2</sup>*).\
+However, the underlying 2D numerical model uses the critical flow depth as an iteration criterion for stability, which causes that *S<sub>e,min</sub>* approximately equals *S<sub>0</sub>*. Thus, the *S<sub>e,min</sub>* / *S<sub>0</sub>* ratio is approximately unity and not meaningful. Otherwise, the ratio *S<sub>e,min</sub>* / *S<sub>0</sub>* indicates pixels with excess energy (*S<sub>e,min</sub>* / *S <sub>0</sub> >* 1) allegedly cause erosion. Pixels with energy shortage  (*S<sub>e,min</sub>* / *S <sub>0</sub> <* 1) allegedly result in sediment deposition. Minor topographic change would be expected where the *S<sub>e,min</sub>* / *S <sub>0</sub>*-ratio is close to unity.\
+Unless this problem is not solved, the package indicates the adequacy of side channel construction on lifespan maps using the following criteria:
+
+-   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet](#modthresh).
+
+-   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook](#modthresh).
+
+-   `sidech` needs to be a manually created *GeoTIFF* (or GRID) raster in the `01_Conditions/condition/` directory. The delineation is typically made in a shape file, which is then converted into a raster file. The delineation criteria are [Van Denderen et al. 2017][vandenderen17]:
+
+    -   Side channel intakes are situated at the outer bank, downstream of outer bends or at the inner bank, inside mild inner bends;
+
+    -   A side channel should be longer than the main channel to avoid cutting off the main channel;
+
+    -   Structures should be placed in the side channel to control the flow re-partitioning and to avoid flow separation in the main channel.
+
