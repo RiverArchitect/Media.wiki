@@ -1,7 +1,7 @@
 Project Maker 
 =============
-- [Introduction to the ProjectMaker module](#pmintro)
-- [Quick GUIde to a project assessment](#qpmquick)
+- [Introduction to the Project Maker module](#pmintro)
+- [Quick GUIde to a project assessment](#pmquick)
   * [Prerequisites](#pmprereq)
   * [Main window set-up and run](#pmgui)
   * [Input: Variables and automatically generated files](#pminp1)
@@ -14,14 +14,14 @@ Project Maker
   * [Other civil engineering works](#pmciv)
   * [Other costs and remarks](#pmcadd)
 - [Mapping of construction elements](#pmmaps)
-- [Ecological benefit asessment (Calculate AUA)](#pmaua)
+- [Ecological benefit assessment (Calculate AUA)](#pmaua)
   * [Additional input and requirements](#pmadd)
   * [Run AUA calculation](#pmrunauan)
   * [Output](#pmout)
 
 ***
 
-# Introduction to the ProjectMaker module<a name="pmintro"></a>
+# Introduction to the Project Maker module<a name="pmintro"></a>
 
 The *ProjectMaker* module guides through the half-automated assessment of cost-relevant quantities and ecological project benefits. A "restoration plan" or project proposal for a restoration plan herein designates an isolated restoration measure in a river *REACH* at a selected site. *version*s of a restoration plan may refer to [terraforming](River-design-features#featoverview) options or other planning *condition*s (year). A project proposal is prepared for (preliminarily) definite *version*s of a restoration plan including relevant [soil bioengineering restoration features](River-design-features#bioeng) (i.e., [vegetation plantings](River-design-features#plants) and stabilizing features including the placement of [angular boulders](River-design-features#rocks) and [engineered log jams](River-design-features#elj)) and it evaluates cost-relevant quantities. A project cost table uses the cost-relevant quantities for a preliminary cost assessment. The habitat utility in terms of net gain in **A**nnually **U**sable habitat **A**rea (**AUA**) for target fish species determines the project return in *"US\$ per \[acre or m<sup>2</sup>\] of newly created AUA"*. This Wiki page is organized as follows:
 
