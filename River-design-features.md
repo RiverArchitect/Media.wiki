@@ -5,7 +5,7 @@
 - [Introduction to lifespan and design mapping][3]
 - [Quick GUIde to lifespan and design maps][3]
 - [Parameter hypothesis](LifespanDesign-parameters)
-- [River design and restoration features](River-design-features)
+- **River design and restoration features**
   * [Angular boulders (rocks) and grain mobility](#rocks)
   * [Backwater](#backwtr)
   * [Bioengineering](#bioeng)
@@ -17,7 +17,6 @@
   * [Sediment replenishment / gravel augmentation](#gravel)
   * [Side cavities](#sidecav)
   * [Side channels / anabranches](#sidechnl)
-
 - [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](LifespanDesign-code)
 
@@ -286,7 +285,7 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
 
 -   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet][3].
 
--   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook](#modthresh).
+-   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook][3].
 
 -   `sidech` needs to be a manually created *GeoTIFF* (or GRID) raster in the `01_Conditions/condition/` directory. The delineation is typically made in a shape file, which is then converted into a raster file. The delineation criteria are [Van Denderen et al. 2017][vandenderen17]:
 
