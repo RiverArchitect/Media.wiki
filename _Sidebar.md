@@ -25,6 +25,9 @@ Table of Contents
      * [Working principles](Habitat-working-principles#heprin)
      * [Edit Fish template](Fish-modification#hecode)
    - [[ProjectMaker]]
+     * [Quick GUIde](ProjectMaker#pmquick)
+     * [Cost quantity assessment](ProjectMaker#pmcq)
+     * [Ecological benefit assessment (Calculate AUA)](ProjectMaker#pmaua)
    - [[Tools]]
 1. [[FAQ]]
 1. [[Troubleshooting]]
