@@ -5,7 +5,7 @@
 - [Quick GUIde to lifespan and design maps][3]
 - [Parameter hypotheses](LifespanDesign-parameters)
 - **River design and restoration features**
-  * [Introduction and pre-defined features](#featoverview)
+  * [Introduction and predefined features](#featoverview)
   * [Details and parameters of pre-defined features](#feat)
     + [Angular boulders (rocks) and grain mobility](#rocks)
     + [Backwater](#backwtr)
@@ -23,7 +23,7 @@
 - [Code extension and modification](LifespanDesign-code)
 
 ***
-# Introduction and Pre-Defined River Design and Restoration Features<a name="featoverview"></a>
+# Introduction and Feature Groups<a name="featoverview"></a>
 
 The *River Architect* differentiates between feature layers that actively modify the terrain (terraforming features), vegetation plantings features as well as (soil-) bioengineering features that provide direct aid for habitat enhancement or stabilize terrain modifications, and features that maintain artificially created, habitat enhancing morphological units (maintenance features). The features can be modified in the [LifespanDesign][3] module's thresholds workbook (`.../RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`), which can be open from the GUIs whenever needed. Changes in this workbook should limit to cells with `INPUT`-type formatting and only `Feature Names` and `FeatureID`s of vegetation plantings should be modified. Other modifications may cause calculation instabilities or program crashes. The following list provides an overview on default features, where *shortname*s occur in output file names of Rasters, layouts, PDF-maps, and spreadsheets and plantings
 
@@ -56,7 +56,7 @@ In addition, the *River Architect* provides the option of limiting restoration f
 
 
 
-# Pre-defined features and hypotheses<a name="feat"></a>
+# Predefined features and hypotheses<a name="feat"></a>
 
 The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008-condition. For the topographic change, scour and fill rates are considered over a six-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
 
