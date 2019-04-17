@@ -1,6 +1,6 @@
 # Package structure, requirements and logfiles
 
-## File structure
+## File structure<a name="structure"></a>
 
 The main directory (`/RiverArchitect/`) contains the  program launcher named `Start_River_Architect.bat` and the Python 2.7 file `river_architect_gui.py` with routines called by the launcher. The *River Architect* modules are located in sub-folders. The master folder (`/RiverArchitect/`) includes the following files and directories:
 
@@ -77,7 +77,7 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `sub_gui_hhsi.py` opens a new GUI window to create hydraulic habitat suitability Rasters and determine associated annual flow duration.
     -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `habitat_gui.py` on Windows x64.
 
--   [**Module (folder): [`RiverArchitect/ProjectMaker`][7]**\
+-   **Module (folder): [`RiverArchitect/ProjectMaker`][7]**\
     Applies on results from *MaxLifespan* and *HabitatEvaluation*, as well as manual inputs to [calculate project cost-benefit metrics][7].
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains a template folder tree and template workbooks with unit cost tables, as well as sample application data that illustrate potential results of the module.
@@ -112,7 +112,7 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows x64.
 
 
-## Requirements
+## Requirements<a name="req"></a>
 
 The execution of *River Architect* requires the following external packages to be installed, which are part of the standard ArcGIS -- `python` installation: `arcpy`, `arcpy.sa`, `argparse`,`glob`, `logging`, `os`, `shutil`, `subprocess` (not mandatory, also works without this package), and `Tkinter`. Furthermore, *River Architect* requires ArcGIS' "Spatial Analyst" and "3D" (ModifyTerrain only) extensions.\
 Because *River Architect* builds on *ArcMap*, it can only be called on  Windows (x64) using ArcGIS' **64-bit** version of Python, which is typically stored in `C:/Python27/ArcGISx6410.6/`. The individual GUIs can either be called through any Python IDE or using the batch files (`LAUNCH_Windows_x64.bat`) of *River Architect*s individual modules. Please note that using the **sample raster files require ArcMap version 10.6**. *River Architect* will migrate to ArcPro and Python3 in the future and another version of *River Architect* using *QGIS* is planned.\
@@ -120,7 +120,7 @@ Any folder beginning with a "." as for example `.cache`, `.idea` or `.ReferenceL
 At the end of an execution, the applied modules have created their output folders, which are indicated in the command prompt.\
 A spreadsheet editing software such as *Excel* or [*LibreOffice*][libreoffice] is required for modifications of user definitions.
 
-## Logfiles
+## Logfiles<a name="logs"></a>
 
 Logfiles `.log` are created in the module directories during every run task. These files contain time-stamped terminal messages of program activities, warnings and error messages. Thus, logfiles enable the user to review process duration and to trace back problems. The handling of potential errors and warning messages are listed in the [Troubleshooting Wiki][10]  with descriptions of problem sources (cause) and solutions (remedy).
 
