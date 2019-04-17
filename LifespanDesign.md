@@ -12,7 +12,7 @@ Feature lifespan and design assessment
   * [Alternative run options](#lfrun)
   * [Output](#output)
 - [Parameter hypothesis](#par)
-- [Feature hypothesis](./wiki/River-design-features)
+- [Feature hypothesis](River-design-features)
 - [Input definition files](#inp)
   * [Raster data](#inpfile)
   * [Mapping](#inmaps)
