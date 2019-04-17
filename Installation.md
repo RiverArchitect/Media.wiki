@@ -2,194 +2,113 @@
 
 ## File structure
 
-The main directory (`/RiverArchitect/`) contains the  program launcher named `LAUNCHRiver ArchitectWINx64.bat` and the Python 2.7 file `river_architect_gui.py` with routines called by the launcher. The *River Architect* modules are located in sub-folders. The master folder (`/RiverArchitect/`) includes the following files and directories:
+The main directory (`/RiverArchitect/`) contains the  program launcher named `Start_River_Architect.bat` and the Python 2.7 file `river_architect_gui.py` with routines called by the launcher. The *River Architect* modules are located in sub-folders. The master folder (`/RiverArchitect/`) includes the following files and directories:
 
 -   **.sitepackages**\
     Contains adapted third-party Python packages and own packages
-
     -   `openpyxl`\
         Contains a modified version of the (version 2.5.2) package for *River Architect*
-
     -   `riverpy`\
         Package-own python scripts with recurring routines and classes that are used in multiple modules.
-
         -   `cDefinitions.py` contains inter-module information of reach and feature keywords.
-
         -   `cGravel.py` contains subfeatures of the Gravel augmentation-feature in `cFeatures`.
-
         -   `cPlants.py` contains subfeatures of the Plantings-feature in `cFeatures` and the `ModifyTerrain` module.
-
         -   `cTerrainIO.py` applies on the package the assessment of reach information and for writing calculated volumes to `xlsx` output.
-
         -   `fGlobal.py` provides functions that are required in this module and the other modules in several classes.
 
-
 -   **01\_Conditions**\
-    This folder contains `condition` folders with parameter Rasters. The condition name begins with a 4-digit year number (e.g., `2008`), optionally followed by a 3-characters reach ID (e.g., `xyz`) and a feature layer indicator (e.g., `lyr10` for terraforming [features][2]). The syllables are separated by an underscore. The process of defining of reaches is explained in
-the [Signposts][2] and the [*ModifyTerrain* Wiki][5]. 
+    This folder contains `condition` folders with parameter Rasters. The condition name begins with a 4-digit year number (e.g., `2008`), optionally followed by a 3-characters reach ID (e.g., `xyz`) and a feature layer indicator (e.g., `lyr10` for terraforming [features][2]). The syllables are separated by an underscore. The process of defining of reaches is explained in the [Signposts][2] and the [*ModifyTerrain* Wiki][5]. 
 
--   **Module (folder): `RiverArchitect/LifespanDesign`**\
+-   **Module (folder): [`RiverArchitect/LifespanDesign`][3]**\
     [Lifespan and Design analyses of restoration features][3].
-
     -   `Output` folder with sub-folders for `Mapping` and `Rasters` from individual module runs.
-
     -   `Products` folder with sub-folders `Layouts`, `Maps` and `Rasters` for manually storing results from relevant module runs.
-
     -   `.cache` folder occurs temporarily when the module is executed.
-
     -   `.templates` folder should not be modified and contains input (`*.inp`) files; if required, the module includes routines for changing the input files.
-
     -   `cFeatureLifespan.py` contains stream restoration features classes with pointers to parameters and threshold values.
-
     -   `cLifespanDesignAnalysis.py` contains GIS-based functional core for processing `Raster` files.
-
     -   `cMapLifespanDesign.py` contains routines creating layout files (`mxd`) and `PDF` maps.
-
     -   `cParameters.py` contains the parameter input core with pointers to `Raster`s and `Raster` names.
-
     -   `cReadInpLifespan.py` contains classes that read input data from `*.inp` files.
-
     -   `cThresholdDirector.py` provides the ThresholdDirector class for reading threshold values from spreadsheet "thresholds".
+    -   `feature_analysis.py` coordinates class instantiations and function calls.
+    -   `lifespan_desig_ngui.py` is a standalone script that creates the graphical user interface (GUI) for running the [*LifespanDesign*][3] module.
+    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `lifespan_design_gui.py`.
 
-    -   `featureanalysis.py` coordinates class instantiations and function calls.
-
-    -   `lifespandesigngui.py` is a standalone script that creates the graphical user interface (GUI) for running the [*LifespanDesign*][3] module.
-
-    -   `LAUNCHWindowsx64.bat` is a batchfile that runs `lifespandesigngui.py`.
-
--   **Module (folder): `RiverArchitect/MaxLifespan`**\
+-   **Module (folder): [`RiverArchitect/MaxLifespan`][4]**\
     [Maximum lifespan assessment of feature groups (concurring features)][4] 
-
     -   `Output` folder with sub-folders for `Layouts`, `Maps` and `Rasters` from individual module runs.
-
     -   `Products` folder with sub-folders `Layouts`, `Maps` and `Rasters` for manually storing results from relevant module runs.
-
     -   `.cache` folder occurs temporarily when the module is executed.
-
     -   `.templates` folder contains additional Rasters, which are required by this module; other Rasters are loaded from `01_Conditions`.
-
     -   `action_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the *MaxLifespan* module.
-
     -   `action_planner.py` coordinates class instantiations and function calls.
-
     -   `cActionAssessment.py` contains the GIS-based functional core that identifies optimum lifespans and associated features by processing lifespan/design `Raster` and `shape` files.
-
-    -   `cFeatureActions.py` contains pointers to stream restoration feature data in the [*LifespanDesign*][3] module.
-
+    -   `cFeatureActions.py` contains pointers to [river restoration feature](River-design-features) data in the [*LifespanDesign*][3] module.
     -   `cMapActions.py` coordinates layout and action map creation.
-
     -   `cReadActionInput.py` contains functions for reading `*.inp` files from the `.templates` folder.
+    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `action_plannergui.py`.
 
-    -   `LAUNCHWindowsx64.bat` is a batchfile that runs `action_plannergui.py`.
-
--   **Module (folder): `RiverArchitect/ModifyTerrain`**\
+-   **Module (folder): [`RiverArchitect/ModifyTerrain`][5]**\
     [Performs half-automated terrain modifications and calculates excavation / fill volumes of terraforming features.][5]
-
     -   `Input` folder containing optional modified DEMs for volume difference assessment.
-
     -   `Output` folder with sub-folders `Logfiles` and `Rasters` from individual module runs.
-
     -   `Products` folder with sub-folders `Logfiles` and `Rasters` for manually storing results from relevant module runs.
-
     -   `.cache` folder occurs when the module is executed.
-
     -   `.templates` folder contains additional Rasters, which are required by this module; other Rasters are loaded from `01_Conditions`.
-
     -   `cMapModifyTerrain.py` provides routines for the layout creation and mapping of modified DEMs and volume/terrain elevation differences.
-
     -   `cModifyTerrain.py` contains GIS-based functional core for modifying DEM `Raster` files and calculating volumes using an ArcGIS "3D" extension.
-
     -   `modify_terrain_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the [*ModifyTerrain*][5] module
+    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `modify_terrain_gui.py` on Windows x64.
 
-    -   `LAUNCHWindowsx64.bat` is a batchfile that runs `modify_terrain_gui.py` on Windows x64.
-
--   **Module (folder): `RiverArchitect/HabitatEvaluation`**\
+-   **Module (folder): [`RiverArchitect/HabitatEvaluation`][6]**\
     [Creates Habitat Suitability Index Rasters / maps and quantifies annually usable habitat area for target fish species and a user-defined range of discharges][6].
-
     -   `CHSI` contains subfolders with with composite habitat suitability index Rasters for pre- and post-project `conditions`.
-
     -   `FlowDurationCurves` contains workbooks with flow duration curves (exceedance probabilities). Refer to the [`Tools`][8] to generate appropriate workbooks.
-
     -   `HSI` contains subfolders with with habitat suitability index `Rasters` for pre- and post-project `conditions`.
-
     -   `AUA` contains result workbooks with AUA values for examined `conditions`. The `Rasters` subfolder contains the associated composite habitat suitability Rasters.
-
     -   `.cache` folder occurs temporarily when the module is executed.
-
     -   `.templates` folder contains spreadsheet templates for the quantification of annually usable habitat area and the definition of fish species, lifestages and associated habitat suitability curves.
-
     -   `cFish.py` contains the class that reads characteristic species and lifestage data from `.templates/Fish.xlsx`.
-
     -   `cHabitatIO.py` uses the package to read and write data from and to `xlsx` files, respectively.
-
     -   `cHSI.py` contains the , and classes to calculate composite habitat suitability Rasters, hydraulic habitat suitability Rasters and interpolating the annual flow duration of considered discharges.
-
     -   `habitat_gui.py` contains the class of this module.
+    -   `sub_gui_covhhsi.py` opens a new GUI window to create cover habitat suitability Rasters.
+    -   `sub_gui_hhsi.py` opens a new GUI window to create hydraulic habitat suitability Rasters and determine associated annual flow duration.
+    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `habitat_gui.py` on Windows x64.
 
-    -   `subguihhsi.py` opens a new GUI window to create hydraulic habitat suitability Rasters and determine associated annual flow duration.
-
-    -   `LAUNCHWindowsx64.bat` is a batchfile that runs `habitat_gui.py` on Windows x64.
-
--   **Module (folder): `RiverArchitect/ProjectMaker`**\
+-   [**Module (folder): [`RiverArchitect/ProjectMaker`][7]**\
     Applies on results from *MaxLifespan* and *HabitatEvaluation*, as well as manual inputs to [calculate project cost-benefit metrics][7].
-
     -   `.cache` folder occurs temporarily when the module is executed.
-
     -   `.templates` folder contains a template folder tree and template workbooks with unit cost tables, as well as sample application data that illustrate potential results of the module.
-
     -   `cIO.py` uses the package to read and write data from and to `xlsx` files, respectively.
-
     -   `cWUA.py` applies on *HabitatEvaluation* results, in particular *cHSI* Rasters for calculating AUA in the project area.
-
     -   `fFunctions.py` contains module-specific functions.
-
     -   `project_maker_gui.py` contains the class of this module.
-
     -   `s20_plantings_delineation.py` applies on [*MaxLifespan*][4] products for assessing most suitable vegetation plantings within the project area.
-
     -   `s21_plantings_stabilization.py` applies on [*MaxLifespan*][4] products and user-defined input parameters for mapping bioengineering futures required in order stabilize vulnerable vegetation plantings.
-
     -   `s40_compare_wua.py` applies on [*HabitatEvaluation*][6] *cHSI* rasters used in `cWUA.py` for assessing the annually usable habitat area for a target fish species and lifestage within the project area.
+    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `habitat_gui.py` on Windows x64.
 
-    -   `LAUNCHWindowsx64.bat` is a batchfile that runs `habitat_gui.py` on Windows x64.
-
--   **Folder: `Tools`**\
+-   **Folder: [`Tools`][8]**\
     Applies on results from [*MaxLifespan*][4] and [*HabitatEvaluation*][6], as well as manual inputs to calculate project cost-benefit metrics.
-
     -   `.cache` folder occurs temporarily when the module is executed.
-
     -   `.templates` folder contains a template workbooks for multiple purposes.
-
     -   `Products` folder contains results of any script in this folder.
-
     -   `cDepth2Groundwater.py` provides routines for calculating depth to groundwater Rasters.
-
     -   `cDetrendedDEM.py` provides routines for generating detrended DEM Rasters.
-
     -   `cHydraulic.py` contains a class with routines for calculating cross-section-averaged flow characteristics.
-
     -   `cInputOutput.py` contains classes required for reading and writing data, as well as calculation progress logging.
-
     -   `cMorphUnit.py` provides routines for calculating instream morphological units ([Wyrick and Pasternack 2014][wyrick14]).
-
     -   `cPoolRiffle.py` provides routines for designing self-sustaining pool-riffle channels.
-
     -   `fTools.py` is a set of functions used by other Python applications within this folder.
-
     -   `make_annualpeak.py` prepares required input data for statistic flow analyses and with the U.S. Army Corps of Engineers' [*HEC-SPP*][hecspp] software.
-
     -   `make_d2w.py` calculates depth to groundwater Rasters (uses `cDepth2Groundwater.py`).
-
     -   `make_det.py` calculates detrended DEM Rasters (uses `cDetrendedDEM.py`).
-
     -   `make_flowduration.py` creates flow duration curves (annual averages) for the assessment of AUA.
-
     -   `make_mu.py` calculates instream morphological unit Rasters (uses `cMorphUnit.py`).
-
     -   `morphologydesigner.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
-
     -   `run_make_….bat` are a batchfiles that run `make_….py` on Windows x64.
-
     -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows x64.
 
 
