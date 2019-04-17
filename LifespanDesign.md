@@ -1,9 +1,9 @@
 Feature lifespan and design assessment
 ======================================
 
-- [Feature lifespan and design assessment](#feature-lifespan-and-design-assessment)
-- [Introduction to lifespan and design mapping](#lfintro)
-- [Quick GUIde to lifespan and design maps](#lfgui)
+- [**Feature lifespan and design assessment**](#feature-lifespan-and-design-assessment)
+- [**Introduction to lifespan and design mapping**](#lfintro)
+- [**Quick GUIde to lifespan and design maps**](#lfgui)
   * [Interface and choice of features](#interface-and-choice-of-features)
   * [Input: Condition and preparation of rasters](#inpras)
   * [Input: Modify threshold values](#modthresh)
