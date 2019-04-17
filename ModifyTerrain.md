@@ -49,7 +49,7 @@ the "Verify" button to update the windows. This behavior differs from the [*Life
 
 For terrain modifications, the module requires an input topo (DEM), which it looks up in the `.../RiverArchitect/LifespanDesign/Input/condition/` directory by default. The input directory can be modified by clicking on the "Change input topo (condition DEM) directory (optional)" button. Note that the input folder needs to contain a GRID-type DEM raster with the name `dem`; other raster names are not recognized and the input `dem` is crucial for any operation of the module.
 
-## Input: Set Reaches<a name="mtsetreaches"></a>{#mtreaches}
+## Input: Set Reaches<a name="mtsetreaches"></a>
 
 A particularity of this module is that it enables running analysis for specific river reaches, which can be renamed and the reach extents can be modified. By default, the module analyzes all reaches which are defined in a spreadsheet stored in
 `/ModifyTerrain/.templates/computationextents.xlsx`.
