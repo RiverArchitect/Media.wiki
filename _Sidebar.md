@@ -1,39 +1,96 @@
 [[Home]]
 ***
-Table of Contents
-***
-1. [[Installation]]
-1. [[Signposts]]
-   - [File structure](Signposts#rastruct)
+
+<details><summary>[[Installation]]</summary><p>
+
+   - [Program file structure](Installation#structure)
+   - [Requirements](Installation#req)
+   - [Logfiles](Installation#logs)
+
+</p></details>
+
+<details><summary>[[Signposts]]</summary><p>
+
+   - [Geofile conventions](Signposts#rastruct)
    - [Setup code environment](Signposts#raenv)
    - [Welcome GUI](Signposts#welcomegui)
    - [**Conditions**, input rasters and folder management](Signposts#conditions)
    - [River **Reach** definitions](Signposts#define)
-1. Modules
-   - [[LifespanDesign]]
-     * [Quick GUIde](LifespanDesign#lfgui)
-     * [Parameter hypothesis](LifespanDesign-parameters)
-     * [River design and restoration **features**](River-design-features)
-     * [Input definition files](LifespanDesign-input-files)
-     * [Code extension and modification](LifespanDesign-code)
-   - [[MaxLifespan]]
-     * [Quick GUIde](MaxLifespan#actgui)
-     * [Working principles](MaxLifespan#actprin)
-     * [Code extension and modification](MaxLifespan#actcode)
-   - [[ModifyTerrain]]
-     * [Quick GUIde](ModifyTerrain#mtgui)
-     * [**Reach definitions**](ModifyTerrain#mtsetreaches)
-     * [Working principles](ModifyTerrain#mtprin)
-     * [Code extension and modification](ModifyTerrain#mtcode)
-   - [[HabitatEvaluation]]
-     * [Quick GUIde](HabitatEvaluation#hegui)
-     * [Working principles](Habitat-working-principles#heprin)
-     * [Predefined **Fish** species](HabitatEvaluation#hefish)
-     * [Edit Fish template](Fish-modification#hecode)
-   - [[ProjectMaker]]
-     * [Quick GUIde](ProjectMaker#pmquick)
-     * [**Cost** quantity assessment](ProjectMaker#pmcq)
-     * [Ecological benefit assessment (Calculate **AUA**)](ProjectMaker#pmaua)
-   - [[Tools]]
-1. [[FAQ]]
-1. [[Troubleshooting]]
+
+</p></details>
+
+<details><summary>[[LifespanDesign]]</summary><p>
+
+   - [Quick GUIde](LifespanDesign#lfgui)
+   - [Parameter hypothesis](LifespanDesign-parameters)
+   - [River design and restoration **features**](River-design-features)
+   - [Input definition files](LifespanDesign-input-files)
+   - [Code extension and modification](LifespanDesign-code)
+
+</p></details>
+
+<details><summary>[[MaxLifespan]]</summary><p>
+
+   - [Quick GUIde](MaxLifespan#actgui)
+   - [Working principles](MaxLifespan#actprin)
+   - [Code extension and modification](MaxLifespan#actcode)
+
+</p></details>
+
+<details><summary>[[ModifyTerrain]]</summary><p>
+
+   - [Quick GUIde](ModifyTerrain#mtgui)
+   - [**Reach definitions**](ModifyTerrain#mtsetreaches)
+   - [Working principles](ModifyTerrain#mtprin)
+   - [Code extension and modification](ModifyTerrain#mtcode)
+
+</p></details>
+
+<details><summary>[[HabitatEvaluation]]</summary><p>
+
+   - [Quick GUIde](HabitatEvaluation#hegui)
+   - [Working principles](Habitat-working-principles#heprin)
+   - [Predefined **Fish** species](HabitatEvaluation#hefish)
+   - [Edit Fish template](Fish-modification#hecode)
+
+</p></details>
+
+
+<details><summary>[[ProjectMaker]]</summary><p>
+
+   - [Quick GUIde](ProjectMaker#pmquick)
+   - [**Cost** quantity assessment](ProjectMaker#pmcq)
+   - [Ecological benefit assessment (Calculate **AUA**)](ProjectMaker#pmaua)
+
+</p></details>
+
+<details><summary>[[Tools]]</summary><p>
+
+   - [Morphological Unit raster preparation](Tools#make-morphological-unit-rasters)
+   - [Depth to Groundwater raster preparation](Tools#make-depth-to-groundwater-rasters)
+   - [Detrended DEM preparation](Tools#make-detrended-dem-rasters)
+
+</p></details>
+
+<details><summary>[[FAQ]]</summary><p>
+</p></details>
+
+<details><summary>[[Troubleshooting]]</summary><p>
+
+   - [How to troubleshoot](Troubleshooting#howto)
+   - [Error messages](Troubleshooting#error-messages)
+   - [Warning messages](Troubleshooting#warning-messages)
+
+</p></details>
+
+***
+
+<details><summary>Keywords</summary><p>
+
+  - [Conditions](Signposts#conditions)
+  - [Features](River-design-features)
+  - [Fish](HabitatEvaluation#hefish)
+  - [**c**ombined **H**abitat **S**uitability **I**ndey (*cHSI*)](HabitatEvaluation#hecombine)
+  - [**A**nnually **U**sable habitat **A**rea (AUA)](HabitatEvaluation#herunaua)
+
+</p></details>
