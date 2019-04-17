@@ -61,7 +61,7 @@ The `make_mu.py` script calculates instream morphological unit Rasters according
  -  A flow depth raster of the average annual low discharge.
 
 
-# Make Depth to Groundwater Raster
+# Make Depth to Groundwater Rasters
 The `make_d2w.py` script calculates a depth to the groundwater DEM.  The script requires:
 
 The script requires:
@@ -72,7 +72,7 @@ The script requires:
  
 The low-level discharge raster should correspond to the minimum annual flow, based on the assumption that the groundwater table in the vicinity of the river corresponds to its water surface elevation, and that the minimum annual discharge marks the moment of highest water stress for plants.
 
-# Make Detrended DEM Raster
+# Make Detrended DEM Rasters
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
