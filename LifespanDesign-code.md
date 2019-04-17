@@ -2,10 +2,9 @@
 [Feature lifespan and design assessment module][3]
 ======================================
 
-- [Introduction to lifespan and design mapping][3]
 - [Quick GUIde to lifespan and design maps][3]
-- [Parameter hypothesis](LifespanDesign-parameters)
-- [Feature hypothesis](River-design-features)
+- [Parameter hypotheses](LifespanDesign-parameters)
+- [River design and restoration features](River-design-features)
 - [Input definition files](LifespanDesign-input-files)
 - **Code extension and modification**
   * [Conventions](#conventions)
