@@ -1,5 +1,11 @@
 ***
-River design and restoration features
+[Feature lifespan and design assessment module][3]
+======================================
+
+- [Introduction to lifespan and design mapping][3]
+- [Quick GUIde to lifespan and design maps][3]
+- [Parameter hypothesis](LifespanDesign-parameters)
+- [River design and restoration features](River-design-features)
   * [Angular boulders (rocks) and grain mobility](#rocks)
   * [Backwater](#backwtr)
   * [Bioengineering](#bioeng)
@@ -12,7 +18,11 @@ River design and restoration features
   * [Side cavities](#sidecav)
   * [Side channels / anabranches](#sidechnl)
 
+- [Input definition files](LifespanDesign-input-files)
+- [Code extension and modification](LifespanDesign-code)
+
 ***
+
 
 # Feature hypothesis<a name="feat"></a>
 
@@ -83,12 +93,12 @@ In the context of river engineering, soil-bioengineering applies living material
 
 -   `d2w` the maximum depth to groundwater distance indicates where vegetation plantings-based bioengineering applies.
 
--   `dem` is used to compute the percentwise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/Lifespan Design/.templates/thresholdvalues.xlsx`, see [threshold modification section](#modthresh))
+-   `dem` is used to compute the percentwise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/Lifespan Design/.templates/thresholdvalues.xlsx`, see [threshold modification page][3])
 
 The lifespan maps of bioengineering features can take three values:
 
--   `20.0` years (or maximum value as defined in the [input definitions file](#inpras), if the terrain slope is greater than
-    defined in the thresholds workbook and the depth to groundwater is lower than defined in the [thresholds workbook](#modthresh);
+-   `20.0` years (or maximum value as defined in the [input definitions file](LifespanDesign-input-files), if the terrain slope is greater than
+    defined in the thresholds workbook and the depth to groundwater is lower than defined in the [thresholds workbook][3];
 
 -   `1.0` year, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is greater than defined in the thresholds workbook;
 
@@ -110,7 +120,7 @@ Lifespan maps and design maps are created for streamwood placement and engineere
 
 **Lifespan Maps**
 
--   `h` with mobility threshold of 1.7 multiplied with the log diameter of 2 ft (0.6 m) (see details in [Lange and Bezzola 2005][lange05].
+-   `h` with mobility threshold of 1.7 multiplied with the log diameter of 2 ft (0.6 m) (see details in [Lange and Bezzola 2005)][lange05].
 
 -   `Fr` with a threshold of 1 (critical flow conditions).
 
@@ -125,7 +135,7 @@ Regarding morphological units, riffle-pool and plane bed morphologies are favora
 `mu_good = ["riffle", "riffle transition", "pool", "floodplain", "island floodplain", "lateral bar", "medial bar", "run"]`\
 and the exclusive list is defined as\
 `mu_bad = ["tributary channel", "tributary delta"]`.\
-For streamwood, the exclusive approach based on `mu_bad` applies (see [parameters](#par)).\
+For streamwood, the exclusive approach based on `mu_bad` applies (see [parameters](LifespanDesign-parameters)).\
 The design maps for the minimum required log diameter *D_w* result from [Ruiz-Villanueva et al. (2016)][ruiz16b]'s interpolation curve as a function of the flow depth. The module applies on the single-thread formula because it returns larger values for the log diameter than the multi-thread formula when the probability of motion is set to zero: `Dw` = 0.32 / 0.18 *\** `h`. The output map limits to regions where `Dw` is smaller than 300 in (7.6 m).
 
 ## Fine sediment<a name="finesed"></a>
@@ -179,7 +189,7 @@ The survival analysis of plantings assumes a general cutting length of min. 7 ft
 -   Box Elder\
     Parameters as used in the sample case (extracted from [Friedman and Auble 1999][friedman99] and [Kui and Stella 2016][kui16a]): `h` (exclude all
     submerged regions for more than 1'000 cfs), `taux` (threshold of 0.047) and `d2w` (lower threshold is 3 ft (1 m) and upper threshold is 6 ft (2 m));\
-    The maximum submergence duration supported by Box Elder cuttings is 85 days per year. The *LifespanDesign* module uses the  discharge that is exceeded during 85 days per year to limit Box Elder plantings to regions that are not inundated at that discharge ()85-days submergence criterion).
+    The maximum submergence duration supported by Box Elder cuttings is 85 days per year. The *LifespanDesign* module uses the  discharge that is exceeded during 85 days per year to limit Box Elder plantings to regions that are not inundated at that discharge 85-days submergence criterion).
 
 -   Cottonwood\
     Parameters as used in the sample case (extracted from [Stromberg et al. 1993][stromberg93]; [Polzin and Rood 2006][polzin06]; [Wilcox and Shafroth 2013][wilcox13]; [Bywater-Reyes 2015][bywater15]; [Kui and Stella][kui16a]): `hyd` (*h >=* 1.5*\**0.2*\**7 ft \[2.13 m\] and *u >=* 3.0 fps), `tcd` (scour*>=* 0.1*\**0.8*\**7 ft \[2.13 m\] *\**6 years and fill *>=* 0.8*\**0.2*\**7 ft*\**6 years) and `d2w` (lower threshold is 5 ft and upper threshold is 10 ft);\
@@ -274,7 +284,7 @@ This sample function uses `arcpy.sa`'s `Slope` function with the arguments `PERC
 However, the underlying 2D numerical model uses the critical flow depth as an iteration criterion for stability, which causes that *S<sub>e,min</sub>* approximately equals *S<sub>0</sub>*. Thus, the *S<sub>e,min</sub>* / *S<sub>0</sub>* ratio is approximately unity and not meaningful. Otherwise, the ratio *S<sub>e,min</sub>* / *S<sub>0</sub>* indicates pixels with excess energy (*S<sub>e,min</sub>* / *S <sub>0</sub> >* 1) allegedly cause erosion. Pixels with energy shortage  (*S<sub>e,min</sub>* / *S <sub>0</sub> <* 1) allegedly result in sediment deposition. Minor topographic change would be expected where the *S<sub>e,min</sub>* / *S <sub>0</sub>*-ratio is close to unity.\
 Unless this problem is not solved, the package indicates the adequacy of side channel construction on lifespan maps using the following criteria:
 
--   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet](#modthresh).
+-   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet][3].
 
 -   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook](#modthresh).
 
