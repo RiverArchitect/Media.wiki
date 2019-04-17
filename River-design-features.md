@@ -5,27 +5,60 @@
 - [Quick GUIde to lifespan and design maps][3]
 - [Parameter hypotheses](LifespanDesign-parameters)
 - **River design and restoration features**
-  * [Angular boulders (rocks) and grain mobility](#rocks)
-  * [Backwater](#backwtr)
-  * [Bioengineering](#bioeng)
-  * [Berm Setback / Widen](#berms)
-  * [Streamwood and Engineered Log Jams](#elj)
-  * [Fine sediment](#finesed)
-  * [Grading](#grading)
-  * [Planting](#plants)
-  * [Sediment replenishment / gravel augmentation](#gravel)
-  * [Side cavities](#sidecav)
-  * [Side channels / anabranches](#sidechnl)
+  * [Introduction and pre-defined features](#featoverview)
+  * [Details and parameters of pre-defined features](#feat)
+    + [Angular boulders (rocks) and grain mobility](#rocks)
+    + [Backwater](#backwtr)
+    + [Bioengineering](#bioeng)
+    + [Berm Setback / Widen](#berms)
+    + [Streamwood and Engineered Log Jams](#elj)
+    + [Fine sediment](#finesed)
+    + [Grading](#grading)
+    + [Planting](#plants)
+    + [Sediment replenishment / gravel augmentation](#gravel)
+    + [Side cavities](#sidecav)
+    + [Side channels / anabranches](#sidechnl)
+    + [Instructions for defining new and modifying existing features](#modfeat)
 - [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](LifespanDesign-code)
 
 ***
+# Introduction and Pre-Defined River Design and Restoration Features<a name="featoverview"></a>
+
+The *River Architect* differentiates between feature layers that actively modify the terrain (terraforming features), vegetation plantings features as well as (soil-) bioengineering features that provide direct aid for habitat enhancement or stabilize terrain modifications, and features that maintain artificially created, habitat enhancing morphological units (maintenance features). The features can be modified in the [LifespanDesign][3] module's thresholds workbook (`.../RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`), which can be open from the GUIs whenever needed. Changes in this workbook should limit to cells with `INPUT`-type formatting and only `Feature Names` and `FeatureID`s of vegetation plantings should be modified. Other modifications may cause calculation instabilities or program crashes. The following list provides an overview on default features, where *shortname*s occur in output file names of Rasters, layouts, PDF-maps, and spreadsheets and plantings
+
+-   **Terraforming features** modify the terrain elevation:
+    -   Backwater, representative for swale and slackwater creation (*shortname: backwt*)
+    -   Berm Setback (Widening, *shortname: widen*)
+    -   Grading of terrain (Bar and Floodplain Lowering *shortname: grade*)
+    -   Side Cavities (Bank Scalloping or Groins, *shortname: sideca*)
+    -   Side Channels, representative for Anabranches, Multithread- or Anastomosed Channels and Flood Runners (*shortname: sidech*)
+-   **Plantings features** include up to four plant species. The pre-defined plant species are ([can be modified](#modfeat), except for the fields that are marked for input in the thresholds workbook):
+    -   (Fremont) Cottonwood (*Populus Fremontii*, *shortname: cot*)
+    -   Box Elder (*Acer Negundo*, *shortname: box*)
+    -   White Alder (*Alnus Rhombifolia*, *shortname: whi*)
+    -   Willows (*Salix Goodingii / various*, *shortname: wil*)
+
+-   **Other bioengineering features** have a direct effect on habitat suitability and stabilize terrain modifications (framework features). These features are considered:
+    -   Streamwood, engineered log jams (ELJ) and large woody material (LWM) placement including rootstocks (*shortname: elj*)
+    -   Angular boulders (rocks), representative for bolder or rock placements (*shortname: rocks*)
+    -   Other soil-bioengineering for terrain (slope) stabilization comprise for instance brush layers and / or fascines
+
+-   **Longitudinal connectivity features** enhance the stability of (artificial) river systems that result from the above feature applications:
+    -   Sediment Replenishment for restoring sediment continuity (instream, *shortname: gravin*)
+    -   Stockpiles of gravel or Gravel Augmentation  for restoring sediment continuity(on banks or floodplain, *shortname: gravou*)
+    -   Incorporation of Fine Sediment in soils to increase the survivorship of plantings (*shortname: fines*)   
+    -   Flow controls are only indirectly considered in the [*HabitatEvaluation*][6] module, where discharges drive habitat suitability
+    -   Dam removal and the removal of other lateral barriers (e.g., ground sills) are currently not considered in *River Architect*
+
+In addition, the *River Architect* provides the option of limiting restoration feature maps to zones of low habitat suitability (see details in the descriptions of the [*HabitatEvaluation*][6] module).
 
 
-# Feature hypothesis<a name="feat"></a>
 
-The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008 condition. For the topographic change, scour and fill rates are considered over a six-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The base case stores the below stated threshold
-parameters in `RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`.
+
+# Pre-defined features and hypotheses<a name="feat"></a>
+
+The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008-condition. For the topographic change, scour and fill rates are considered over a six-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
 
 ## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
 
@@ -293,6 +326,23 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
     -   A side channel should be longer than the main channel to avoid cutting off the main channel;
 
     -   Structures should be placed in the side channel to control the flow re-partitioning and to avoid flow separation in the main channel.
+
+
+
+# <a name="modfeat"></a>Define new and modify existing features
+The workbook `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx` contains pre-defined features and defines feature names as well as features IDs, which can be modified if needed. The workbook can be accessed either by clicking on the [*LifespanDesign*][3] GUI's "Modify survival threshold values" button (or directly from the above directory).\
+Modifications of feature IDs and names require careful consideration because the packages apply analysis routines as a function of the features *Python* classes. Changing feature names and parameters and IDs only provides the possibility of renaming features and modifying threshold values, as well as the unit system. The feature IDs are internal abbreviations, which also determine the names of output Rasters, shapefiles, and maps. Editing feature evaluations (e.g., adding
+an analysis routines) requires changes in the *Python* code as explained on the [*LifespanDesign*][3] pages.\
+The workbook enables changing vegetation plantings species in columns `J` to `M`. The following columns are associated with distinct feature layers (cf. definitions in the [feature overview section](#featoverview)) in the workbook:
+
+-   Terraforming features: Columns `"E"`, `"F"`, `"G"`, `"H"`, `"I"`.
+-   Plant features: Columns `"J"`, `"K"`, `"L"`, `"M"`.
+-   Other Bioengineering features: Columns `"N"`, `"O"`, `"P"`.
+-   Maintenance features: Columns `"Q"`, `"R"`, `"S"`.
+
+Detailed instructions for the usage of `thresholdvalues.xlsx` is provided in the [*LifespanDesign*][3] module, where also more information on threshold values is provided. If the spreadsheet is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
+`/RiverArchitect/LifespanDesign/.templates/thresholdvalues - Copy.xlsx`
+
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
 [2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
