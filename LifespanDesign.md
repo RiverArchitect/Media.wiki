@@ -1,7 +1,7 @@
 Feature lifespan and design assessment
 ======================================
 
-- [**Feature lifespan and design assessment**](#feature-lifespan-and-design-assessment)
+- [**Introduction to feature lifespan and design assessment**](#feature-lifespan-and-design-assessment)
 - [**Introduction to lifespan and design mapping**](#lfintro)
 - [**Quick GUIde to lifespan and design maps**](#lfgui)
   * [Interface and choice of features](#interface-and-choice-of-features)
@@ -12,7 +12,7 @@ Feature lifespan and design assessment
   * [Alternative run options](#lfrun)
   * [Output](#output)
 - [Parameter hypothesis](LifespanDesign-parameters)
-- [Feature hypothesis](River-design-features)
+- [River design and restoration features](River-design-features)
 - [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](#code)
 
@@ -34,10 +34,10 @@ features. Moreover, discharges related to specific flood-return periods enable p
 This Wiki page explains the usage of the *LifespanDesign* module and it is structured as follows:
 
  * A [Quick Guide](#lfgui) to the application of the code using GUI with descriptions of required input rasters and alternative launch options.
- * [Physical explanations of relevant parameters](#par).
- * [Explanations of hypotheses in the design of river modification and restoration features](#feat).
- * [Detailed explanation of input file usage](#inp).
- * [Coding conventions with descriptions of extension possibilities](#code).
+ * [Physical explanations of relevant parameters](LifespanDesign-parameters).
+ * [Explanations of hypotheses in the design of river modification and restoration features](River-design-features).
+ * [Detailed explanation of input file usage](LifespanDesign-input-files).
+ * [Coding conventions with descriptions of extension possibilities](LifespanDesign-code).
 
 
 # Quick GUIde to lifespan and design maps<a name="lfgui"></a>
@@ -56,8 +56,8 @@ To begin with lifespan/design mapping, click on the drop-down menu "Add Features
 
 The names of input raster files are defined in a proper file format (*.inp*), which can be changed directly from the GUI button "Modify raster input". The *.inp* files indicates where it requires single rasters only (`STRING`) or lists of rasters (min. two rasters, `LIST`). _The extension **.tif** is not required for in the raster names._\
 The maximum number of rasters is unlimited, but it is recommended to use less than ten rasters to limit the calculation duration. The lifespans related to the hydraulic rasters are defined in the *.inp* file.
-Modifications of [map extents](#inpmaps) can be made by clicking on the "Modify map extent" button.\
-The [input file section](#inpfile) provides more information on setting up the input file.
+Modifications of [map extents](LifespanDesign-input-files) can be made by clicking on the "Modify map extent" button.\
+The [input file section](LifespanDesign-input-files) provides more information on setting up the input file.
 
 ## Input: Modify threshold values<a name="modthresh"></a>
 
@@ -77,7 +77,7 @@ The checkbox "Include layout creation in raster analysis" provides the optional 
 The checkbox "Apply wildcard raster to spatially confine analysis" can be checked to use the `wild` raster for spatial limitation of the results. This application makes sense for example if the wildcard raster contains particular land parcels, where the owner wants to foster habitat enhancement.\
 The checkbox "Apply habitat matching" provides the option of habitat matching to regions where the habitat suitability index is low (<0.4, see explanations in the [HabitatEvaluation][6] module.\
 Switching between unit systems (U.S. customary or SI -- metric) is possible via the drop-down menu "Units"; please note that the unit system needs to be consistent with all input raster files.\
-[Manning\'s *n*][manningsn] (in s/m<sup>1/3</sup>) is used in the [grain mobility analysis](#rocks) to determine shear velocity that acts on grains. The default value is 0.0473934 s/m<sup>1/3</sup> (the GUI only shows the first three decimal places), which corresponds to a global optimum in the sample case (gravel-cobble bed river). Even if the unit system is set to U.S. customary, Manning's *n* is defined in the GUI in SI -- metric units (an internal conversion factor of *k* = 1.49, i.e., *n* / *k* is automatically applied for U.S. customary unit settings). The logfiles (produced during the program execution) will state the applied Manning's *n* value if used.
+[Manning\'s *n*][manningsn] (in s/m<sup>1/3</sup>) is used in the grain mobility analysis [(Angular boulder feature descriptions)](River-design-features) to determine shear velocity that acts on grains. The default value is 0.0473934 s/m<sup>1/3</sup> (the GUI only shows the first three decimal places), which corresponds to a global optimum in the sample case (gravel-cobble bed river). Even if the unit system is set to U.S. customary, Manning's *n* is defined in the GUI in SI -- metric units (an internal conversion factor of *k* = 1.49, i.e., *n* / *k* is automatically applied for U.S. customary unit settings). The logfiles (produced during the program execution) will state the applied Manning's *n* value if used.
 
 ## Run
 
@@ -103,7 +103,7 @@ The three run options of the GUI call the following methods:
 
 1.  Raster Maker calls for the preparation of rasters in the directory `Output/Rasters/condition/`
 
-2.  Layout Maker calls for the preparation of `.mxd` layouts in the directory `Out put/Mapping/condition/Layouts`; this method applies to rasters stored in `Output/Rasters/con dition/` by default but it also accepts other raster input directories as an optional argument
+2.  Layout Maker calls for the preparation of `.mxd` layouts in the directory `Out put/Mapping/condition/Layouts`; this method applies to rasters stored in `Output/Rasters/condition/` by default but it also accepts other raster input directories as an optional argument
 
 3.  Map maker calls for the preparation of maps assembled in `pdf`s in the directory `Output/Mapping/condition/`; by default the layouts stored in `Output/Mapping/condition/` underlie the `pdf` creation but the method also accepts other layout input directories as an optional argument. *Please note that directories always need to be **absolute**; relative paths will result in errors.*
 
@@ -119,7 +119,7 @@ The alternative run options are relevant, e.g., for the batch processing of seve
 4.  Enter `import os`
 
 5.  Navigate to the Script direction using the command `os.chdir("ScriptDirectory")`\
-    Example: `os.chdir("D:/Python/ RiverArchitect /LifespanDesign/")`
+    Example: `os.chdir("D:/Python/ RiverArchitect/LifespanDesign/")`
 
 6.  Import the module: `import feature_analysis as fa`
 
@@ -180,14 +180,14 @@ In the meanwhile, manual intervention is required as explained in the [Output se
 -   Option 2: `fa.map_maker("condition", "D:/anyother/directory/")` uses an alternative layout input folder (must be an
     absolute path); ensure finishing the path with `/` or `\\`
 
-The second alternative is running the module as standalone script (`featureanalysis.py`) from the system command line:
+The second alternative is running the module as standalone script (`feature_analysis.py`) from the system command line:
 
 1.  Launch terminal (Start -> type *cmd*)
 
 2.  Navigate to the place where *ArcGIS* `python.exe` is stored:\
     For example: `C:\Python27\ArcGISx64XX.X\` and pay attention using the 64-bit version.\
 
-3.  Run as script: `python.exe DriveLetter:\...\ LifespanDesign\ feature analysis "condition" ["Featurename"]` 
+3.  Run as script: `python.exe DriveLetter:\...\LifespanDesign\ feature analysis "condition" ["Featurename"]` 
 
 4.  The code asks for a condition, which needs to be typed case-sensitive and without any apostrophes:\
     For example: `Enter the condition (shape: >> XXXX (e.g., >> 2008))>> 2008`
@@ -202,9 +202,8 @@ Calling the module as `.py` script may cause in errors because of differences be
 
 ### Rasters
 
-The output rasters are either of the types lifespan (`lfshortname`) or design (`dsshortname`) and they are created in
-`.../Output/Rasters/condition/`. The usage of `shortname`s (see list in [Signposts][2]) is necessary because `arcpy` cannot
-handle rasters with names longer than 13 characters when the GRID format is used (even though the standard raster type is GeoTIFF). The analysis automatically shortens too long raster names on the basis of shortnames and it creates the condition-output directory if it does not yet exist. Existing files in the `Output/Rasters/condition/` folder are overwritten (the code enforces overwriting and tries to delete any existing content  (i.e., ensure that the output folder does not contain any important files).
+The output rasters are either of the types lifespan (`lf_shortname`) or design (`ds_shortname`) and they are created in
+`.../Output/Rasters/condition/`. The usage of `shortname`s (see list on the [Features page](River-design-features)) is necessary because `arcpy` cannot handle rasters with names longer than 13 characters when the GRID format is used (even though the standard raster type is GeoTIFF). The analysis automatically shortens too long raster names on the basis of shortnames and it creates the condition-output directory if it does not yet exist. Existing files in the `Output/Rasters/condition/` folder are overwritten (the code enforces overwriting and tries to delete any existing content  (i.e., ensure that the output folder does not contain any important files).
 
 ### Layouts and Maps<a name="outmaps"></a>
 
@@ -226,7 +225,7 @@ following workflow can be used to obtain `pdf` maps of all rasters from `Output/
 2.  Python now prepares layout files (`.mxd`) in the folder `Output/Mapping/condition/Layouts/` corresponding to the raster
     names in `Output/Rasters/condition/`.
 
-3.  Open each layout file (`lf_ ... .mxd` and `ds_ ... .mxd`) in     *ArcMap-Desktop* and use the following procedure to apply the symbology (see below illustration):
+3.  Open each layout file (`lf_ ... .mxd` and `ds_ ... .mxd`) in *ArcMap-Desktop* and use the following procedure to apply the symbology (see below illustration):
 
     1.  In the Table of Contents, double-click on the gray-scaled `temp` layer for accessing the *Properties* window.
 
@@ -256,7 +255,7 @@ The success of features corresponds to their ecological sustainability and physi
 
 ### Quit module and logfiles
 
-The GUI can be closed via the `Close` dropdown menu if no background processes are going on (see terminal messages). The GUI flashes and rings a system bell when it completed a run task. If layout creation and/or mapping were successfully applied, the target folder automatically opens. After execution of either run task, the GUI disables functionalities, which would overwrite the results and it changes button functionality to open logfiles and quit the program. Logfiles are stored in the `RiverArchitect/LifespanDesign/` folder with names `logfile.log` (Raster Maker) and `mapper.log` (Layout/Map_Maker). Logfiles from the previous runs are overwritten.
+The GUI can be closed via the `Close` dropdown menu if no background processes are going on (see terminal messages). The GUI flashes and rings a system bell when it completed a run task. If layout creation and/or mapping were successfully applied, the target folder automatically opens. After execution of either run task, the GUI disables functionalities, which would overwrite the results and it changes button functionality to open logfiles and quit the program. Logfiles are stored in the `RiverArchitect/LifespanDesign/` folder with names `logfile.log` (Raster Maker) and `mapper.log` (Layout/Map\_Maker). Logfiles from the previous runs are overwritten.
 
 
 
