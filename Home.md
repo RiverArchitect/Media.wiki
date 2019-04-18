@@ -1,17 +1,52 @@
 Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchitect/raw/master/images/logo_small.ico) Wiki
-==============================
-**Table of Contents**
-1. [Install River Architect][1]
+======================================================
+<details><summary> Table of Contents </summary><p>
+
+1. [Setup River Architect][1]
+   - [Program file structure](Installation#structure)
+   - [Requirements](Installation#req)
+   - [Logfiles](Installation#logs)
 1. [Getting started, terminology and signposts][2]
+   - [Geofile conventions](Signposts#rastruct)
+   - [Setup code environment](Signposts#raenv)
+   - [Welcome GUI](Signposts#welcomegui)
+   - [**Conditions**, input rasters and folder management](Signposts#conditions)
+   - [River **Reach** definitions](Signposts#define)
 1. Modules
-   * [Lifespan mapping with the `LifespanDesign` module][3]
-   * [Identification of best-performing design features with the `MaxLifespan` module][4]
-   * [Modify terrain and quantify terraforming with the `ModifyTerrain` module][5]
-   * [Assess habitat with the `HabitatEvaluation` module][6]
-   * [Make shovel-ready project plans and tables with the `ProjektMaker` module][7]
-   * [`Tools` prepare input fils][8]
+   - Lifespan mapping with the [`LifespanDesign` module][3]
+     * [Parameter hypothesis](LifespanDesign-parameters)
+     * [River design and restoration **features**](River-design-features)
+     * [Input definition files](LifespanDesign-input-files)
+     * [Code extension and modification](LifespanDesign-code)
+   - Identification of best-performing design features with the [`MaxLifespan` module][4]
+     * [Quick GUIde](MaxLifespan#actgui)
+     * [Working principles](MaxLifespan#actprin)
+     * [Code extension and modification](MaxLifespan#actcode)
+   - Modify terrain and quantify terraforming with the [`ModifyTerrain` module][5]
+     * [Quick GUIde](ModifyTerrain#mtgui)
+     * [**Reach definitions**](ModifyTerrain#mtsetreaches)
+     * [Working principles](ModifyTerrain#mtprin)
+     * [Code extension and modification](ModifyTerrain#mtcode)
+   - Assess habitat with the [`HabitatEvaluation` module][6]
+     * [Quick GUIde](HabitatEvaluation#hegui)
+     * [Working principles](Habitat-working-principles#heprin)
+     * [Predefined **Fish** species](HabitatEvaluation#hefish)
+     * [Edit Fish template](Fish-modification#hecode)
+   - Make shovel-ready project plans and tables with the [`ProjektMaker` module][7]
+     * [Quick GUIde](ProjectMaker#pmquick)
+     * [**Cost** quantity assessment](ProjectMaker#pmcq)
+     * [Ecological benefit assessment (Calculate **AUA**)](ProjectMaker#pmaua)
+   - [`Tools`][8] prepare input files
+     * [Morphological Unit raster preparation](Tools#make-morphological-unit-rasters)
+     * [Depth to Groundwater raster preparation](Tools#make-depth-to-groundwater-rasters)
+     * [Detrended DEM preparation](Tools#make-detrended-dem-rasters)
 1. [FAQ][9]
 1. [Troubleshooting and Error message handling][10]
+     * [How to troubleshoot](Troubleshooting#howto)
+     * [Error messages](Troubleshooting#error-messages)
+     * [Warning messages](Troubleshooting#warning-messages)
+
+</p></details>
 
 ***
 
