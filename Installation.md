@@ -4,7 +4,7 @@
 *River Architect* is designed as an external application rather than a python package, but its modules can be imported as packages for external use (see the *Alternative Run* sections in the module Wikis).\
 To start using *River Architect*:
  1. Clone or [download *River Architect* as zip](https://github.com/sschwindt/RiverArchitect_development/archive/master.zip).
- 1. Unpack or copy the downloaded files to produce the below described [file structure](#structure)
+ 1. Unpack or copy the downloaded files to produce the below described [file structure](#structure).
  1. Right-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` and click on `Edit`.
      - In the `Start_River_Architect.bat`chfile, ensure that the Python path is correctly defined according to the installed version of *ArcGIS*: `start "River Architect" `**EDIT>>`"C:\Python27\ArcGISx6410.6\python.exe"`<<**`"%cd%\river_architect_gui.py"`.
      - Save and close `Start_River_Architect.bat`.
@@ -128,7 +128,7 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
 ## Requirements<a name="req"></a>
 
 The execution of *River Architect* requires the following external packages to be installed, which are part of the standard ArcGIS -- `python` installation: `arcpy`, `arcpy.sa`, `argparse`,`glob`, `logging`, `os`, `shutil`, `subprocess` (not mandatory, also works without this package), and `Tkinter`. Furthermore, *River Architect* requires ArcGIS' "Spatial Analyst" and "3D" (ModifyTerrain only) extensions.\
-Because *River Architect* builds on *ArcMap*, it can only be called on  Windows (x64) using ArcGIS' **64-bit** version of Python, which is typically stored in `C:/Python27/ArcGISx6410.6/`. The individual GUIs can either be called through any Python IDE or using the batch files (`LAUNCH_Windows_x64.bat`) of *River Architect*s individual modules. Please note that using the **sample raster files require ArcMap version 10.6**. *River Architect* will migrate to ArcPro and Python3 in the future and another version of *River Architect* using *QGIS* is planned.\
+Because *River Architect* builds on *ArcMap*, it can only be called on  Windows (x64) using ArcGIS' **64-bit** version of Python, which is typically stored in `C:/Python27/ArcGISx6410.6/`. The individual GUIs can either be called through any Python IDE or using the batch files (`LAUNCH_Windows_x64.bat`) of *River Architect*s individual modules. Please note that using the **sample raster files require ArcMap version 10.6**. *River Architect* will migrate to ArcPro and Python3 in the future and another version of *River Architect* using *QGIS* is planned.
 
 *River Architect* incorporates a modified version of [`openpyxl`](https://openpyxl.readthedocs.io/en/stable/), but a more proper way is installing `openpyxl` with ArcGIS's Python. External packages may be installed with the [Python Package Manager](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-conda.htm), or with the following crude method (supposing that other Python versions may be installed on your computer, this is probably still the best way to avoid option and version clashes):
 
