@@ -130,15 +130,32 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
 The execution of *River Architect* requires the following external packages to be installed, which are part of the standard ArcGIS -- `python` installation: `arcpy`, `arcpy.sa`, `argparse`,`glob`, `logging`, `os`, `shutil`, `subprocess` (not mandatory, also works without this package), and `Tkinter`. Furthermore, *River Architect* requires ArcGIS' "Spatial Analyst" and "3D" (ModifyTerrain only) extensions.\
 Because *River Architect* builds on *ArcMap*, it can only be called on  Windows (x64) using ArcGIS' **64-bit** version of Python, which is typically stored in `C:/Python27/ArcGISx6410.6/`. The individual GUIs can either be called through any Python IDE or using the batch files (`LAUNCH_Windows_x64.bat`) of *River Architect*s individual modules. Please note that using the **sample raster files require ArcMap version 10.6**. *River Architect* will migrate to ArcPro and Python3 in the future and another version of *River Architect* using *QGIS* is planned.
 
+Any folder beginning with a "." as for example `.cache`, `.idea` or `.ReferenceLayouts` must not be modified or assessed by any other program, in particular during the execution of package methods. Files stored in `.templates` folders are directly called by the GUIs if user definitions are admitted.\
+At the end of an execution, the applied modules have created their output folders, which are indicated in the command prompt.
+
+### External Packages and Software
+A spreadsheet editing software such as *Excel* or [*LibreOffice*][libreoffice] is required for modifications of user definitions.
+
 *River Architect* incorporates a modified version of [`openpyxl`](https://openpyxl.readthedocs.io/en/stable/), but a more proper way is installing `openpyxl` with ArcGIS's Python. External packages may be installed with the [Python Package Manager](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-conda.htm), or with the following crude method (supposing that other Python versions may be installed on your computer, this is probably still the best way to avoid option and version clashes):
 
- - In *Windows Start* type `cmd` and right-click on `Command Prompt` to run it `As Administrator`
+ - In the *Windows Start* menu type `cmd` and right-click on `Command Prompt` to run it `As Administrator`
  - Type `C:\Python27\ArcGISx6410.6\Scripts\pip.exe install openpyxl` (replace `ArcGISx6410.6` with the installed version of *ArcGIS*)
 
+***
+> Future developments of *River Architect* aim at implementing [functional flow and form analyses ](https://onlinelibrary.wiley.com/doi/full/10.1002/eco.1969) using @leogoesger s [`FFF-connectors`](https://github.com/leogoesger/FFF-connectors). This package applies on `rasterio`, which is primarily designed for Unix systems. for installing `rasterio` in a Windows-`arcpy` environment, do the following (similar crude method as before):
 
-Any folder beginning with a "." as for example `.cache`, `.idea` or `.ReferenceLayouts` must not be modified or assessed by any other program, in particular during the execution of package methods. Files stored in `.templates` folders are directly called by the GUIs if user definitions are admitted.\
-At the end of an execution, the applied modules have created their output folders, which are indicated in the command prompt.\
-A spreadsheet editing software such as *Excel* or [*LibreOffice*][libreoffice] is required for modifications of user definitions.
+ - Download the latest [`rasterio-whl`](http://www.lfd.uci.edu/~gohlke/pythonlibs/#rasterio) and a [`gdal-whl`](http://www.lfd.uci.edu/~gohlke/pythonlibs/#gdal) from Christoph Gohlke. Save the `.whl` files in a local folder (e.g., `D:/temp`).
+ - In the *Windows Start* menu type `cmd` and right-click on `Command Prompt` to run it `As Administrator`
+ - Enter in the `Command Prompt` type (replace `ArcGISx6410.6` with the installed version of *ArcGIS*):
+     * `D:`
+     * `cd D:\temp` (i.e., navigate to the download folder where the `.whl` binaries are located)
+     * `C:\Python27\ArcGISx6410.6\Scripts\pip.exe install -U pip`
+     * `C:\Python27\ArcGISx6410.6\Scripts\pip.exe install GDAL-2.2.4-cp27-cp27m-win_amd64.whl`
+     * `C:\Python27\ArcGISx6410.6\Scripts\pip.exe install rasterio-1.0.22-cp27-cp27m-win_amd64.whl`
+ - Go to the folder `C:\Python27\ArcGISx6410.6\Lib\site-packages\rasterio` and replace `__init__.py` and `io.py` with the versions provided in `...\RiverArchitect\.site_packages\externals\`
+< 
+***
+
 
 ## Logfiles<a name="logs"></a>
 
