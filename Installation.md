@@ -1,5 +1,18 @@
-# Package structure, requirements and logfiles
+# Install and Get Started
 
+*River Architect* applies on *ArcGIS*' `arcpy` package and needs to be executed with the `C:\Python27\ArcGISx64VERSION\python.exe` as interpreter. See the [requirements](#req) section for more details and installation hints for external packages.\
+*River Architect* is designed as an external application rather than a python package, but its modules can be imported as packages for external use (see the *Alternative Run* sections in the module Wikis).\
+To start using *River Architect*:
+ 1. Clone or [download *River Architect* as zip](https://github.com/sschwindt/RiverArchitect_development/archive/master.zip).
+ 1. Unpack or copy the downloaded files to produce the below described [file structure](#structure)
+ 1. Right-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` and click on `Edit`.
+     - In the `Start_River_Architect.bat`chfile, ensure that the Python path is correctly defined according to the installed version of *ArcGIS*: `start "River Architect" `**EDIT>>`"C:\Python27\ArcGISx6410.6\python.exe"`<<**`"%cd%\river_architect_gui.py"`.
+     - Save and close `Start_River_Architect.bat`.
+ 1. Create a [Condition](Signposts#condition)
+ 1. Double-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` to start *River Architect* and create an ecohydraulic paradise for target [(fish) species](HabitatEvaluation#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
+    *Hint: The **Quick GUIde** sections in the module Wikis provide straight-forward application guidance.*
+
+# Package structure, requirements and logfiles
 ## File structure<a name="structure"></a>
 
 The main directory (`/RiverArchitect/`) contains the  program launcher named `Start_River_Architect.bat` and the Python 2.7 file `river_architect_gui.py` with routines called by the launcher. The *River Architect* modules are located in sub-folders. The master folder (`/RiverArchitect/`) includes the following files and directories:
