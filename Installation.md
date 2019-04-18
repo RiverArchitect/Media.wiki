@@ -116,6 +116,13 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
 
 The execution of *River Architect* requires the following external packages to be installed, which are part of the standard ArcGIS -- `python` installation: `arcpy`, `arcpy.sa`, `argparse`,`glob`, `logging`, `os`, `shutil`, `subprocess` (not mandatory, also works without this package), and `Tkinter`. Furthermore, *River Architect* requires ArcGIS' "Spatial Analyst" and "3D" (ModifyTerrain only) extensions.\
 Because *River Architect* builds on *ArcMap*, it can only be called on  Windows (x64) using ArcGIS' **64-bit** version of Python, which is typically stored in `C:/Python27/ArcGISx6410.6/`. The individual GUIs can either be called through any Python IDE or using the batch files (`LAUNCH_Windows_x64.bat`) of *River Architect*s individual modules. Please note that using the **sample raster files require ArcMap version 10.6**. *River Architect* will migrate to ArcPro and Python3 in the future and another version of *River Architect* using *QGIS* is planned.\
+
+*River Architect* incorporates a modified version of [`openpyxl`](https://openpyxl.readthedocs.io/en/stable/), but a more proper way is installing `openpyxl` with ArcGIS's Python. External packages may be installed with the [Python Package Manager](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-conda.htm), or with the following crude method (supposing that other Python versions may be installed on your computer, this is probably still the best way to avoid option and version clashes):
+
+ - In *Windows Start* type `cmd` and right-click on `Command Prompt` to run it `As Administrator`
+ - Type `C:\Python27\ArcGISx6410.6\Scripts\pip.exe install openpyxl` (replace `ArcGISx6410.6` with the installed version of *ArcGIS*)
+
+
 Any folder beginning with a "." as for example `.cache`, `.idea` or `.ReferenceLayouts` must not be modified or assessed by any other program, in particular during the execution of package methods. Files stored in `.templates` folders are directly called by the GUIs if user definitions are admitted.\
 At the end of an execution, the applied modules have created their output folders, which are indicated in the command prompt.\
 A spreadsheet editing software such as *Excel* or [*LibreOffice*][libreoffice] is required for modifications of user definitions.
