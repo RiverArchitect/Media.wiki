@@ -46,7 +46,7 @@ Error messages
 
 	
  - **`ERROR: (arcpy) in *PAR*.`**
-    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by The `analysis_...`,`design_...` and other functions when `arcpy* raster calculations could not be performed. Missing rasters, bad raster assignments, errors in input geodata files, or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
+    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by the `analysis_...`,`design_...` and other functions when `arcpy* raster calculations could not be performed. Missing rasters, bad raster assignments, errors in input geodata files, or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
     - *Remedy:*  See`ExceptionERROR: (arcpy) ...*
 
 	
@@ -65,7 +65,7 @@ Error messages
 
 	
  - **`ERROR: Bad assignment of x/y values in coordinate input file.`**
-    - *Cause:*   Raised by The `coordinates_read(self)` function of the `Info()` class in either `LifespanDesign/cRead InpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has bad assignments of *x*-*y* coordinates.
+    - *Cause:*   Raised by the `coordinates_read(self)` function of the `Info()` class in either `LifespanDesign/cRead InpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has bad assignments of *x*-*y* coordinates.
     - *Remedy:*  Ensure that the coordinate definitions in `mapping.inp` (`LifespanDesign/.templates/` or `MaxLifespan/.templates/`) correspond to the definitions in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
 
 	
@@ -121,7 +121,12 @@ Error messages
 	
  - **`ERROR: Cannot find modified DEM. Ensure that file names contain 'dem'.`**
     - *Cause:*   The volume difference calculation and mapping of Custom CAD-modified DEM rasters failed because The `get_cad_rasters_for_volume(self, feat_id)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` cannot find the raster files.
-    - *Remedy:*  Ensure that Custom CAD-modified DEM rasters exist in the defined input folder (default `ModifyTerrain/Input/DEM/CONDITION/`) and that the names of the rasters contain the keyword `dem`, e.g., a valid raster name is `dem14_mod*, or feature shortname, i.e., `cust*.
+    - *Remedy:*  Ensure that Custom CAD-modified DEM rasters exist in the defined input folder (default `ModifyTerrain/Input/DEM/CONDITION/`) and that the names of the rasters contain the keyword `dem`, e.g., a valid raster name is `dem14_mod*, or feature shortname (i.e., `cust`).
+    
+    
+- **`ERROR: Cannot open project: DIR/module_name.aprx.`**
+    - *Cause:*   Mapping of `module_name` raises this error message when the stated project file (*.aprx*) cannot be opened.
+    - *Remedy:*  Ensure that the stated is not opened in any other program (*ArcPro Desktop*) and that the stated project file exists.
 
 	
 	 - **`ERROR: Could not access Fish.xlsx (...).`**
@@ -150,6 +155,11 @@ Error messages
  - **`ERROR: Could not create PDF`**
     - *Cause:*   The `map_custom(self, input_ras_dir, *args)` function of the `Mapper()` class (`ModifyTerrain/cMap ModifiedTerrain.py`) raises this error message when it `arcpy.mapping.ExportToPDF(self.mxd, self.output_map_dir + map_name, image_compression="ADAPTIVE", resolution=96)` failed.
     - *Remedy:*  Ensure consistent layout template definitions according to the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt).
+    
+    
+- **`ERROR: Could not create new project (...)`**
+    - *Cause:*   A module cannot find a project for mapping when it tries to open `aprx_origin = arcpy.mp.ArcGISProject(self.ref_lyt_dir + "module_name.aprx")` or when it tries to save a copy of the source project (`aprx_origin.saveACopy(self.output_mxd_dir + "module_name.aprx")`).
+    - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and that the target directory (`to:`) can be accessed (writing rights). If the source project is missing, re-download it from the [source code][sourcecode].
 
 	
  - **`ERROR: Could not create Raster of the project area.`**
@@ -168,31 +178,31 @@ Error messages
 
 	
  - **`ERROR: Could not find max. lifespan Rasters.`**
-    - *Cause:*   Error raised by The `main()` function in `ProjectMaker/s20_plantings_delineation.py`) when the defined directory of max. lifespan rasters contains invalid or corrupted raster data.
+    - *Cause:*   Error raised by the `main()` function in `ProjectMaker/s20_plantings_delineation.py`) when the defined directory of max. lifespan rasters contains invalid or corrupted raster data.
     - *Remedy:*
         + Ensure the correct usage of variables and input definitions ([ProjectMaker Quick GUIde](ProjectMaker#pmquick)).
         + Ensure that max. lifespan Rasters were generated without errors; if necessary, visually control the consistency of max. lifespan rasters in `.../MaxLifespan/Output/Rasters/CONDITION_reach_lyr20_plants/` and `.../MaxLifespan/Products/Rasters/CONDITION_reach_lyr20_plants/` or ...`bioengineering` (cf. [ProjectMaker Vegetation Plantings and Supporting Features](ProjectMaker#pmplants)).
 
 	
  - **`ERROR: Could not find any worksheet.`**
-    - *Cause:*   Error raised by The `open_wb(self)` function of the `Read()` class in `ProjectMaker/cIO.py`) when the concerned workbook contains errors.
+    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `ProjectMaker/cIO.py`) when the concerned workbook contains errors.
     - *Remedy:*
         + Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)).
         +Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker Cost quantity section](ProjectMaker#pmcq)).
 
 	
  - **`ERROR: Could not find sheet.`**
-    - *Cause:*   Error raised by The `open_wb(self)` function of the `Read()` class in `HabitatEvaluation/cHabitatIO.py`) when the template workbook contains errors.
+    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `HabitatEvaluation/cHabitatIO.py`) when the template workbook contains errors.
     - *Remedy:*  Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)) and the completeness of `HabitatEvaluation/.templates/Q_def_hab_template_si.xlsx` and `HabitatEvaluation/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
 
 	
  - **`ERROR: Could not find sheet ``extents'' in computation_extents.xlsx.`**
-    - *Cause:*   Error raised by The `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `extents* sheet in the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `extents* sheet in the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
     - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
  - **`ERROR: Could not find the cover input geofile [...]`**
-    - *Cause:*   Error raised by The `__init__(self, ...)` function of the `CovHSI(HHSI)` class in `HabitatEvaluation/cHSI.py`) when the input cover geofile could not be read or is missing.
+    - *Cause:*   Error raised by the `__init__(self, ...)` function of the `CovHSI(HHSI)` class in `HabitatEvaluation/cHSI.py`) when the input cover geofile could not be read or is missing.
     - *Remedy:*  Ensure that a geofile (raster or shapefile) exists in the specified `*condition`** folder for the specified cover type (checkbox activated in the GUI). The `Help* button in the GUI provides more information on required geofiles and the [HabitatEvaluation Working Principles](Habitat-working-principles#heprin).
 
 	
@@ -202,7 +212,7 @@ Error messages
 
 	
  - **`ERROR: Could not open workbook.`**
-    - *Cause:*   Error raised by The `__init__(self)` function of the `Read()` class in `ProjectMaker/cIO.py`) when the concerned workbook contains errors.
+    - *Cause:*   Error raised by the `__init__(self)` function of the `Read()` class in `ProjectMaker/cIO.py`) when the concerned workbook contains errors.
     - *Remedy:*  Ensure the correct usage of the concerned workbook ([*ProjectMaker* Wiki][7]).
 
 	
@@ -227,6 +237,12 @@ Error messages
         + Ensure that`HabitatEvaluation/.templates/Fish.xlsx` is not opened in any other program.
         + Ensure that a habitat suitability curve is defined in `Fish.xlsx` for the considered hydraulic or cover parameter according to [HabitatEvaluation Fish section](HabitatEvaluation#hefish).
 	
+	
+- **`ERROR: Could not read source project (...)`**
+    - *Cause:*   A module cannot find a project for mapping when it tries to open `aprx_origin = arcpy.mp.ArcGISProject(self.ref_lyt_dir + "module_name.aprx")`.
+    - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and not opened in any other application (e.g., *ArcPro Desktop*). If the source (origin) project is missing, re-download it from the [source code][sourcecode].
+    
+
 	
  - **`ERROR: Could not retrieve reach coordinates.`**
     - *Cause:*   The automated terrain modification with grading and/or widen features in the `modification_manager(self, feat_id)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when the reach extents defined in `ModifyTerrain/.templates/computation_ex tents.xlsx` are not readable. In particular, the command `self.reader.get_reach_coordinates(self.reaches.dict_id_int_id[self.current_reach_id])` caused the error.
@@ -292,7 +308,7 @@ Error messages
 	
 	
  - **`ERROR: Could not write value to CELL [...]`**
-    - *Cause:*   Error raised by The `write_data_cekk(self, column, row, value)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when it cannot write a value to `RiverArchitect/HabitatEvaluation/AUA/`condition_fill*.xlsx`.
+    - *Cause:*   Error raised by the `write_data_cekk(self, column, row, value)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when it cannot write a value to `RiverArchitect/HabitatEvaluation/AUA/`condition_fill*.xlsx`.
     - *Remedy:*  Close all applications that may use `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx`. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi) section.
 
 	
@@ -307,12 +323,12 @@ Error messages
 	
 	
  - **`ERROR: Extent is not FLOAT. Substituting to extent = 7000.00.`**
-    - *Cause:*   Raised by The `save_design(self, name)` or`save_lifespan(self, name)` functions of the `arcpyAnalysis* class in either `LifespanDesign/cLifespanDesignAnalysis.py` when the output folder for rasters (the folder directory is stated in the logfile) contains rasters of the same name which cannot be deleted.
+    - *Cause:*   Raised by the `save_design(self, name)` or`save_lifespan(self, name)` functions of the `arcpyAnalysis* class in either `LifespanDesign/cLifespanDesignAnalysis.py` when the output folder for rasters (the folder directory is stated in the logfile) contains rasters of the same name which cannot be deleted.
     - *Remedy:*  Ensure that no other program uses the raster output folder and consider moving existing files in that folder to `LifespanDesign/Products/Rasters/CONDITION`.
 
 	
  - **`ERROR: Existing files are locked. Consider deleting [...] file structure.`**
-    - *Cause:*   Raised by The `get_map_extent(self, direction)` function of the `Info()` class in either `LifespanDesign/cReadInpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has bad assignments of *x*-*y* coordinates (not a number).
+    - *Cause:*   Raised by the `get_map_extent(self, direction)` function of the `Info()` class in either `LifespanDesign/cReadInpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has bad assignments of *x*-*y* coordinates (not a number).
     - *Remedy:*  See `ERROR: Bad call of map centre coordinates ... *
 
 	
@@ -324,17 +340,17 @@ Error messages
 
 	
  - **`ERROR: Failed to access computation_extents.xlsx.`**
-    - *Cause:*   Error raised by The `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `Mod ifyTerrain/cReadTerrainIO.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `Mod ifyTerrain/cReadTerrainIO.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
     - *Remedy:*  Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
  - **`ERROR: Failed to access /load  Fish.xlsx / Q_def_hab ...`**
-    - *Cause:*   Error raised by The `open_wb(self)` and`make_condition_xlsx(self, fish_sn)` functions of the `Read()` class in `HabitatEvaluation/cHabitatIO.py`) when the template workbook contains errors.
+    - *Cause:*   Error raised by the `open_wb(self)` and`make_condition_xlsx(self, fish_sn)` functions of the `Read()` class in `HabitatEvaluation/cHabitatIO.py`) when the template workbook contains errors.
     - *Remedy:*  Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)) and the completeness of `HabitatEvaluation/.templates/Q_def_hab_template_si.xlsx` and `HabitatEvaluation/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
 
 	
  - **`ERROR: Failed to access WORKBOOK.`**
-    - *Cause:*   Error raised by The `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) or the `__init__(..)` function of *ProjectMakers*'s `Read()` class in `ProjectMaker/cIO.py` when The `WORKBOOK` is inaccessible or locked by another program.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) or the `__init__(..)` function of *ProjectMakers*'s `Read()` class in `ProjectMaker/cIO.py` when The `WORKBOOK` is inaccessible or locked by another program.
     - *Remedy:*  Ensure that the concerned workbook exists and no other program uses the workbook.
 
 	
@@ -345,22 +361,22 @@ Error messages
         + Review the input flow velocity and depth rasters according to the [Conditions / Input Rasters section](Signposts#conditions).
 
 	
- - **`ERROR: Failed to create WORKBOOK.`**    - *Cause:*   Error raised by The `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
+ - **`ERROR: Failed to create WORKBOOK.`**    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
     - *Remedy:*  Trace back earlier error messages, ensure that no other program locked `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` and ensure that `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx` was not deleted.
 
 	
  - **`ERROR: Failed to open Fish.xlsx. Ensure that the workbook is not open.`**
-    - *Cause:*   Raised by The `edit_xlsx(self)` function of the `Fish()` class in `HabitatEvaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` is opened by another program or non-existent.
+    - *Cause:*   Raised by the `edit_xlsx(self)` function of the `Fish()` class in `HabitatEvaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` is opened by another program or non-existent.
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` exists and close any software that may use the workbook.
 
 	
  - **`ERROR: Failed to read coordinates from computation_extents.xlsx (return 0).`**
-    - *Cause:*   Error raised by The `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `.site_packages/riverpy/cTerrainIO.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) contains invalid data.
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `.site_packages/riverpy/cTerrainIO.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) contains invalid data.
     - *Remedy:*  Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
  - **`ERROR: Failed to read maximum depth to water value for [...].`**
-    - *Cause:*   Error raised by The `lower_dem_for_plants* function of the `ModifyTerrain* class in `ModifyTerrain/cModifyTerrain.py`) when the threshold workbook (`LifespanDesign/.templates/thresh old_values.xlsx`) is not accessible or does not contain values for *Depth to groundwater (min) / max*  contains invalid data.
+    - *Cause:*   Error raised by the `lower_dem_for_plants* function of the `ModifyTerrain* class in `ModifyTerrain/cModifyTerrain.py`) when the threshold workbook (`LifespanDesign/.templates/thresh old_values.xlsx`) is not accessible or does not contain values for *Depth to groundwater (min) / max*  contains invalid data.
     - *Remedy:*  Ensure the correct setup of `LifespanDesign/.templates/threshold_values.xlsx` ([Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)). Note that *ModifyTerrain* starts reading depth to ground water values column by column, until it meets a non-numeric value.
 
 	
@@ -382,7 +398,7 @@ Error messages
  - **`ERROR: Feature identification failed. Using default layout.`**
     - *Cause:*   Raised by `choose_ref_layout(self, feature_type)` of [*MaxLifespan*][4]'s `Mapper` class in `MaxLifespan/cMapActions.py` when there no layout could be assigned to The  `feature_type` argument. The  `feature_type` argument is not either `"terraforming"`, `"plantings"`, `"bioengineering"`, or `"maintenance"`.
     - *Remedy:*
-        + If code was modified: Ensure that the new feature set can be recognized by The `choose_ref_layout(self, feature_type)` function. If needed, expand the `if* statement by the new feature set.
+        + If code was modified: Ensure that the new feature set can be recognized by the `choose_ref_layout(self, feature_type)` function. If needed, expand the `if* statement by the new feature set.
         + Check consistency of suspected lifespan/design rasters, the correctness of lifespan/design input directory definitions ([MaxLifespan Quick GUIde](MaxLifespan#actquick)) and if needed re-run lifespan/design Raster Maker.
 
 	
@@ -422,24 +438,24 @@ Error messages
 
 	
  - **`ERROR: Invalid cell assignment for discharge / rasters.`**
-    - *Cause:*   Error raised by The `make_condition_xlsx(self, fish_sn)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when it cannot write discharge values to `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx`.
+    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when it cannot write discharge values to `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx`.
     - *Remedy:*  Ensure that the flow duration curve is well defined (see the [HHSI input preparation](HabitatEvaluation#hemakehsi)) and that `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx` is not used by any other application.
 	
 	
  - **`ERROR: Invalid feature names for column headers.`**
-    - *Cause:*   Error raised by The `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`, when the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) has inconsistent feature (short-) names.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`, when the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) has inconsistent feature (short-) names.
     - *Remedy:*  Ensure that `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` contain consistent header names ([output descriptions of the *ModifyTerrain* module](ModifyTerrain#mtoutput)) corresponding to the definitions in the [River Design and Restoration Features pages](River-design-features#featoverview).
 
 	
  - **`ERROR: Invalid feature ID.`**
-    - *Cause:*   Error raised by The `__init__(self, ...)` function of the `ThresholdDirector()` class in `/LifespanDesign/cThresholdDirector.py`, when the feature IDs (shortnames) in `/LifespanDesign/.templates/threshold_values.xlsx` are incorrectly defined.
+    - *Cause:*   Error raised by the `__init__(self, ...)` function of the `ThresholdDirector()` class in `/LifespanDesign/cThresholdDirector.py`, when the feature IDs (shortnames) in `/LifespanDesign/.templates/threshold_values.xlsx` are incorrectly defined.
     - *Remedy:*
         + Ensure correct definitions in `/LifespanDesign/.templates/threshold_values.xlsx` ([Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)).
 	        + Consider replacing corrupted threshold workbooks with the original file.
 
 	
  - **`ERROR: Invalid file name or data.`**
-    - *Cause:*   Error raised by The `save_close_wb(self, *args)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) or `ProjectMaker/cIO.py`) when it cannot save `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx` or a copy of the cost master workbook.
+    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) or `ProjectMaker/cIO.py`) when it cannot save `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx` or a copy of the cost master workbook.
     - *Remedy:*
         + [*HabitatEvaluation*][6]: Close all applications that may use `CONDITION_*fill*.xlsx` and ensure that its template exists. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi).
 			+[*ProjectMaker*][7]:  Close all applications that may use the cost master workbook (`REACH_stn_costs_VERSION.xlsx`) and ensure that it exists. Detailed information are available in [ProjectMaker Cost quantity section](ProjectMaker#pmcq).
@@ -497,7 +513,7 @@ Error messages
 
 	
  - **`ERROR: Mapping could not assign xy-values. Undefined zoom.`**
-    - *Cause:*   Error raised by The `zoom2map(self, xy)` functions of the `Mapper()` classes (`LifespanDesign/cMapLifespanDesign.py`, `MaxLifespan/cMapActions.py` or `ModifyTerrain/cMapModifiedTerrain.py`) when it receives a bad format of *x*-*y* values.
+    - *Cause:*   Error raised by the `zoom2map(self, xy)` functions of the `Mapper()` classes (`LifespanDesign/cMapLifespanDesign.py`, `MaxLifespan/cMapActions.py` or `ModifyTerrain/cMapModifiedTerrain.py`) when it receives a bad format of *x*-*y* values.
     - *Remedy:*
         + Ensure the correct format of `mapping.inp` ([*LifespanDesign*][3] or [*MaxLifespan*][4] modules) corresponding to the definitions in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
         + Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
@@ -509,12 +525,12 @@ Error messages
 
 	
  - **`ERROR: Multiple openings of Fish.xlsx. Close all office apps ...`**
-    - *Cause:*   Raised by The `assign_fish_names(self)` function of the `Fish()` class in `HabitatEvaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` is opened by another program or non-existent.
+    - *Cause:*   Raised by the `assign_fish_names(self)` function of the `Fish()` class in `HabitatEvaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` is opened by another program or non-existent.
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` exists and close any software that may use the workbook.
 
 	
  - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when `HabitatEvaluation/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
+    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when `HabitatEvaluation/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` has valid contents according to [HabitatEvaluation Fish section](HabitatEvaluation#hefish).
 
 	
@@ -524,13 +540,18 @@ Error messages
 
 		
  - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
+    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` has valid contents according to [HabitatEvaluation Fish section](HabitatEvaluation#hefish).
 	
 	
- - **`ERROR: No layout template found (feature ID: FEAT.`**
-    - *Cause:*   Error raised by The `choose_ref_layout(self, feature_id, volume_type)` function of the `Mapper()` class in `ModifyTerrain/cMapModifiedTerrain.py` when it cannot match layout files in `ModifyTerrain/Input/Layouts/CONDITION/` for the feature shortname `FEAT` and a`neg* or`pos` string.
+ - **`ERROR: No layout template found (feature ID: FEAT).`**
+    - *Cause:*   Error raised by the `choose_ref_layout(self, feature_id, volume_type)` function of the `Mapper()` class in `ModifyTerrain/cMapModifiedTerrain.py` when it cannot match layout files in `ModifyTerrain/Input/Layouts/CONDITION/` for the feature shortname `FEAT` and a`neg* or`pos` string.
     - *Remedy:*  Ensure that a layout is available in `ModifyTerrain/Input/Layouts/CONDITION/` according to the descriptions in the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt).
+    - 
+    
+- **`ERROR: No project/layout available (...).`**
+    - *Cause:*   Error raised by mapping routines when map making without project file (*.aprx*) or layout file (*.mxd*) is invoked.
+    - *Remedy:*  Using the [LifespanDesign][3] module, ensure to run the `Layout Maker` first.
 
 	
  - **`ERROR: *PAR* - raster copy to Output/Rasters folder failed.`**
@@ -556,7 +577,7 @@ Error messages
 
 	
  - **`ERROR: Raster identification failed. Omitting layout creation of ...`**
-    - *Cause:*   Error message raised by The `choose_ref_layout(self, raster_name)` function in `LifespanDesign/cMapLifespanDesign.py` when it cannot assign a layout template from `LifespanDesign/Output/Mapping/.ReferenceLayouts` to a raster (default storage directory: `LifespanDesign/Output/Rasters/CONDITION/`).
+    - *Cause:*   Error message raised by the `choose_ref_layout(self, raster_name)` function in `LifespanDesign/cMapLifespanDesign.py` when it cannot assign a layout template from `LifespanDesign/Output/Mapping/.ReferenceLayouts` to a raster (default storage directory: `LifespanDesign/Output/Rasters/CONDITION/`).
     - *Remedy:* 
         + If a layout (`.mxd`) in `LifespanDesign/Output/Mapping/.ReferenceLayouts/` was modified, make sure to implement changes also in the `choose_ref_layout(self, raster_name)` function (`LifespanDesign/cMapLifespanDesign.py`).
         + If a new output raster type results from modifications or extensions of the parameters, analysis or feature methods ([Code Extension / Extend Features within the *LifespanDesign* module](LifespanDesign-code)), ensure that the conditional phrases in`choose_ref_layout(self, raster_name)` (`LifespanDesign/cMapLifespanDesign.py`) can identify it and assign an existing layout (`.mxd`) from `LifespanDesign/Output/Mapping/.Referen ceLayouts/` .
@@ -582,7 +603,7 @@ Error messages
 
 	
  - **`ERROR: TEMPLATE sheet does not exist.`**
-    - *Cause:*   Error raised by The `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) or the `make_condition_xlsx(self, fish_sn)` of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when the `template` sheet in the output (template) workbooks (`Modi fyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx`, `...volume_tem plate.xlsx` or `HabitatEvaluation/.templates/Q_def_hab_template_....xlsx`) are corrupted.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) or the `make_condition_xlsx(self, fish_sn)` of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when the `template` sheet in the output (template) workbooks (`Modi fyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx`, `...volume_tem plate.xlsx` or `HabitatEvaluation/.templates/Q_def_hab_template_....xlsx`) are corrupted.
     - *Remedy:*
         + [*ModifyTerrain*][5]: Ensure that `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` contain the `template` sheet ([output descriptions of the *ModifyTerrain* module](ModifyTerrain#mtoutput)).
         + [*HabitatEvaluation*][6]: Ensure that `HabitatEvaluation/.templates/Q_def_hab_template_....xlsx` contains the `summary` sheet; re-install the templates if necessary.
@@ -594,12 +615,12 @@ Error messages
 
 	
  - **`ERROR: Volume value assignment failed.`**
-    - *Cause:*   Error raised by The `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when it received invalid volume data.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when it received invalid volume data.
     - *Remedy:*  Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volume.xlsx` and trace back earlier errors (modified DEM rasters may be corrupted).
 
 	
  - **`ERROR: Writing failed.`**
-    - *Cause:*   Error raised by The `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
     - *Remedy:*  See error message `ERROR: Failed to create WORKBOOK*.
 
 	
@@ -625,7 +646,7 @@ Error messages
 
 	
  - **`ExceptionERROR: Cannot open reference (condition) ...`**
-    - *Cause:*   Raised by The `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find a `...* raster in `01_Conditions/CONDITION/` (or other user defined input directory), where `...* is either a `dem` or a `wt_depth_base` raster. A `wt_depth_base` raster is required for automated terrain modification after grading and/or widen features. 
+    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find a `...* raster in `01_Conditions/CONDITION/` (or other user defined input directory), where `...* is either a `dem` or a `wt_depth_base` raster. A `wt_depth_base` raster is required for automated terrain modification after grading and/or widen features. 
     - *Remedy:*  Ensure that the missing raster (`dem` or a `wt_depth_base`) exists in `01_Conditions/CONDITION/`, or if applies, the user defined input directory. If no `wt_depth_base` raster is available, the terrain modification of grading and/or widen features cannot be automated. In this case, consider adding a new DEM automation function (explained in the [Add Routine section in the *ModifyTerrain* module](ModifyTerrain#addmtmod)) or modifying the DEM manually.
 
 	
@@ -635,7 +656,7 @@ Error messages
 
 	
  - **`ExceptionERROR: Could not retrieve zero raster from [*MaxLifespan*][4].`**
-    - *Cause:*   Raised by The `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find the zero raster template in `MaxLifespan/.templates/rasters/zeros`.
+    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find the zero raster template in `MaxLifespan/.templates/rasters/zeros`.
     - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/rasters/zeros` raster.
 
 	
@@ -666,7 +687,7 @@ Error messages
 
 	
  - **`ExecuteERROR: (arcpy) [...].`**
-    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by `arcpy* applications of all modules; e.g., by The `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` or when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
+    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by `arcpy* applications of all modules; e.g., by the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` or when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
     - *Remedy:*  See `ExceptionERROR: (arcpy) [...]*
 
 	
@@ -804,7 +825,7 @@ Warning messages
 
 	
  - **`WARNING: Old logfile is locked [...].`**
-    - *Cause:*   Raised by The `logging_start(logfile_name)` function (multiple classes) when the logfiles are locked by another process. The parenthesis `[...]` indicate the concerned run task.
+    - *Cause:*   Raised by the `logging_start(logfile_name)` function (multiple classes) when the logfiles are locked by another process. The parenthesis `[...]` indicate the concerned run task.
     - *Remedy:*  Ensure that the logfiles of the concerned module are not opened in any other process/program.
 
 	
@@ -836,3 +857,4 @@ Warning messages
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
 [10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[sourcecode]: https://github.com/sschwindt/RiverArchitect_development/archive/master.zip
