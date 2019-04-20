@@ -840,6 +840,9 @@ Warning messages
         + Verify the layout templates (`.mxd`) in `LifespanDesign/Output/Mapping/.ReferenceLayouts/` for correct layer names (i.e., `"lf_sym"` for lifespan and `"ds_sym"` for design map templates).
         + Ensure that all layout templates (`.mxd`) in `LifespanDesign/Output/Mapping/.Reference Layouts/` names either start with `lf` or `ds` for lifespan and design layouts, respectively.
 
+ - **`WARNING: The provided path to rasters for mapping are invalid. Using templates instead.`**
+    - *Cause:*   Raised by the `Mapper()` in `.site_packages/riverpy/cMapper.py` when it could not work with the provided input raster path.
+    - *Remedy:*  If code changes were made, ensure that `Mapper()` received correct `condition` and `map_type` arguments. Otherwise, `Mapper()` will use the template raster files located in `RiverArchitect/02_Maps/templates/rasters/`.
 	
  - **`WARNING: Volume value assignment failed.`**
     - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
