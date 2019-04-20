@@ -6,7 +6,7 @@ To start using *River Architect*:
  1. Clone or [download *River Architect* as zip](https://github.com/sschwindt/RiverArchitect_development/archive/master.zip).
  1. Unpack or copy the downloaded files to produce the below described [file structure](#structure).
  1. Right-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` and click on `Edit`.
-     - In the `Start_River_Architect.bat`chfile, ensure that the Python path is correctly defined according to the installed version of *ArcGIS*: `start "River Architect" `**EDIT>>`"C:\Python27\ArcGISx6410.6\python.exe"`<<**`"%cd%\river_architect_gui.py"`.
+     - In the `Start_River_Architect.bat`chfile, ensure that the Python path is correctly defined according to the installed version of *ArcGIS*: `start "River Architect" `**EDIT>>`"C:\Python27\ArcGISx6410.6\python.exe"`<<**`"%cd%\river_architect_gui.py"`. For ArcPro, see [descriptions](https://pro.arcgis.com/en/pro-app/arcpy/get-started/using-conda-with-arcgis-pro.htm).
      - Save and close `Start_River_Architect.bat`.
  1. Create a [Condition](Signposts#condition)
  1. Double-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` to start *River Architect* and create an ecohydraulic paradise for target [(fish) species](HabitatEvaluation#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
