@@ -3,6 +3,7 @@
 
 <details><summary>[[Installation]]</summary><p>
 
+   - [Install and start *River Architect*](Installation#started)
    - [Program file structure](Installation#structure)
    - [Requirements](Installation#req)
    - [Logfiles](Installation#logs)
