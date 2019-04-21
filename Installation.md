@@ -1,3 +1,13 @@
+***
+
+- [Install and start *River Architect*](#started)
+- [Prepare file structure](#rastruct)
+- [Program environment setup and batchfile modification](#raenv)
+- [Requirements](#req)
+- [Logfiles](#logs)
+
+***
+
 # Install and Get Started<a name="started"></a>
 
 *River Architect* applies on *ArcGIS*' `arcpy` package and needs to be executed with the `C:\Python27\ArcGISx64VERSION\python.exe` as interpreter. See the [requirements](#req) section for more details and installation hints for external packages.\
@@ -11,6 +21,12 @@ To start using *River Architect*:
  1. Create a [Condition](Signposts#condition)
  1. Double-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` to start *River Architect* and create an ecohydraulic paradise for target [(fish) species](HabitatEvaluation#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
     *Hint: The **Quick GUIde** sections in the module Wikis provide straight-forward application guidance.*
+
+
+*River Architect* starts in a GUI that is stored in `master_gui.py`. Alternatively, modules can be individually launched by double-clicking on the `LAUNCH_Windows_x64.bat` in the module folders. Moreover, the lifespan and design map module can be executed as a standalone python script.
+
+![ragui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start.PNG)
+
 
 # Package structure, requirements and logfiles
 ## File structure<a name="structure"></a>
@@ -123,6 +139,30 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `morphologydesigner.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
     -   `run_make_….bat` are a batchfiles that run `make_….py` on Windows x64.
     -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows x64.
+
+
+
+## Program environment setup and batchfile modification<a name="raenv"></a>
+
+The package is designed for an ArcGIS Python **x64** interpreter (ArcGIS 10.5 or higher -- older versions use the standard ArcGIS `python.exe`). Not that the sample files were generated with ArcGIS 10.6 and require that version. The appropriate Windows (x64) `python` interpreter is typically stored in `"C:\Python27\ ArcGISx64XX.X\python.exe"`. Please note the importance of using the **x64** version: The 32-bit version will result in `ERROR 999998: Unexpected Error`.\
+Before launching the *River Architect* package for the first time, the batch files need to be adapted to the system environment. On **Windows**, set the batch file environment as follows:
+
+1.  Right-click on `Start_River_Architect.bat` and choose *Edit* (*with Texteditor*) or *Open with \...* and choose a *Texteditor* software.
+
+2.  Check, and if necessary, replace the path to the good python interpreter:\
+    *Default:* `"C:\Python27\ArcGISx64XX.X\python.exe"`
+
+3.  The string `\%cd\%` automatically points to the folder where the GUI is located.
+
+4.  Save `LAUNCH_River_ArchitectWINx64.bat` and close *Texteditor*.
+
+5.  Set default application to open input file type documents ([`*.inp` files](LifespanDesign-input-files)):\
+    *Go to folder `...\River Architect\LifespanDesign\.templates\` and right-click on `mapping.inp` to access the menu `Open with ...`. Choose any text editor, such as `Notepad`, `Texteditor` or `Notepad++` and click `OK`*.
+
+Apply the procedure repetitively to the `LAUNCH_Windows_x64.bat`-files stored in the module sub-folders for setting individual launches. Adapt the directories of the GUI creator according to the corresponding module GUI maker ending on `...gui.py`.\
+There is no standard easy way to import ArcGIS' `arcpy` package in Python running on UNIX platforms (Apple or Linux). Future versions of *River Architect* aim at using other packages for geodata processing, which will also run on UNIX platforms (we are currently experimenting with `gdal` and `qgis.core`).\
+After editing the batch files, launch *River Architect* by double-clicking on `Start_River_Architect.bat`.
+
 
 
 ## Requirements<a name="req"></a>
