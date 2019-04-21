@@ -1,4 +1,4 @@
-# Install and Get Started
+# Install and Get Started<a name="started"></a>
 
 *River Architect* applies on *ArcGIS*' `arcpy` package and needs to be executed with the `C:\Python27\ArcGISx64VERSION\python.exe` as interpreter. See the [requirements](#req) section for more details and installation hints for external packages.\
 *River Architect* is designed as an external application rather than a python package, but its modules can be imported as packages for external use (see the *Alternative Run* sections in the module Wikis).\
