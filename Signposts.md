@@ -1,45 +1,10 @@
 # Getting started
 ***
-- [Prepare file structure](#rastruct)
-- [Program environment setup and batchfile modification](#raenv)
-- [Welcome GUI](#welcomegui)
 - [Conditions, input Rasters and folder management](#conditions)
 - [Define River Reaches](#define)
+
 ***
 
-## Prepare file structure<a name="rastruct"></a>
-
-Start with copying the template file structure (which may correspond to a `New River` - folder) in *River Architect* and to rename the copy corresponding to the name of the analyzed river.
-
-
-## Program environment setup and batchfile modification<a name="raenv"></a>
-
-The package is designed for an ArcGIS Python **x64** interpreter (ArcGIS 10.5 or higher -- older versions use the standard ArcGIS `python.exe`). Not that the sample files were generated with ArcGIS 10.6 and require that version. The appropriate Windows (x64) `python` interpreter is typically stored in `"C:\Python27\ ArcGISx64XX.X\python.exe"`. Please note the importance of using the **x64** version: The 32-bit version will result in `ERROR 999998: Unexpected Error`.\
-Before launching the *River Architect* package for the first time, the batch files need to be adapted to the system environment. On **Windows**, set the batch file environment as follows:
-
-1.  Right-click on `Start_River_Architect.bat` and choose *Edit* (*with Texteditor*) or *Open with \...* and choose a *Texteditor* software.
-
-2.  Check, and if necessary, replace the path to the good python interpreter:\
-    *Default:* `"C:\Python27\ArcGISx64XX.X\python.exe"`
-
-3.  The string `\%cd\%` automatically points to the folder where the GUI is located.
-
-4.  Save `LAUNCHRiver ArchitectWINx64.bat` and close *Texteditor*.
-
-5.  Set default application to open input file type documents ([`*.inp` files](LifespanDesign-input-files)):\
-    *Go to folder `...\River Architect\LifespanDesign\.templates\` and right-click on `mapping.inp` to access the menu `Open with ...`. Choose any text editor, such as `Notepad`, `Texteditor` or `Notepad++` and click `OK`*.
-
-Apply the procedure repetitively to the `LAUNCH_Windows_x64.bat`-files stored in the module sub-folders for setting individual launches. Adapt the directories of the GUI creator according to the corresponding module GUI maker ending on `...gui.py`.\
-There is no standard easy way to import ArcGIS' `arcpy` package in Python running on UNIX platforms (Apple or Linux). Future versions of *River Architect* aim at using other packages for geodata processing, which will also run on UNIX platforms (we are currently experimenting with `gdal` and `qgis.core`).\
-After editing the batch files, launch *River Architect* by double-clicking on `Start_River_Architect.bat`.
-
-## Welcome GUI<a name="welcomegui"></a>
-
-*River Architect* starts in a GUI that is stored in `river_architect_gui.py`. The GUI contains five buttons to launch one
-of the package modules. The main window will close once one of the modules is selected. The options of the module GUIs are described in the corresponding chapters (see "Quick GUIde to ...").\
-Alternatively, modules can be individually launched by double-clicking on the `LAUNCH_Windows_x64.bat` in the module folders. Moreover, the lifespan and design map module can be executed as a standalone python script.
-
-![ragui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start.PNG)
 
 # Conditions, input Rasters and folder management<a name="conditions"></a>
 
