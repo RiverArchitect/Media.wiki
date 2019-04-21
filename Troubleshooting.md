@@ -2,9 +2,9 @@ Error messages and Troubleshooting
 ==================================
 
 # How to use this Wiki<a name="howto"></a>
-If *River Architect* encounters problems, it will write *WARNING* and *ERROR* messages to the *Python* command line and to the same logfile where all other computation progress information is logged. The *WARNING* and *ERROR* messages provide information on the error cause and this Wiki contains all possible *WARNING* and *ERROR* messages of *River Architect*.
+If *River Architect* encounters problems, the code writes *WARNING* and *ERROR* messages to the *Python* command line and to the same logfile where all other computation progress information is logged. The *WARNING* and *ERROR* messages provide information on the error cause and this Wiki contains all possible *WARNING* and *ERROR* messages of *River Architect*.
 
-Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message.
+Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message. Do not include specific parameters or expressions in parentheses.
 
 Otherwise, the *WARNING* and *ERROR* messages are listed in alphabetic order (starting with **E**rror messages, then **E**xceptionalError message, then **W**arning messages ...).
 
