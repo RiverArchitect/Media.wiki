@@ -689,13 +689,16 @@ Error messages
  - **`ExecuteERROR: (arcpy) [...].`**
     - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by `arcpy* applications of all modules; e.g., by the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` or when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
     - *Remedy:*  See `ExceptionERROR: (arcpy) [...]*
-
 	
 - **`WindowsError: [Error 32] The process cannot access the file because ...`**
     - *Cause:*   Files in the `.cache`--folder or the `Output*--folder are used by another program.
     - *Remedy:*
         + Make sure that *ArcGIS* Desktop is not running.
         + Make sure that no other code copy (Python) uses these folders.
+
+- **`OSError: ....`**
+    - *Cause:*   `arcpy` raises this error for various reasons; in particular, if code was modified or the code environment is not set up properly.
+    - *Remedy:*  Check the correct installation of *Rvier Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages). Make sure that no other program uses files required by *River Architect*.
 
 
 Warning messages
