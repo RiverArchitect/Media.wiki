@@ -19,6 +19,13 @@
 
 </p></details>
 
+<details><summary>[[EcoMorphology]]</summary><p>
+
+   - [Quick GUIde](EcoMorphology#gui)
+   - [Input definition files](EcoMorphology#input)
+
+</p></details>
+
 <details><summary>[[LifespanDesign]]</summary><p>
 
    - [Quick GUIde](LifespanDesign#lfgui)
