@@ -12,11 +12,10 @@
 
 <details><summary>[[Signposts]]</summary><p>
 
-   - [Geofile conventions](Signposts#rastruct)
-   - [Setup code environment](Signposts#raenv)
-   - [Welcome GUI](Signposts#welcomegui)
    - [**Conditions**, input rasters and folder management](Signposts#conditions)
-   - [River **Reach** definitions](Signposts#define)
+   - [Geofile name conventions](Signposts#terms)
+   - [Input file preparation](Signposts#inputs)
+   - [River **Reach** definitions](Signposts#introsetreaches)
 
 </p></details>
 
