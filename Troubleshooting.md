@@ -753,6 +753,9 @@ Warning messages
     - *Cause:*   The `crop_input_raster(self, ...)` function (`HabitatEvaluation/cHSI.py`) prints this warning message when it could not read the minimum flow depth from `Fish.xlsx`. A default value of 0.1 (ft or m) is used to delineate relevant flow regions.
     - *Remedy:*  Make sure that the defined Fish species / lifestage is assigned a cover value and at least one flow depth value in `Fish.xlsx` according to the definitions in [CoverHSI](HabitatEvaluation#hemakecovhsi).
 
+ - **`WARNING:  Could not load /01_Conditions/CONDITION/back.tif - ...`**
+    - *Cause:*   The `sect_extent()` function (`LifespanDesign/cLifespanDesignAnalysis.py`) prints this warning message when it could not load the `back.tif` raster in the `CONDITION` folder. This warning message can only occur when the checkbox `Limit computation extent to background (back.tif) raster` is activated.
+    - *Remedy:*  Make sure that there is a `back.tif` raster in the `CONDITION` folder. Otherwise, uncheck the checkbox, but using a background raster `back.tif` is strongly recommended.
 
  - **`WARNING: Could not reset styles.`**
     - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) is either locked or not accessible.
