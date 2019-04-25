@@ -713,6 +713,10 @@ Warning messages
     - *Cause:*   Raised by `calculate_wua(self)` of [*HabitatEvaluation*][6]'s `CHSI()` class in `HabitatEvaluation/cHSI.py` when a CHSI polygon contains an invalid value.
     - *Remedy:*  Review cHSI rasters `HabitatEvaluation/CHSI/CONDITION/`.
 
+ - **`WARNING: Cannot load ...\LifespanRasterSymbology.lyrx.`**
+    - *Cause:*   Raised by `prepare_layout(...)` of the `Mapper()` (`.site_packages/riverpy/cMapper.py`) when it cannot load */RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx*.
+    - *Remedy:*  Ensure that */RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx* exists and that the layer file is not broken (e.g., by opening the file in *ArcGIS Pro*).
+
 
  - **`WARNING: computation_extents.xls contains too many reach names.`**
     - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cTerrainIO.py` when `ModifyTerrain/.templates/computation_extents.xlsx` contains more than eight reach names in columns `B` and/or `C`.
