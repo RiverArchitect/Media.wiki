@@ -50,52 +50,18 @@ Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchite
 
 ***
 
-*River Architect* serves for the GIS-based planning of habitat enhancing
-stream restoration features regarding their lifespans, design
-characteristics, optimum placement in the terrain, and ecological
-benefit. A main graphical user interface (GUI) provides five modules for
-generating lifespan and design maps, action (optimum lifespan) maps,
-terrain modification (terraforming) assessment of digital elevation
-models (DEM), habitat evaluation, and project cost-benefit analyses.\
-[**Lifespan maps**][3] indicate the expected longevity of restoration
-features as a function of terrain change, morphological characteristics,
-and 2D hydrodynamic modeling results. **Design maps** are a side product
-of [lifespan mapping][3] and indicate required feature dimensions for
-stability, such as the minimum required size of angular boulders to
-avoid their mobilization during floods (more information in [Schwindt et al.2019][11]).\
-**Best lifespan maps** result from the comparison of lifespan and design
-maps of multiple restoration features and assign features with the
-highest longevity to each pixel of a raster. Thus, the [**Max Lifespan**][4]
-module assess optimum features as a function of highest lifespans among
-comparable feature groups such as terraforming or vegetation planting
-species.\
-The [**Modify Terrain**][5] module prepares DEMs of particular reaches for or
-after the virtual application of stream restoration features. Moreover,
-this module can compare \"exiting\" (pre-project) and \"with
-implementation\" (post-feature application) Rasters to determine
-required earth movement (terraforming) works.\
-The [**Habitat Evaluation**][6] module applies a user-defined set of
-discharges for the spatial evaluation of the habitat suitability index
-(HSI). The hydraulic habitat suitability results from 2D hydrodynamic
-numerical model outputs of flow depth and velocity. In addition, the
-option \"cover\" can be used to assess cobble, boulder, vegetation and
-streamwood habitats.\
-The [**Project Maker**][7] module evaluates the costs for gained area in
-usable habitat for target fish species and lifestages. A unit cost
-workbook provides relevant costs and the gain in usable habitat area
-results from the *Habitat Evaluation* module.\
-A set of [**Tools**][8] provides console Python scripts to generate required
-input files and to support terraforming drawing efforts.\
-The flowchart below illustrates the application principle of
-*River Architect*'s modules and external input data for designing
-river modification and habitat enhancing projects. The modules and tool-scripts can also be
-individually applied for other purposes than suggested in the
-flowchart.
+*River Architect* serves for the GIS-based planning of habitat enhancing river design features regarding their lifespans, parametric characteristics, optimum placement in the terrain, and ecological benefit. A main graphical user interface (GUI) provides five modules for generating lifespan and design maps, action (optimum lifespan) maps, terrain modification (terraforming) assessment of digital elevation models (DEM), habitat evaluation, and project cost-benefit analyses.\
+[**Lifespan maps**][3] indicate the expected longevity of restoration features as a function of terrain change, morphological characteristics, and 2D hydrodynamic modeling results. **Design maps** are a side product of [lifespan mapping][3] and indicate required feature dimensions for stability, such as the minimum required size of angular boulders to avoid their mobilization during floods (more information in [Schwindt et al.2019][11]).\
+**Best lifespan maps** result from the comparison of lifespan and design maps of multiple restoration features and assign features with the highest longevity to each pixel of a raster. Thus, the [**Max Lifespan**][4] module assess optimum features as a function of highest lifespans among comparable feature groups such as terraforming or vegetation planting species.\
+The [**Modify Terrain**][5] module prepares DEMs of particular reaches for or after the virtual application of stream restoration features. Moreover, this module can compare \"exiting\" (pre-project) and \"with implementation\" (post-feature application) Rasters to determine required earth movement (terraforming) works.\
+The [**Habitat Evaluation**][6] module applies a user-defined set of discharges for the spatial evaluation of the habitat suitability index (*HSI*). The hydraulic habitat suitability results from 2D hydrodynamic numerical model outputs of flow depth and velocity. In addition, the option \"cover\" can be used to assess cobble, boulder, vegetation and streamwood habitats.\
+The [**Project Maker**][7] module evaluates the costs for gained area in usable habitat for target fish species and lifestages. A unit cost workbook provides relevant costs and the gain in usable habitat area results from the *Habitat Evaluation* module.\
+A set of [**Tools**][8] provides console Python scripts to generate required input files and to support terraforming drawing efforts.\
+The flowchart below illustrates the application principle of *River Architect*'s modules and external input data for designing river modification and habitat enhancing projects. The modules and tool-scripts can also be individually applied for other purposes than suggested in the flowchart.
 
 ![flowchart](https://github.com/sschwindt/RiverArchitect/raw/master/images/flowchart.png)
 
-The procedure of project design following the flowchart involves the
-following steps:
+The procedure of project design following the flowchart involves the following steps:
 
 1.  Generate a terrain elevation model (DEM).
 
@@ -170,5 +136,3 @@ The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4], [*Modif
 [14]: http://www.yubaaccordrmt.com/Annual$\%$20Reports/Mapping$\%$20and$\%$20Modeling/LYRsubstrate20131218.pdf
 [15]: https://onlinelibrary.wiley.com/doi/full/10.1002/esp.3854
 [16]: http://www.sciencedirect.com/science/article/pii/S0169555X14000099
-
-
