@@ -1,7 +1,7 @@
 ***
 
-- [Modify the symbology](#sym)
 - [Standard layouts](#lyts)
+- [Modify the symbology](#sym)
 - [Modify map extents](#extent)
 - [Code information](#code)
 
