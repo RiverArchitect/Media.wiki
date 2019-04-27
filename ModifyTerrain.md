@@ -39,7 +39,7 @@ Please note that an *ArcGIS* `3D` extension is required for running this module.
 ## Main window set-up and run<a name="mtgui"></a>
 
 The GUI start-up takes a couple of seconds because the module updates reach information from a spreadsheet until the following window opens.
-![mtgui](https://github.com/sschwindt/RiverArchitect/tree/master/images/gui_start_mt.PNG)
+![mtgui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_mt.PNG)
 
 To start with the *ModifyTerrain* module, first a feature set must be chosen from the dropdown menu, which limits to "CUSTOM", "Widen" and "Grading". Second, a `condition` (see [Signposts][2]) needs to be defined, which requires a click on
 the "Verify" button to update the windows. This behavior differs from the [*LifespanDesign*][3] and [*MaxLifespan*][4] modules, where the verification is integrated in the run dropdown menu.
