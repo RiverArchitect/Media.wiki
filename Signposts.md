@@ -39,6 +39,8 @@ A sample case is provided with the *River Architect* installation files. The inp
 | *Topographic change* (in ft):     |           |                                             | **Depth two water table** (in ft): |               |                                                                          |
 | -                               |  dodfill  | 6-years deposition heights                  | -                              | d2w           | referring to a baseflow of  15 m³/s (530 cfs)                            |
 | -                               |  dodscour | 6-years scour depths                        |                                |               |                                                                          |
+| **Background:**   |       |       |         |               |                                                                   |
+| -     |  background       | determines [[LifespanDesign]]'s calculation extents   | |   |  |
 | **Morphological Units (string):**   |           |                                             | **D mean** valley (in ft):         |               |                                                                          |
 | -                               |  mu       | generated with make mu.py                   | -                              |  dmean\_ft     | mean valley grain size                                                   |
 | DEM (in ft a.s.l.):             |           |                                             | **DEM detrended** (in ft):         |               |                                                                          |
