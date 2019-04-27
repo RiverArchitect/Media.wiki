@@ -19,6 +19,16 @@
 
 </p></details>
 
+<details><summary>[[Mapping]]</summary><p>
+
+
+   - [Layouts](Mapping#lyts)
+   - [Modify symbology](Mapping#symbology)
+   - [Extents](Mapping#extent)
+   - [Code information](Mapping#code)
+
+</p></details>
+
 <details><summary>[[EcoMorphology]]</summary><p>
 
    - [Quick GUIde](EcoMorphology#gui)
