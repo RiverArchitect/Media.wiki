@@ -7,7 +7,7 @@ Maximum Lifespan Assessment (MaxLifespan)
   * [Alternative run options](#actrun)
   * [Output](#actoutput)
     + [Geofiles](#actoutgeo)
-    + [Layouts and Maps](actoutmaps)
+    + [Mapping](actoutmaps)
   * [Quit module and logfiles](#actquit)
 - [Working principle](#actprin)
 - [Code modification: Add feature sets for maximum lifespan maps](#actcode)
@@ -28,84 +28,80 @@ Maximum lifespan mapping uses lifespan maps produced with the [*LifespanDesign*]
 ## Main window set-up and run<a name="actgui"></a>
 
 The *MaxLifespan* module requires lifespan and design maps (i.e., the prior run of the [*LifespanDesign*][3] module is required). Then, the *MaxLifespan* module can be launched and the following window opens up.
-![mlgui]](https://github.com/sschwindt/RiverArchitect/tree/master/images/gui_start_ap.PNG)
 
-First, the module requires the choice of a feature set from the dropdown menu. Second, a `condition` (see [Signposts][2] pages) needs to be defined analog to the [*LifespanDesign*][3] module.
+![mlgui](https://raw.githubusercontent.com/sschwindt/RiverArchitect/master/images/gui_start_ap.PNG)
 
-By default, the *MaxLifespan* will look up lifespan and design maps which are stored in the folder `.../RiverArchitect/LifespanDesign/Products/Rasters/condition/`. This input directory can be modified by clicking on the `Change input directory` button. Furthermore, the extents of the maximum lifespan map output can be modified by clicking on the "Modify map extent" button, which opens an input file (`*.inp`) analog to the [*LifespanDesign*](LifespanDesign-input-files) module.\
-The *MaxLifespan* will automatically look for raster files beginning with "`lf`" or "`ds`" and containing the shortname of the considered features (see shortname list in the [feature group overview](River-design-features)). Please note that raster names that do not start with either "`lf`" or "`ds`" and/or that do not contain the complete shortname of the considered features are not recognized by *MaxLifespan*. The background image of the maximum lifespan maps also refers to lifespan and design maps and corresponds to the raster `.../RiverArchitect/01_Conditions/condition/back`.\
+First, the module requires the choice of a feature set from the dropdown menu. Second, a [`condition`](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#conditions) needs to be defined analog to the [*LifespanDesign*][3] module.
+
+By default, the *MaxLifespan* will look up lifespan and design maps which are stored in the folder `.../RiverArchitect/LifespanDesign/Products/Rasters/CONDITION/`. This input directory can be modified by clicking on the `Change input directory` button. Furthermore, the extents of the maximum lifespan map output can be modified by clicking on the "Modify map extent" button, which opens an input file (`*.inp`) analog to the [*LifespanDesign*](LifespanDesign-input-files) module.\
+The *MaxLifespan* will automatically look for raster files beginning with "`lf`" or "`ds`" and containing the shortname of the considered features (see shortname list in the [feature group overview](River-design-features)). Please note that raster names that do not start with either "`lf`" or "`ds`" and/or that do not contain the complete shortname of the considered features are not recognized by *MaxLifespan*. The background image of the maximum lifespan maps also refers to lifespan and design maps and corresponds to the raster `.../RiverArchitect/01_Conditions/CONDITION/back.tif`.\
 The mapping check box provides the optional creation of maps with the creation of geofiles (rasters and shapefiles). If the check box is selected, running the Geofile Maker also includes the successive runs of the Layout Maker and Map Maker. It is recommended to keep this box checked (default) because maximum lifespan mapping is fully automated and the procedure is fast.\
 Once all inputs are defined, click on "Run" and "Verify settings" to ensure the consistency of the chosen settings. After successful verification, the selected feature list and the verified condition change to green font.\
 Three "Run" options exist in the drop-down menu:
 
--  `Run: Geofile Maker` prepares the optimum lifespan raster and associated feature polygons (shapefiles) in the directories
-    `RiverArchitect/MaxLifespan/Output/Rasters/condition/` and `.../Output /Shapefiles/condition/`
+-  `Run: Geofile Maker` prepares the optimum lifespan raster and associated feature polygons (shapefiles) in the directories `RiverArchitect/MaxLifespan/Output/Rasters/CONDITION/` and `.../Output /Shapefiles/CONDITION/`
 
--  `Run: Layout Maker` prepares `.mxd` layouts in the directory `RiverArchitect/MaxLifespan/Output/Layout/condition/` ([more information on layouts](#actoutmaps)).
-
--  `Run: Map Maker ` prepares maximum lifespan map assemblies (`pdf`s) in the directory `RiverArchitect/MaxLifespan/Output/Maps/condition/` ([more information on layouts](#actoutmaps)).
+-  `Run: Map Maker ` prepares maximum lifespan map assemblies (`pdf`s) in the directory `RiverArchitect/02_Maps/CONDITION/` ([more information on mapping](#actoutmaps)).
 
 
 ## Alternative run options<a name="actrun"></a>
 
-The three principal run options of the GUI call the following methods:
+The principal run options of the GUI call the following methods:
 
 1.  Run: Geofile Maker calls `action_planner.geo_file_maker`
 
-2.  Run: Layout Maker calls `action_planner.layout_maker`
-
-3.  Run: Map Maker calls `action_planner.map_maker`
+1.  Run: Map Maker calls `action_planner.map_maker`
 
 For batch-processing of multiple scenarios, it can be useful to run the `geo_file_maker` function in a standalone script as follows:
 
-1.  Go to ArcGIS Python folder\
-    Example: `C:/Python27/ArcGISx64XX.X`
+1.  Go to *ArcPro*s Python folder and double-click one of the following:\
+    `C:\Program Files\ArcGIS\Pro\bin\Python\scripts\propy.bat` or\
+    `C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe`
 
-2.  Launch `python.exe`
+1.  Enter `import os`
 
-3.  Enter `import os`
-
-4.  Navigate to script directory using the command `os.chdir("ScriptDirectory")`\
+1.  Navigate to script directory using the command `os.chdir("ScriptDirectory")`\
     Example: `os.chdir("D:/Python/RiverArchitect/MaxLifespan/")`
 
-5.  Import the module: `import action_planner as ap`
+1.  Import the *MaxLifespan* module: `import action_planner as ap`
 
-6.  Launch Geofile Maker: `ap.geo_file_maker(condition , feature type , ∗args)`, where `args[0]` is a boolean value for activating or deactivation of integrated PDF-mapping (default = `False`), `args[1]` is a string that indicates the unit system (either "us" or "si"; default = "us") and `args[2]` can be an alternative input path of lifespan maps than the default directory (see above)\
+1.  Launch Geofile Maker: `ap.geo_file_maker(condition , feature type , ∗args)`, where `args[0]` is a boolean value for activating or deactivation of integrated PDF-mapping (default = `False`), `args[1]` is a string that indicates the unit system (either "us" or "si"; default = "us") and `args[2]` can be an alternative input path of lifespan maps than the default directory (see above)\
     Example: ` ap.geo_file_maker(2008, "framework", True, "us", "D:/temp/")`\
     This command calls the Geofile Maker for the condition "2008" for framework features, with activated mapping, U.S. customary units and it sets the raster input path to `D:/temp/`.
+    
 
 ## Output<a name="actoutput"></a>
 
 ### Geofiles<a name="actoutgeo"></a>
 
-The principal output of the module's Geofile Maker is one raster called `max_lf` (stored in `.../MaxLifespan/Output/Rasters/condition/`) and one shapefile per analyzed feature containing polygons of the feature's best performing areas (stored in `.../MaxLifespan/Output/Shapefiles/condition/`). Moreover, the module produces rasters with names corresponding to the lifespan/design raster names and feature shortnames, which essentially contain the same information as the feature shapefiles. These raster files are side products from the production of the feature shapefiles.
+The principal output of the module's Geofile Maker is one raster called `max_lf` (stored in `.../MaxLifespan/Output/Rasters/CONDITION/`) and one shapefile per analyzed feature containing polygons of the feature's best performing areas (stored in `.../MaxLifespan/Output/Shapefiles/CONDITION/`). Moreover, the module produces rasters with names corresponding to the lifespan/design raster names and feature shortnames, which essentially contain the same information as the feature shapefiles. These raster files are side products from the production of the feature shapefiles.
 
-### Layouts and Maps<a name="actoutmaps"></a>
+### Mapping<a name="actoutmaps"></a>
 
 The Layout Maker uses `.mxd` layout templates to overlay
 
--   a background raster (`.../RiverArchitect/01_Conditions/condition/back`),
+-   a background raster (`.../RiverArchitect/01_Conditions/CONDITION/back.tif`),
 
--   the best lifespan raster (`.../MaxLifespan/Output/Rasters/condition/max_lf`), and
+-   the best lifespan raster (`.../MaxLifespan/Output/Rasters/CONDITION/max_lf.tif`), and
 
--   shapefiles of best performing feature areas (`.../MaxLifespan/Output/Shapefile/condition/lf_feat...` or`dsfeat...`).
+-   shapefiles of best performing feature areas (`.../MaxLifespan/Output/Shapefiles/CONDITION/lf_feat...` or `dsfeat...`).
 
-The layouts templates are stored in `.../MaxLifespan/.templates/layouts/` and they are named after the feature set type; notably `framework.mxd`, `toolbox.mxd` and `complementary.mxd`. These templates can be changed to modify the maximum lifespan map layout, e.g., the legend, paper size, symbology or background source image. Apart from the background image raster, the shapefile and raster sources in the template `mxd`s refer to the *MaxLifespan*s output folder and the sources should not be modified. The Layout Maker chooses the correct layout as a function of the feature set type and copies this layout to the `.../MaxLifespan/Output/Layouts/condition/` directory.\
-The *MaxLifespan*'s Map Maker run-routine uses this layout copy (`.mxd`) and the [map extent definitions](#actquick) and [other user settings (similar to the LifespanDesign module](LifespanDesign-input-files). Unlike in the [*LifespanDesign*][3] module, the production of maximum lifespan map *PDF*s is completely automated and the *PDF*s are produced in `.../MaxLifespan/Output/Maps/condition/`.\
-The module enforces overwriting of existing files in the output folder and it tries to delete any existing content. Therefore, it is recommended to copy relevant outputs to the directory `.../MaxLifespan/Products/.../...`.
+The module enforces overwriting of existing raster and shapefiles in the output folder (`/MaxLifespan/Output/`) and it tries to delete any existing content. Therefore, it is recommended to copy relevant outputs to the directory `.../MaxLifespan/Products/.../...`.\
+Prior to running `Map Maker`, the layout templates are stored in `RiverArchitect/02_Maps/templates/river_template.aprx` and they are named after the feature set type. The [mapping pages](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts) provide a list of layout names and explain possibilities for modifying the symbology, legend, or map extents. After running `Map Maker`, the map project file and `PDF`s are stored in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. Anew modifications should be made within this project file (`.aprx`), which is not overwritten, if *River Architect* identifies an existing `CONDITION`-project file.
+
 
 ## Quit module and logfiles<a name="actquit"></a>
 
-The GUI can be closed via the `Close` dropdown menu if no background processes are going on (see terminal messages). The GUI flashes and rings a system bell when it completed a run task. If layout creation and/or mapping were successfully applied, the target folder automatically opens. After execution of either run task, the GUI disables functionalities, which would overwrite the results and it changes button functionality to open logfiles and quit the program. Logfiles are stored in the `RiverArchitect/MaxLifespan/` folder and named `logfile.log` (or similar, e.g., `action.log`). Logfiles from previous runs are overwritten.
+The GUI can be closed via the `Close` dropdown menu if no background processes are going on (see terminal messages). The GUI flashes and rings a system bell when it completed a run task. If layout creation and/or mapping were successfully applied, the target folder automatically opens. After execution of either run task, the GUI disables functionalities, which would overwrite the results and it changes button functionality to open logfiles and quit the program. Logfiles are stored in the `RiverArchitect/MaxLifespan/` folder and named `logfile.log`. Logfiles from previous runs are overwritten.
 
 # Working principle<a name="actprin"></a>
 
-The Geofile Maker uses the `CellStatistics` (with "Max" argument) command of `arcpy`'s Spatial Analyst toolbox to identify the best lifespans of features. In the case of features where only design rasters are available (i.e., raster units are either on/off (1/0) or dimensional indicators, for example minimum grain sizes), the Geofile Maker converts any non-zero value of the design raster to 0.8. The value of 0.8 is an arbitrarily chosen identifier with the hypothetical unit of years, where the only importance is that this identifier is larger than zero and smaller than 0.9. Thus, the identifier is smaller than any lifespan value and the `CellStatistics`'s "Max" corresponds to the lifespan value when lifespan rasters are compared with design rasters. In other words, the Geofile Maker prioritizes lifespan rasters over design rasters. This choice was made because the data quality of lifespan rasters is better (higher data abundance) than the quality of design rasters, considering that the data quality is a function of available layers (DEM, morphological unit, grain size, hydraulic rasters, etc.). Therefore, pixels where no lifespan value but a design value is available to get assigned a value of 0.8. Finally, the 0.8-pixels are converted to the highest defined lifespan (see [*LifespanDesign*][3] module - 20 years in the sample case) based on the assumption that if the feature is constructed corresponding to the design criteria, its lifespan will be high. Note the difference: lifespan values are prioritized because of the better data quality and the *max*-years-value of design raster-only pixels applies to a chain of safe constructive assumptions potentially resulting in high costs.\
-Recall that `Other bioengineering` features can take three values: (1) `max` years, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is lower than defined in the thresholds workbook (cf. [*LifespanDesign*][3]); (2) `1.0` year, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is greater than defined in the thresholds workbook; (3) `NoData`, if the terrain slope is lower than defined in the thresholds workbook. Thus, where maximum lifespan maps indicate a 1.0-year lifespan, bioengineering features that are independent of the depth to the groundwater table are required. Such features typically imply the placement of angular boulders.
+The Geofile Maker uses the `CellStatistics` (with "Max" argument) command of `arcpy`'s Spatial Analyst toolbox to identify the best lifespans of features. In the case of features where only design rasters are available (i.e., raster units are either on/off (1/0) or dimensional indicators, for example minimum grain sizes), the Geofile Maker converts any non-zero value of the design raster to 0.8. The value of 0.8 is an arbitrarily chosen identifier with the hypothetical unit of years, where the only importance is that this identifier is larger than zero and smaller than 0.9. Thus, the identifier is smaller than any lifespan value and the `CellStatistics`'s "Max" corresponds to the lifespan value when lifespan rasters are compared with design rasters. In other words, the Geofile Maker prioritizes lifespan rasters over design rasters. This choice was made because the data quality of lifespan rasters is better (higher data abundance) than the quality of design rasters, considering that the data quality is a function of available layers (DEM, morphological unit, grain size, hydraulic rasters, etc.). Therefore, pixels where no lifespan value but a design value is available to get assigned a value of 0.8. Finally, the 0.8-pixels are converted to the highest defined lifespan (see [*LifespanDesign*][3] module) based on the assumption that if the feature is constructed corresponding to the design criteria, its lifespan will be high. Note the difference: lifespan values are prioritized because of the better data quality and the *max*-years-value of design raster-only pixels applies to a chain of safe constructive assumptions potentially resulting in high costs.\
+Recall that [`Other bioengineering` features](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#bioeng) can take three values: (1) `max` years, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is lower than defined in the thresholds workbook (cf. [*LifespanDesign*][3]); (2) `1.0` year, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is greater than defined in the thresholds workbook; (3) `NoData`, if the terrain slope is lower than defined in the thresholds workbook. Thus, where maximum lifespan maps indicate a 1.0-year lifespan, bioengineering features that are independent of the depth to the groundwater table are required. Such features typically imply the placement of angular boulders.
 
 # Code modification: Add feature sets for maximum lifespan maps<a name="actcode"></a>
 
-The comprehensive *MaxLifespan* module provides flexibility regarding input directories, layout modifications and mapping extents without modifications of the code. However, modifications of the [feature sets (framework, toolbox and complementary)](River-design-features) require code modifications. The relevant python classes are in the file `cFeatureActions.py`, notably  `class FrameworkFeatures(Director)`, `class ToolboxFeatures(Director)` and `class ComplementaryFeatures(Director)`. These classes all inherit from the `Director` class which identifies and assigns lifespan and design rasters in the input folder. The following code example indicates where single features can be added or removed from feature sets. It is a generalized code sample where "Framework", "Plants", "Other Bioengineering" and "Longitudinal connectivity" are replaced with "TYPE". The feature `FullName_i` and `shortname_i` must comply with the terminology in the [Signposts][2] pages because also the *MaxLifespan* module uses the centralized feature identifier class that is stored in `RiverArchitect/ModifyTerrain/cDefinitions.py`.
+The comprehensive *MaxLifespan* module provides flexibility regarding input directories, layout modifications and mapping extents without modifications of the code. However, modifications of the [feature sets (framework, toolbox and complementary)](River-design-features) require code modifications. The relevant python classes are in the file `cFeatureActions.py`, notably  `class FrameworkFeatures(Director)`, `class ToolboxFeatures(Director)` and `class ComplementaryFeatures(Director)`. These classes all inherit from the `Director` class which identifies and assigns lifespan and design rasters in the input folder. The following code example indicates where single features can be added or removed from feature sets. It is a generalized code sample where ["Framework"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#featoverview), ["Plants"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#plants), ["Other Bioengineering"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#bioeng) and ["Longitudinal connectivity"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#featoverview) are replaced with "TYPE". The feature `FullName_i` and `shortname_i` must comply with the [feature terminology](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#featoverview) because also the *MaxLifespan* module uses the centralized feature identifier class that is stored in `RiverArchitect/ModifyTerrain/cDefinitions.py`.
 
 ```python
 class TYPEFeatures(Director):
@@ -123,25 +119,51 @@ class TYPEFeatures(Director):
 
 ```
 
-Moreover, the `choose_ref_layout(self, feature_type)` function of the `Mapper` class in `MaxLifespan/cMapActions.py` needs to be updated:
+In addition, the `choose_ref_layout(self, feature_type)` function of the `Mapper` class in `RiverArchitext/.site_packages/riverpy/cMapper.py` needs to be updated:
 
 ```python
-  def choose_ref_layout(self, feature_type):
-    ## type(feature_type) == str
-    if type(feature_type) == str:
-      if feature_type == "framework":
-        ref_layout_name = "framework.mxd"
-      if feature_type == "toolbox":
-        ref_layout_name = "toolbox.mxd"
-      if feature_type == "complementary":
-        ref_layout_name = "complementary.mxd"
-      if feature_type == "NEW":
-        ref_layout_name = "NEW.mxd"
+  def choose_ref_layout(self, map_name):
+        # type(map_name) == str
+        map_name = str(map_name)
+        if "lf" in map_name:
+            if not ("mlf" in map_name):
+                return "layout_lf"
+            else:
+                if "bio" in map_name.lower():
+                    return "layout_mlf_bioeng"
+                if "maint" in map_name.lower():
+                    return "layout_mlf_maintenance"
+                if "plant" in map_name.lower():
+                    return "layout_mlf_plants"
+                if "terra" in map_name.lower():
+                    return "layout_mlf_terraforming"
     ...
 
 ```
 
-This also requires the creation of the `NEW.mxd` layout in `MaxLifespan/.templates/layouts`.
+Moreover, the `choose_ref_map(self, feature_type)` function of the `Mapper` class in `RiverArchitext/.site_packages/riverpy/cMapper.py` needs to be updated:
+
+```python
+  def choose_ref_layout(self, map_name):
+        # type(map_name) == str
+        map_name = str(map_name)
+                if "lf" in map_name:
+            if not ("mlf" in map_name):
+                return "layer_lf"
+            else:
+                if "bio" in map_name.lower():
+                    return "layer_mlf_bioeng"
+                if "maint" in map_name.lower():
+                    return "layer_mlf_maintenance"
+                if "plant" in map_name.lower():
+                    return "layer_mlf_plants"
+                if "terra" in map_name.lower():
+                    return "layer_mlf_terraforming"
+    ...
+
+```
+
+This also requires the creation of the layout and layer in `RiverArchitect/02_Maps/templates/river_template.aprx` and/or `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`.
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
 [2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
