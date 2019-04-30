@@ -65,7 +65,7 @@ More on information on threshold values is provided in the [Features](https://gi
 
 ## Input: Optional arguments<a name="lfinpopt"></a>
 
-The checkbox "Include layout creation in raster analysis" provides the optional automated preparation of `.mxd` files for [mapping the results](#outmaps).\
+The checkbox "Include mapping after raster preparation" provides the optional automated [mapping of results](#outmaps).\
 The checkbox "Apply wildcard raster to spatially confine analysis" can be checked to use the `wild` raster for spatial limitation of the results. This application makes sense for example if the wildcard raster contains particular land parcels, where the owner wants to foster habitat enhancement.\
 The checkbox "Apply habitat matching" provides the option of habitat matching to regions where the habitat suitability index is low (<0.4, see explanations in the [HabitatEvaluation][6] module.\
 Switching between unit systems (U.S. customary or SI -- metric) is possible via the drop-down menu "Units"; please note that the unit system needs to be consistent with all input raster files.\
