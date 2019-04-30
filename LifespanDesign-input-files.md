@@ -18,7 +18,7 @@
 
 The file `input_definitions.inp` is stored on the directory `/.templates/`. `input_definitions.inp` contains information about lifespan duration and raster names, which link to Rasters containing spatial information as described on the [Parameters](LifespanDesign-parameters) page. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). The following definitions apply line by line:
 
-|Line No.| [Par.](#par) | Description|
+|Line No.| [Par.](LifespanDesign-parameters) | Description|
 |:-------|:-------------|:-----------|
 | Lines 1-3 | None |Do not change|
 | Line  4 | Return periods | Comma-separated list of flood discharge return periods corresponding to the hydraulic rasters; i.e., the first entry after ``='' corresponds to the return period of the first velocity and flow depth raster (Lines 11 and 12, respectively)|
@@ -39,13 +39,13 @@ The module produces results based on the available information only, where any r
 
 ## Mapping<a name="inmaps"></a>
 
-The file `mapping.inp` defines map center points, extents (*dx* and *dy* in ft or m) and scales (scale has no effect currently). `mapping.inp` is stored on the directory `/.templates/` and directly accessible from the code directory via the link `MapLayouts.lnk`.\
-The extent of the map determines the map scale, where the corresponding *dx* and *dy* values define the map width and height in ft or m, respectively. The layout templates (`.mxd` in the directory `.../Output/Mapping/.Reference Layouts/` define the paper size, which is by default "ANSI E landscape" (width = 44 inches, height = 34 inches).\
+The file `mapping.inp` defines map center points, extents (*dx* and *dy* in ft or m) and scales (scale has no effect currently). `mapping.inp` is stored on the directory `/.templates/`.\
+The extent of the map determines the map scale, where the corresponding *dx* and *dy* values define the map width and height in ft or m, respectively. The layout templates (in the project file `RiverArchitect/02_Maps/templates/river_template.aprx`) define the paper size, which is by default "ANSI E landscape" (width = 44 inches, height = 34 inches).\
 The map focus is defined page-wise in `mapping.inp` from Line 8 onward. Existing pages can be removed by simply deleting the line. Additional pages can be added by inserting or appending a new line below Line 8, which needs to begin with the keyword "`Page`" and *x* and *y* need to be stated in brackets, separated by a comma without any white space.\
-Good practice for changing the map layouts starts with opening the `find_center_points.mxd` layout from `.../Output/Mapping/.ReferenceLayouts/`. Zoom to new focus point using, for example, *ArcGIS* `Go To XY` function from the `Tools` toolbar or freehand to any convenient extent. Use *ArcGIS* `Info` cursor and click in the center of the reticule to obtain the current center point. Write new center point coordinates for the desired page number in `mapping.inp`.\
+Good practice for changing the map layouts starts with importing the `determine_extents.mxd` layout from `RiverArchitect/ModifyTerrain/templates/` into a map project (`.aprx`). Zoom to new focus point using, for example, using *ArcPro*'s `Go To XY` functionor freehand to any convenient extent. Use *ArcGIS* `Info` cursor and click in the center of the reticule to obtain the current center point. Write new center point coordinates for the desired page number in `mapping.inp`.\
 For retrieving the extent, in *ArcGIS* Desktop, go to the `View` menu, click on `Data Frame Properties...` and go to the `Data Frame` tab. In the `Extent` box, click on the scroll-down menu and choose `Fixed Extent`. Subtracting the `Right` value from the `Left` value defines *dx* (Line 3 in `mapping.inp`) and subtracting the `Top` value from the `Bottom` value defines *dy* (Line 4 in `mapping.inp`).\
 The function uses these definitions for zooming to each point defined below Line 8 in `mapping.inp`, cropping the map to the defined extents and exporting each page to a `PDF` map bundle containing as many pages as there are defined in `mapping.inp`.\
-The program uses the reference coordinate system and projection defined in the layout templates (`.mxd`) (i.e., coordinate definitions in `mapping.inp` and `.mxd` files need to refer to the same coordinate system and projection).
+The program uses the reference coordinate system and projection defined in the `.aprx` file's map layout templates or in `mapping.inp`.
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
 [2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
