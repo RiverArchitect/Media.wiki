@@ -5,11 +5,12 @@
 - [Modify map extents](#extent)
 - [Code information](#code)
 
-
 ***
 
 # About Mapping with *River Architect*<a name="prepare"></a>
-The `RiverArchitect/02_Maps/` folder contains a template structure that is copied by the [[LifespanDesign]], [[MaxLifespan]], and [[ModifyTerrain]] modules to map their geo-data outputs. Before running any of the before-mentioned modules for mapping, open `RiverArchitect/02_Maps/templates/river_template.aprx` (*ArcPro* project file) and correct the background layer image source (adapt to `CONDITION`) by right-clicking on the `background` layer (see figure below), then click on `Properties` > `Source` > `Set Data Source...`. Navigate to the `CONDITION` folder and select the `CONDITION`'s `background.tif` (the background raster file must have the name `background.tif` - mapping will be inconsistent otherwise).
+The `RiverArchitect/02_Maps/` folder contains a template structure that is copied by the [[LifespanDesign]], [[MaxLifespan]], and [[ModifyTerrain]] modules to map their geodata outputs. The [[HabitatEvaluation]] module produces geofiles that can be mapped within the map project file of the [[ProjectMaker]] module (`RiverArchitect/ProjectMaker/.templates/REACH_stn_vii_TEMPLATE/ProjectMaps.aprx`). This differentiation enables distinguished mapping of river sections and project (versions).
+
+Before running any of the before-mentioned modules for mapping results of the [[LifespanDesign]], [[MaxLifespan]], and [[ModifyTerrain]] modules, open `RiverArchitect/02_Maps/templates/river_template.aprx` (*ArcPro* project file) and correct the background layer image source (adapt to `CONDITION`) by right-clicking on the `background` layer (see figure below), then click on `Properties` > `Source` > `Set Data Source...`. Navigate to the `CONDITION` folder and select the `CONDITION`'s `background.tif` (the background raster file must have the name `background.tif` - mapping will be inconsistent otherwise).
 
 
 ![adaptproject](https://github.com/sschwindt/RiverArchitect/raw/master/images/adapt_proj.PNG)
