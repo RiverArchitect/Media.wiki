@@ -31,7 +31,7 @@ the [Signposts][2]).
 
 -   `mu` are the morphological units (strings; see also [Wyrick and Pasternack 2014][wyrick14])
 
--   `Se` is the energy slope (dimensionless hydraulic vraible; cf. [angular boulders](#rocks) and [side channels](River-design-features))
+-   `Se` is the energy slope (dimensionless hydraulic variable; cf. [angular boulders](#rocks) and [side channels](River-design-features))
 
 -   `scour` corresponds to annual erosion rates (length units, see also[Wyrick and Pasternack 2016][wyrick16])
 
@@ -43,7 +43,7 @@ the [Signposts][2]).
 
 -   `u` is the flow velocity (length per time: fps or m/s)
 
--   `wild` wildcard parameter that can only take on/off values (noData, 0 or 1)
+-   `wild` wildcard parameter that can only take on/off values (`noData`, 0 or 1)
 
 The code uses the `mu` raster to identify feature-adequate morphological units that are stored a `feature.mu_good` list and feature-inadequate units that are stored in a `feature.mu_bad` list. Thus, two approaches are possible: an inclusive approach that limits relevant areas using the `feature.mu_good` list and an exclusive approach that excludes non-relevant areas using the `feature.mu_bad` list. The following morphological units are considered [Wyrick and Pasternack (2014)][wyrick14]:
 
