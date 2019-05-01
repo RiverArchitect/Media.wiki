@@ -37,6 +37,8 @@ the surface where the *cHSI* is larger than the threshold value. This surface co
 
  - [Modify Fish templates (Code modification possibilities)](Fish-mdoficiation#hecode).
 
+*Note that the HabitatEvaluation module has no mapping function. cHSI rasters may be mapped with the project assessment templates of the ProjectMaker module.*
+
 
 # Quick GUIde to habitat suitability evaluation<a name="hequick"></a>
 
@@ -91,8 +93,7 @@ The cover HSI raster *covHSI* represents the maximum pixel values of applied [co
 
 ## Input: Define computation boundaries<a name="hebound"></a>
 
-A boundary shapefile (polygon) can be selected to limit the calculation extents and assessment of the Annually Usable habitat Area AUA. Typically, that shapefile should be stored in `.../01_Conditions/condition/boundary.shp` and it should contain one
-valid rectangle with an `Id` field value of `1` for that rectangle in the `Attribute table`.
+A boundary shapefile (polygon) can be selected to limit the calculation extents and assessment of the Annually Usable habitat Area AUA. Typically, that shapefile should be stored in `RiverArchitect/01_Conditions/CONDITION/boundary.shp` and it should contain one valid rectangle with an `Id` field value of `1` for that rectangle in the `Attribute table`.
 
 ## Input: HHSI<a name="hemakehsi"></a>
 
@@ -106,13 +107,13 @@ Finally, a click on `Run (generate habitat condition)` launches the calculation 
 
 As before, at least one fish species/lifestage needs to be selected (multiple selection is possible). The cover HSI raster generation can be limited to a user-defined flow region by selecting one of the `hxxx` raster names in the `2) Define flow region` frame. However, the later combination of the cover HSI rasters with the HHSI (hydraulic HSI) rasters will automatically limit the usable habitat area to wetted pixels only. Thus, the most pertinent choice here is selecting `all terrain`. Click on `Confirm selection` to do so.\
 Relevant cover types can be selected by checking the according checkboxes, where the geofiles are required to be stored in
-`01_Conditions/condition` apply the cover types: 
+`RiverArchitect/01_Conditions/CONDITION/` apply the cover types: 
 
--   Substrate: A `dmean` (S.I. /metric units) or `dmean_ft` (U.S. customary units) raster is required (see [Signposts][2]).
+-   Substrate: A `dmean` (S.I. /metric units) or `dmean_ft` (U.S. customary units) raster is required (see [Signposts](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#input-file-preparation)).
 
 -   Boulders: A `boulders.shp` polygon shapefile is required; the polygons delineating boulders need to have an `Short Integer`-type  field called `cover` in the (`Attributes table`) and the `cover` field value of polygons is `1`.
 
--   Cobbles: A `dmean` (S.I. /metric units) or `dmeanft` (U.S. customary units) raster is required (see [Signposts][2]). Cobble is defined, where the `dmean...` raster indicates grain sizes between 0.064 m and 0.256 m.
+-   Cobbles: A `dmean` (S.I. /metric units) or `dmean_ft` (U.S. customary units) raster is required (see [Signposts](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#input-file-preparation)). Cobble is defined, where the `dmean...` raster indicates grain sizes between 0.064 m and 0.256 m.
 
 -   Plants: A `plants.shp` polygon shapefile is required; the polygons delineating boulders need to have an `Short Integer`-type field called `cover` in the (`Attributes table`) and the `cover` field value of polygons is `1`.
 
@@ -138,20 +139,20 @@ velocity). The below figure illustrates the AUA integration scheme based on the 
 
 ![auaint](https://github.com/sschwindt/RiverArchitect/raw/master/images/RA_HE_integration.png)
 
-Launch the AUA calculation by clicking on `Usable Area Analysis ...`. As before, only the `WITHOUT COVER` option effectively calculates the usable habitat area, which is saved as raster in `RiverArchitect/Habitat Evaluation/AUA/Rasters/habitat_condition/no_cover/`. AUA is calculated in the [previously created workbook](#hemakehsi) (`RiverArchitect/HabitatEvaluation/AUA/condition_fil.xlsx`). The `Usable Area Analysis ...` routine fills column `F` in the workbook, which automatically calculates column `G`: AUA per discharge. The *Total AUA* value in cell `J2` is the sum of column `G`.
+Launch the AUA calculation by clicking on `Usable Area Analysis ...`. As before, only the `WITHOUT COVER` option effectively calculates the usable habitat area, which is saved as raster in `RiverArchitect/Habitat Evaluation/AUA/Rasters/habitat_condition/no_cover/`. AUA is calculated in the [previously created workbook](#hemakehsi) (`RiverArchitect/HabitatEvaluation/AUA/CONDITION_fil.xlsx`). The `Usable Area Analysis ...` routine fills column `F` in the workbook, which automatically calculates column `G`: AUA per discharge. The *Total AUA* value in cell `J2` is the sum of column `G`.
 
 ## Output and application in stream restoration projects<a name="heoutput"></a>
 
 ### Rasters<a name="heoutputhhsi"></a>
 
-The module creates *HHSI* rasters for the selected `condition` in the folder `RiverArchitect/HabitatEvaluation/HSI/condition/`, where depth *HSI* rasters are named `dsi_filqqqqqq` and velocity HSI rasters are named `vsi_filqqqqqq`. The `qqqqqq` string refers to the discharge that is derived from the name of flow depth rasters stored in `RiverArchitect/01_Conditions/condition/`. Please note, that the maximum discharge that can be handled is 999999 cfs or 999999 m*<sup>3</sup>*/s because of
+The module creates *HHSI* rasters for the selected `condition` in the folder `RiverArchitect/HabitatEvaluation/HSI/CONDITION/`, where depth *HSI* rasters are named `dsi_filqqqqqq` and velocity HSI rasters are named `vsi_filqqqqqq`. The `qqqqqq` string refers to the discharge that is derived from the name of flow depth rasters stored in `RiverArchitect/01_Conditions/CONDITION/`. Please note, that the maximum discharge that can be handled is 999999 cfs or 999999 m*<sup>3</sup>*/s because of
 the maximum length of raster file names (if GRID rasters are used).\
-*CSI* or *cHSI* rasters are created in `RiverArchitect/HabitatEvaluation/CHSI/condition/`.\
-Rasters with relevant information for usable habitat area are created in `RiverArchitect/HabitatEvaluation/AUA/habitat_condition/`. The raster statistics correspond to the numbers written to column `F` in `RiverArchitect/HabitatEvaluation/AUA/condition_fil.xlsx`.\
+*CSI* or *cHSI* rasters are created in `RiverArchitect/HabitatEvaluation/CHSI/CONDITION/`.\
+Rasters with relevant information for usable habitat area are created in `RiverArchitect/HabitatEvaluation/AUA/habitat_condition/`. The raster statistics correspond to the numbers written to column `F` in `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fil.xlsx`.\
 
 ### Workbooks for stream restoration<a name="heoutwork"></a>
 
-The `RiverArchitect/HabitatEvaluation/AUA/condition_fil.xlsx` workbook contains the key outputs of this module. The usable habitat area, related to analyzed discharges, in column `G` and their sum (AUA) in cell `J2` are important figures for comparing two situations (`conditions`).\
+The `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fil.xlsx` workbook contains the key outputs of this module. The usable habitat area, related to analyzed discharges, in column `G` and their sum (AUA) in cell `J2` are important figures for comparing two situations (`conditions`).\
 For example, a relevant question can be "What was the annually usable habitat area for juvenile Chinook salmon in the year 2008 compared with 2014?" Comparing both the AUA in `2008_chj.xlsx` and the AUA in `2014_chj.xlsx` answers the question.\
 Another relevant question is "How much did terraforming increase AUA?". To answer this question, the habitat conditions of a (hydraulic) `condition` need to be evaluated based on 2D hydrodynamic model outputs for multiple discharges within the annual flow duration curve. Then, layer 1 terraforming features (see [Introduction][1]) and the [*ModifyTerrain*][5] module, need to be implemented into the DEM of the `condition`. The 2D hydrodynamic model needs to be re-run using the modified DEM and the same set of multiple annual flow duration discharges. Based on the sets of hydraulic rasters (flow depth and velocity), the *HabitatEvaluation* module can compute the AUA for both conditions and selected fish species (e.g., AUA of a 2014 DEM for juvenile Chinook salmon is originally calculated in `2014_chj.xlsx` and the AUA of the modified (terraformed) 2014 DEM will be contained in `2014_lyr10_chj.xlsx`). Comparing the `J2` cells of both workbooks reveals the net gain in AUA. When multiple restoration variants have to be compared, the net gain in AUA of all variants can be vetted against construction costs to obtain a price in terms of US\$ per acre (or m<sup>2</sup>) gain in AUA.
 
