@@ -22,7 +22,7 @@ Error messages
 ================
 	
 - **`ERROR 000641: Too few records for analysis.`**
-    - *Cause:*   This  `arcpy* error message occurs here when `arcpy.CalculateAreas_stats* tries to compute the area of an empty shapefile.
+    - *Cause:*   This  `arcpy` error message occurs here when `arcpy.CalculateAreas_stats` tries to compute the area of an empty shapefile.
     - *Remedy:*  If this error occurs within the calculation of AUA (annually usable habitat area) calculations, it may be ignored because some discharges do not provide any usable habitat area for a target fish species within a defined project area. Otherwise, trace back files and check the shapefile consistency.
 
 	
