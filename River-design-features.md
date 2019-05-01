@@ -25,7 +25,7 @@
 ***
 # Introduction and Feature Groups<a name="featoverview"></a>
 
-The *River Architect* differentiates between feature layers that actively modify the terrain (terraforming features), vegetation plantings features as well as (soil-) bioengineering features that provide direct aid for habitat enhancement or stabilize terrain modifications, and features that maintain artificially created, habitat enhancing morphological units (maintenance features). The features can be modified in the thresholds workbook (`.../RiverArchitect/LifespanDesign/.templates/thresholdvalues.xlsx`), which can also be open from the GUI:
+The *River Architect* differentiates between feature layers that actively modify the terrain (terraforming features), vegetation plantings features as well as (soil-) bioengineering features that provide direct aid for habitat enhancement or stabilize terrain modifications, and features that maintain artificially created, habitat enhancing morphological units (maintenance features). The features can be modified in the thresholds workbook (`.../RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`), which can also be open from the GUI:
 
 ![thresholds](https://github.com/sschwindt/RiverArchitect/raw/master/images/threshold_values_illu.png)
 
@@ -62,7 +62,7 @@ In addition, the *River Architect* provides the option of limiting restoration f
 
 # Predefined features and hypotheses<a name="feat"></a>
 
-The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008-condition. For the topographic change, scour and fill rates are considered over a six-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
+The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2008-condition (cf. [Schwindt et al. 2019][schwindt19]). For the topographic change, scour and fill rates are considered over a 6-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
 
 ## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
 
@@ -116,7 +116,7 @@ The creation of artificial backwaters and swales, or more generally calm water z
 
 -   `mobile_grains` with frequency threshold of 4.7 years (in the sample case) and *&tau;<sub>\*,cr</sub>* threshold of 0.047.
 
--   `tcd` with scour and fill thresholds of *>= 0.1 ft\*6 years* (in the sample case).
+-   `tcd` with scour and fill thresholds of *>= 0.1 ft (0.03 m)·6 years* (in the sample case).
 
 -   `mu` using the inclusive method with `mu_good = ["agriplain", "backswamp", "mining pit", "pond", "pool", "slackwater", "swale"].`
 
@@ -128,7 +128,7 @@ In the context of river engineering, soil-bioengineering applies living material
 
 -   `d2w` the maximum depth to groundwater distance indicates where vegetation plantings-based bioengineering applies.
 
--   `dem` is used to compute the percentwise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/Lifespan Design/.templates/thresholdvalues.xlsx`, see [threshold modification page][3])
+-   `dem` is used to compute the percentwise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`, see [threshold modification](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign#input-modify-threshold-values))
 
 The lifespan maps of bioengineering features can take three values:
 
@@ -168,14 +168,13 @@ Lifespan maps and design maps are created for streamwood placement and engineere
 
 Regarding morphological units, riffle-pool and plane bed morphologies are favorable for streamwood placement, where side channel and tributary systems are not convenient for wood placement. Streamwood inclusive list is defined as\
 `mu_good = ["riffle", "riffle transition", "pool", "floodplain", "island floodplain", "lateral bar", "medial bar", "run"]`\
-and the exclusive list is defined as\
-`mu_bad = ["tributary channel", "tributary delta"]`.\
+and the exclusive list is defined as `mu_bad = ["tributary channel", "tributary delta"]`.\
 For streamwood, the exclusive approach based on `mu_bad` applies (see [parameters](LifespanDesign-parameters)).\
 The design maps for the minimum required log diameter *D_w* result from [Ruiz-Villanueva et al. (2016)][ruiz16b]'s interpolation curve as a function of the flow depth. The module applies on the single-thread formula because it returns larger values for the log diameter than the multi-thread formula when the probability of motion is set to zero: `Dw` = 0.32 / 0.18 *\** `h`. The output map limits to regions where `Dw` is smaller than 300 in (7.6 m).
 
 ## Fine sediment<a name="finesed"></a>
 
-Artificially introduced fine sediment facilitates root growth of new plantings but the flow may easily entrain artificially placed fine sediment. Moreover, spontaneous percolation of fine sediment into the voids of the coarser existing sediment may occur. Therefore, plantings-specific parameters apply to the introduction of fine sediment, as well as filter criteria. The analysis considers fine sediment with a maximum grain diameter of 0.08 in (2 mm sand). The module uses the following raster criteria:
+Artificially introduced fine sediment facilitates root growth of new plantings but the flow may easily entrain (mobilize) artificially placed fine sediment. Moreover, spontaneous percolation of fine sediment into the voids of the coarser existing sediment may occur. Therefore, plantings-specific parameters apply to the introduction of fine sediment, as well as filter criteria. The analysis considers fine sediment with a maximum grain diameter of 0.08 in (2 mm sand). The module uses the following raster criteria:
 
  **Lifespan Maps**
 
@@ -183,7 +182,7 @@ Artificially introduced fine sediment facilitates root growth of new plantings b
 
 -   `Dcf` is the maximum admissible size of fine sediment including the (*D<sub>max, fine</sub> < \* 0.08 in \[ or 2 mm\]) that results from [grain mobility](#rocks).
 
--   `tcd` with the scour threshold of White Alder (largest for plantings) of 1 ft (0.308 m) multiplied with 6 years (sample case) and the fill threshold of Cottonwood (highest for plantings) of 0.8*\**0.2*\**7 ft \[2.13 m\]*\**6 years (in the sample case)
+-   `tcd` with the scour threshold of White Alder (largest for plantings) of 1 ft (0.308 m) multiplied with the number of years of terrain change observation and the fill threshold of Cottonwood (highest for plantings) of 0.8·0.2·7 ft \[2.13 m\]·6 years multiplied with the number of years of terrain change observation (the example for Cottonwood refers to a cutting planting depth of 80\%, a cutting length of 7 ft and a topographic change observation period of 6 years)
 
 -   `d2w` with a lower limit of 1 ft and an upper limit of 10 ft (3.1 m) corresponding to plantings limits.
 
@@ -199,7 +198,7 @@ The topographic change and depth to water table thresholds correspond to the lar
 
 ## Grading<a name="grading"></a>
 
-Grading aims at the reconnection of high floodplains and isolated islands by means of floodplain terracing and bar lowering. Grading is from an interest in areas where potential plantings cannot reach the groundwater table or where even high discharges cannot rework the channel. Low dimensionless shear stress, infrequent grain mobilization or low scour rates indicate relevant sites. The following parameter Rasters and hypothesis apply to lifespan maps for grading measures (no design maps).
+Grading aims at the reconnection of high floodplains and isolated islands by means of floodplain terracing and bar lowering. Grading is from an interest in areas where potential plantings cannot reach the groundwater table or where even high discharges cannot rework the channel. Low dimensionless shear stress, infrequent grain mobilization or low scour rates indicate relevant sites. The following parameter Rasters and hypotheses apply to lifespan maps for grading measures (no design maps).
 
 -   `mobile_grains` with frequency threshold of 12.7 years (in the sample case) and *&tau;<sub>\*,cr</sub>* threshold of 0.047.
 
@@ -219,24 +218,38 @@ Further aspects may be considered in addition to the implemented parameters:
 
 ## Plantings<a name="plants"></a>
 
-The survival analysis of plantings assumes a general cutting length of min. 7 ft (2.13 m), where approximately 80 *\%* of the cuttings are planted in the ground and 20 *\%* protrude above the ground. The lifespan maps for plantings vary among four indigenous species, which have previously been determined to be relevant for habitat enhancement at lower Yuba River. No design maps are created because the lifespan maps already contain all relevant information.
+The survival analysis of plantings assumes a general cutting length of min. 7 ft (2.13 m), where approximately 80 *\%* of the cuttings are planted in the ground and 20 *\%* protrude above the ground. The lifespan maps for plantings vary among four indigenous species, which have previously been determined to be relevant for habitat enhancement in a sample assessment in northern California. No design maps are created because the lifespan maps already contain all relevant information.
 
--   Box Elder\
-    Parameters as used in the sample case (extracted from [Friedman and Auble 1999][friedman99] and [Kui and Stella 2016][kui16a]): `h` (exclude all
-    submerged regions for more than 1'000 cfs), `taux` (threshold of 0.047) and `d2w` (lower threshold is 3 ft (1 m) and upper threshold is 6 ft (2 m));\
-    The maximum submergence duration supported by Box Elder cuttings is 85 days per year. The *LifespanDesign* module uses the  discharge that is exceeded during 85 days per year to limit Box Elder plantings to regions that are not inundated at that discharge 85-days submergence criterion).
+-   Box Elder (*Acer Negundo*)
+	   + Parameters (extracted from [Friedman and Auble 1999][friedman99] and [Kui and Stella 2016][kui16a]):\
+	   `h` (exclude all submerged regions for more than *Q<sub>sub</sub>*),\
+	   `taux` with threshold value of 0.047, and \
+	   `d2w`  with a lower threshold of 3 ft (1 m) and upper threshold of 6 ft (2 m);
+   
+   	   + *Note:* the maximum submergence duration supported by Box Elder cuttings is 85 days per year. Therefore, the *LifespanDesign* module uses the discharge that is exceeded during 85 days per year (*Q<sub>sub</sub>*) to limit Box Elder plantings to regions that are not inundated at that discharge 85-days submergence criterion.
 
--   Cottonwood\
-    Parameters as used in the sample case (extracted from [Stromberg et al. 1993][stromberg93]; [Polzin and Rood 2006][polzin06]; [Wilcox and Shafroth 2013][wilcox13]; [Bywater-Reyes 2015][bywater15]; [Kui and Stella][kui16a]): `hyd` (*h >=* 1.5*\**0.2*\**7 ft \[2.13 m\] and *u >=* 3.0 fps), `tcd` (scour*>=* 0.1*\**0.8*\**7 ft \[2.13 m\] *\**6 years and fill *>=* 0.8*\**0.2*\**7 ft*\**6 years) and `d2w` (lower threshold is 5 ft and upper threshold is 10 ft);\
-    Uses thresholds for combined hydraulics analysis (velocity and depth), scour and fill (tcd) and depth to water table. Given the minimum cutting length of 7 ft (2.13 m), cottonwood plantings have a of 0.1*\**0.8*\**7 ft*\**6 years (2008 to 2014) and a of 0.8*\**0.2*\**7 ft*\**6 years (in the sample case).
+-   Cottonwood (*Populus Fremontii*)
+	   + Parameters (extracted from [Stromberg et al. 1993][stromberg93]; [Polzin and Rood 2006][polzin06]; [Wilcox and Shafroth 2013][wilcox13]; [Bywater-Reyes 2015][bywater15]; [Kui and Stella 2016][kui16a]):\
+	     `hyd` with *h >=* 1.5·0.2·7 ft (2.13 m) and *u >=* 3.0 fps (1 m/s), \
+	     `tcd` with scour*>=* 0.1·0.8·7 ft (2.13 m) ·6 years and fill *>=* 0.8·0.2·7 ft·6 years, and \
+	     `d2w` with a lower threshold of 5 ft (1.5 m) and an upper threshold of 10 ft (3 m);
+	   + The example calculations in the parentheses apply sample values of a minimum cutting length of 7 ft (2.13 m), a topographic change observation period length of 6 years and a planting depth of 80\% (0.8) of the cutting length.
 
--   White Alder\
-    Parameters: `taux` (threshold of 0.047), `scour` *>=* 1 ft*\**6 years in the sample case (extracted from [Jablkowski et al. 2017][jablkowski17]) and `d2w` (lower threshold is 1 ft (0.3 m) and upper threshold is 5 ft (1.5 m));\
-    In addition to the scour maps, potential scour resulting from a grain mobility frequency analysis provide information on the lifespans of White Alder plantings. is 1 ft*\**6 years (in the sample case).
+-   White Alder (*Alnus Rhombifolia*)
+	   + Parameters (extracted from [Jablkowski et al. 2017][jablkowski17]):\
+	    `taux` (threshold of 0.047)\
+	    `scour` *>=* 1 ft·6 years in the sample case,  and \
+	    `d2w` with a lower threshold of 1 ft (0.3 m) and an upper threshold of 5 ft (1.5 m);
+	   + The example calculation in the parentheses applies sample values of a topographic change observation period length of 6 years.
 
--   Willow\
-    Parameters as used in the sample case ([Stromberg et al. 1993][stromberg93]; [Pasquale et al. 2011, 2012, 2014][pasquale14]): `h` (*h >=* 0.7 ft + 0.2*\**7 ft (2.15 m)), `taux` (threshold of 0.1), `scour` (*>=* 0.1*\**0.8*\**7 ft*\**6 years) and `d2w` (lower threshold is 3 ft (0.3 m) and upper threshold is 5 ft (1.5 m));\
-    Willow cuttings have a maximum submergence survival that defines the as 0.7 ft + 0.2*\**7 ft and maximum scour survival of  0.1*\**0.8*\**7 ft*\**6 years (in the sample case).
+-   Willows (*Salix Goodingii / various*)
+	   + Parameters (extracted from [Stromberg et al. 1993][stromberg93]; [Pasquale et al. 2011](https://www.hydrol-earth-syst-sci.net/15/1197/2011/), [2012](http://www.sciencedirect.com/science/article/pii/S0925857411003697), [2014][pasquale14]):\
+	   `h` *>=* 0.1·7 ft + 0.2·7 ft (2.15 m),\
+	   `taux` with a threshold value of 0.1,\
+	   `scour` *>=* 0.1·0.8·7 ft·6 years, and\
+	   `d2w` with a lower threshold of 3 ft (0.3 m) and an upper threshold of 5 ft (1.5 m);
+      
+	   + The example calculations in the parentheses apply sample values of a minimum cutting length of 7 ft (2.13 m), a topographic change observation period length of 6 years and a planting depth of 80\% (0.8) of the cutting length.
 
 
 ## Sediment replenishment / gravel augmentation<a name="gravel"></a>
@@ -319,7 +332,7 @@ This sample function uses `arcpy.sa`'s `Slope` function with the arguments `PERC
 However, the underlying 2D numerical model uses the critical flow depth as an iteration criterion for stability, which causes that *S<sub>e,min</sub>* approximately equals *S<sub>0</sub>*. Thus, the *S<sub>e,min</sub>* / *S<sub>0</sub>* ratio is approximately unity and not meaningful. Otherwise, the ratio *S<sub>e,min</sub>* / *S<sub>0</sub>* indicates pixels with excess energy (*S<sub>e,min</sub>* / *S <sub>0</sub> >* 1) allegedly cause erosion. Pixels with energy shortage  (*S<sub>e,min</sub>* / *S <sub>0</sub> <* 1) allegedly result in sediment deposition. Minor topographic change would be expected where the *S<sub>e,min</sub>* / *S <sub>0</sub>*-ratio is close to unity.\
 Unless this problem is not solved, the package indicates the adequacy of side channel construction on lifespan maps using the following criteria:
 
--   `fill` the fill rate does not exceed the threshold value defined in the [thresholds spreadsheet][3].
+-   `fill` the fill rate does not exceed the threshold value defined in the [thresholds workbook](#introduction-and-feature-groups).
 
 -   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook][3].
 
@@ -333,7 +346,7 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
 
 
 
-# <a name="modfeat"></a>Define new and modify existing features
+# Define new and modify existing features<a name="modfeat"></a>
 The workbook `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx` contains pre-defined features and defines feature names as well as features IDs, which can be modified if needed. The workbook can be accessed either by clicking on the [*LifespanDesign*][3] GUI's "Modify survival threshold values" button (or directly from the above directory).\
 Modifications of feature IDs and names require careful consideration because the packages apply analysis routines as a function of the features *Python* classes. Changing feature names and parameters and IDs only provides the possibility of renaming features and modifying threshold values, as well as the unit system. The feature IDs are internal abbreviations, which also determine the names of output Rasters, shapefiles, and maps. Editing feature evaluations (e.g., adding
 an analysis routines) requires changes in the *Python* code as explained on the [*LifespanDesign*][3] pages.\
@@ -344,7 +357,7 @@ The workbook enables changing vegetation plantings species in columns `J` to `M`
 -   Other Bioengineering features: Columns `"N"`, `"O"`, `"P"`.
 -   Maintenance features: Columns `"Q"`, `"R"`, `"S"`.
 
-Detailed instructions for the usage of `thresholdvalues.xlsx` is provided in the [*LifespanDesign*][3] module, where also more information on threshold values is provided. If the spreadsheet is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
+Detailed instructions for the usage of `threshold_values.xlsx` is provided in the [*LifespanDesign*][3] module, where also more information on threshold values is provided. If the spreadsheet is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
 `/RiverArchitect/LifespanDesign/.templates/thresholdvalues - Copy.xlsx`
 
 
