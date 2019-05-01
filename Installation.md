@@ -24,13 +24,14 @@ To start using *River Architect*:
 
 
 *River Architect* starts in a GUI that is stored in `master_gui.py`. Alternatively, the modules can be individually launched by double-clicking on the `LAUNCH_Windows_x64.bat` in the module folders (not recommended and may be abandoned in future versions).
+
 ![ragui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start.PNG)
 
 
 # Package structure, requirements and logfiles
 ## File structure<a name="structure"></a>
 
-The main directory (`/RiverArchitect/`) contains the  program launcher named `Start_River_Architect.bat` and the Python 2.7 file `river_architect_gui.py` with routines called by the launcher. The *River Architect* modules are located in sub-folders. The master folder (`/RiverArchitect/`) includes the following files and directories:
+The main directory (`/RiverArchitect/`) contains the  program launcher named `Start_River_Architect.bat` and the *Python3* file `master_gui.py`. The *River Architect* modules are located in sub-folders. The master folder (`/RiverArchitect/`) includes the following files and directories:
 
 -   **.sitepackages**\
     Contains adapted third-party Python packages and own packages
@@ -103,8 +104,9 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains spreadsheet templates for the quantification of annually usable habitat area and the definition of fish species, lifestages and associated habitat suitability curves.
     -   `cFish.py` contains the class that reads characteristic species and lifestage data from `.templates/Fish.xlsx`.
+    -   `cFlows.py` contains classes for creating flow duration curves and interpolating the annual/seasonal flow durations of 2D-modeled discharges.
     -   `cHabitatIO.py` uses the package to read and write data from and to `.xlsx` files, respectively.
-    -   `cHSI.py` contains the , and classes to calculate composite habitat suitability Rasters, hydraulic habitat suitability Rasters and interpolating the annual flow duration of considered discharges.
+    -   `cHSI.py` contains classes to calculate composite habitat suitability Rasters, hydraulic habitat suitability Rasters and interpolating the annual flow duration of considered discharges.
     -   `habitat_gui.py` contains the class of this module.
     -   `sub_gui_covhhsi.py` opens a new GUI window to create cover habitat suitability Rasters.
     -   `sub_gui_hhsi.py` opens a new GUI window to create hydraulic habitat suitability Rasters and determine associated annual flow duration.
@@ -135,12 +137,12 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `cMorphUnit.py` provides routines for calculating instream morphological units ([Wyrick and Pasternack 2014][wyrick14]).
     -   `cPoolRiffle.py` provides routines for designing self-sustaining pool-riffle channels.
     -   `fTools.py` is a set of functions used by other Python applications within this folder.
-    -   `make_annualpeak.py` prepares required input data for statistic flow analyses and with the U.S. Army Corps of Engineers' [*HEC-SPP*][hecspp] software.
+    -   `make_annual_peak.py` prepares required input data for statistic flow analyses and with the U.S. Army Corps of Engineers' [*HEC-SPP*][hecspp] software.
     -   `make_d2w.py` calculates depth to groundwater Rasters (uses `cDepth2Groundwater.py`).
     -   `make_det.py` calculates detrended DEM Rasters (uses `cDetrendedDEM.py`).
     -   `make_flowduration.py` creates flow duration curves (annual averages) for the assessment of AUA.
     -   `make_mu.py` calculates instream morphological unit Rasters (uses `cMorphUnit.py`).
-    -   `morphologydesigner.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
+    -   `morphology_designer.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
     -   `run_make_….bat` are a batchfiles that run `make_….py` on Windows x64.
     -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows x64.
 
