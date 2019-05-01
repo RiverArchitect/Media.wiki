@@ -14,7 +14,7 @@
     + [Streamwood and Engineered Log Jams](#elj)
     + [Fine sediment](#finesed)
     + [Grading](#grading)
-    + [Planting](#plants)
+    + [Vegetation Plantings](#plants)
     + [Sediment replenishment / gravel augmentation](#gravel)
     + [Side cavities](#sidecav)
     + [Side channels / anabranches](#sidechnl)
