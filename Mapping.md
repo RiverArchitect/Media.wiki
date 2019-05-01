@@ -59,7 +59,13 @@ For creating maps with a different symbology then the template symbology, procee
  
 ## Modify map extents<a name="extent"></a>
 
-The map extents are determined by the input rasters to map. The same is true for raster calculations. The application scheme of *River Architect* ([[Home]] Wiki page) starts with the usage of the [[LifespanDesign]] module. Here, the calculation can be limited to the `background.tif` raster. Thus, for changing map extents, adapt the extent of input rasters for the [[LifespanDesign]] and [[MaxLifespan]] modules. For the [[ModifyTerrain]] module adapt the `dem.tif` raster in the input/ [condition](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#conditions) folder, which determines the map extents. Moreover, when applying [[ModifyTerrain]], do not use another [condition](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#conditions) folder for the modified DEM for volume calculation, because it may interfere, for example, with the `dem_detrend.tif` raster. Preferably use a copy or extract the modified condition's `dem.tif` to `ModifyTerrain/Input/DEM/CONDITION/`.
+The global map extents are determined by the input rasters to map. The same is true for raster calculations. The application scheme of *River Architect* ([[Home]] Wiki page) starts with the usage of the [[LifespanDesign]] module. Here, the calculation can be limited to the `background.tif` raster. Thus, for changing map extents, adapt the extent of input rasters for the [[LifespanDesign]] and [[MaxLifespan]] modules. For the [[ModifyTerrain]] module adapt the `dem.tif` raster in the input/ [condition](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#conditions) folder, which determines the map extents. Moreover, when applying [[ModifyTerrain]], do not use another [condition](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#conditions) folder for the modified DEM for volume calculation, because it may interfere, for example, with the `dem_detrend.tif` raster. Preferably use a copy or extract the modified condition's `dem.tif` to `ModifyTerrain/Input/DEM/CONDITION/`.
+
+Moreover, each module has an own mapping definition file to enable reach-wise or multiple map creation within one `PDF`. The particular map extent definitions are:
+
+ - [[LifespanDesign]]: `RiverArchitect/LifespanDesign/.templates/mapping.inp` ([see definitions](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping))
+ - [[MaxLifespan]]: `RiverArchitect/MaxLifespan/.templates/mapping.inp` ([definitions are analogue to the *LifespanDesign* module](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping))
+ - [[ModifyTerrain]]: `RiverArchitect/ModifyTerrain/.templates/computation_extents.xlsx` ([see reach definitions](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches))
 
 
 ## Code information<a name="code"></a>
