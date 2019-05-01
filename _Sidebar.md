@@ -111,3 +111,10 @@
   - [**A**nnually **U**sable habitat **A**rea (AUA)](HabitatEvaluation#herunaua)
 
 </p></details>
+
+
+<details><summary>Acknowledgment</summary><p>
+
+  - [Acknowledgment and funding](Acknowledgment)
+
+</p></details>
