@@ -22,12 +22,11 @@ Modification of terrain (terraforming) assessment
 
 # Introduction to the ModifyTerrain module<a name="mtintro"></a>
 
-The *ModifyTerrain* module can remodel the terrain DEM according to widen (berm setback) and grading threshold values to enable plantings. Moreover, the module quantifies mass movement volumes by comparing an initial DEM with a modified DEM. Modified DEMs can be automatically generated for widen and grading features based on maximum lifepsan maps or manually created for other framework features or any terrain modification. The module produces spreadsheets containing reach-wise
-volume differences (excavation and fill), modified raster DEMs, `mxd`-layouts and `pdf`-maps. This chapter explains the module application in the following sections:
+The *ModifyTerrain* module can remodel the terrain DEM according to [widen (berm setback)](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) and [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) threshold values to enable plantings. Moreover, the module quantifies mass movement volumes by comparing an initial DEM with a modified DEM. Modified DEMs can be automatically generated for widen and grading features based on maximum lifepsan maps or manually created for other framework features or any terrain modification. The module produces workbooks containing reach-wise or project-wise volume differences (excavation and fill), modified raster DEMs, and `pdf`-maps. This chapter explains the module application in the following sections:
 
  - [Quick Guide](#mtquick) to the application of the GUI with descriptions of input requirements and output descriptions.
 
- - [Outputs and procedures for half-automated pdf-map generation](#mtprin).
+ - [Outputs and procedures for pdf-map generation](#mtprin).
 
  - [Code conventions and extension](#mtcode).
 
@@ -39,51 +38,50 @@ Please note that an *ArcGIS* `3D` extension is required for running this module.
 ## Main window set-up and run<a name="mtgui"></a>
 
 The GUI start-up takes a couple of seconds because the module updates reach information from a spreadsheet until the following window opens.
+
 ![mtgui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_mt.PNG)
 
-To start with the *ModifyTerrain* module, first a feature set must be chosen from the dropdown menu, which limits to "CUSTOM", "Widen" and "Grading". Second, a `condition` (see [Signposts][2]) needs to be defined, which requires a click on
-the "Verify" button to update the windows. This behavior differs from the [*LifespanDesign*][3] and [*MaxLifespan*][4] modules, where the verification is integrated in the run dropdown menu.
+To start with the *ModifyTerrain* module, first a feature set must be chosen from the dropdown menu, which limits to "CUSTOM", ["Widen"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) and ["Grading"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading). Second, a [`condition`](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#conditions) needs to be defined, which requires a click on the `Verify` button to update the GUI. This behavior differs from the [*LifespanDesign*][3] and [*MaxLifespan*][4] modules, where the verification is integrated in the run dropdown menu.
 
 
 ## Input: Set initial DEM input folder<a name="mtinp"></a>
 
-For terrain modifications, the module requires an input topo (DEM), which it looks up in the `.../RiverArchitect/LifespanDesign/Input/condition/` directory by default. The input directory can be modified by clicking on the "Change input topo (condition DEM) directory (optional)" button. Note that the input folder needs to contain a GRID-type DEM raster with the name `dem`; other raster names are not recognized and the input `dem` is crucial for any operation of the module.
+For terrain modifications, the module requires an input topo (DEM), which it looks up in the `RiverArchitect/LifespanDesign/Input/CONDITION/` directory by default. The input directory can be modified by clicking on the "Change input topo (condition DEM) directory (optional)" button. Note that the input folder needs to contain a *GeoTIFF* DEM raster with the name `dem`; other raster names are not recognized and the input `dem` is crucial for any operation of the module.
 
 ## Input: Set Reaches<a name="mtsetreaches"></a>
 
 A particularity of this module is that it enables running analysis for specific river reaches, which can be renamed and the reach extents can be modified. By default, the module analyzes all reaches which are defined in a spreadsheet stored in
-`/ModifyTerrain/.templates/computationextents.xlsx`.
+`/ModifyTerrain/.templates/computation_extents.xlsx`.
 
 ![compextents](https://github.com/sschwindt/RiverArchitect/raw/master/images/computation_extents_illu.jpg)
 
 This spreadsheet can be opened by clicking on the `Modify Reaches` dropdown menu and then "`DEFINE REACHES`".
 
-The workbook enables the definition of up to eight reach names and the extents. The extents need to correspond to the input DEM coordinate and unit system types. In the above shown example, the georeference is `GRS1980LambertConformalConic` with the linear unit of `FootUS`. If the reaches 00 to 07 align from the East to the West, the `Max x` value of a reach corresponds to the `Min x` value of the next upstream reach. If a is situated in the south of an upstream reach, its `Max y` value corresponds to the `Min y` value of the upstream reach. These gap-less transitions enable consistent mapping of DEM differences and excavation/fill volume calculations.\
-After editing, saving and closing the spreadsheet, the GUI window can be updated by clicking on the `Modify Reaches` dropdown menu and then "`RE-BUILD MENU`". Whatever name is stored in the workbook, the module uses internal identifiers that point at the rows in the spreadsheet, and therefore, output rasters are enumerated with tags `r00`, `r01`, \... `r07`.\
+The workbook enables the definition of up to eight reach names and the extents. The extents need to correspond to the input DEM coordinate and unit system types(e.g., a georeference may be *GRS\_1980\_Lambert\_Conformal\_Conic* with the linear unit of *Foot\_US*). If the reaches 00 to 07 align from the East to the West, the `Max x` value of a reach corresponds to the `Min x` value of the next upstream reach. If a reach is situated in the south of its upstream reach, its `Max y` value corresponds to the `Min y` value of the upstream reach. Such gap-less transitions enable consistent mapping of DEM differences and excavation/fill volume calculations.\
+After editing, saving and closing the spreadsheet, the GUI window can be updated by clicking on the `Modify Reaches` dropdown menu and then "`RE-BUILD MENU`". Whatever name is stored in the workbook, the module uses internal identifiers that point at the rows in the spreadsheet, and therefore, output rasters are enumerated with tags `r00`, `r01`, ... `r07`.\
 All reaches can be deselected by clicking on "`CLEAR ALL`" to add particular reaches only. If more than five reaches are selected, the GUI truncates the list and displays `Many / All`.
 
 ## Input: CUSTOM DEM options<a name="mtcustdem"></a>
 
-If the "CUSTOM: Use CAD-modified DEM" feature was selected, the `Enable volume difference calculator` check box is auto- selected as required module operation. In addition, the check box `Automatically run mapping after DEM / volume calculation` can be selected to map volume differences between the initial DEM and the customary modified DEM. By default, the module looks for a modified DEM in the folder `ModifyTerrain/Input/DEM/condition/` and the modified DEM needs to have either the string `dem` or a [feature shortname](River-design-features) in its name for getting recognized. The directory of the modified DEM can be changed by clicking on the `Set directory of CAD-modified DEM rasters` button, but the **name convention (raster DEM name contains `dem` or [feature shortname](River-design-features)) always needs to be respected**. [More information on volume difference (fill/excavate) calculation](#mtvoldiff) with customary DEMs is below provided.
+If the "CUSTOM: Use CAD-modified DEM" feature was selected, the `Enable volume difference calculator` check box is auto- selected as required module operation. In addition, the check box `Automatically run mapping after DEM / volume calculation` can be selected to map volume differences between the initial DEM and the customary modified DEM. By default, the module looks for a modified DEM in the folder `ModifyTerrain/Input/DEM/CONDITION/` and the modified DEM needs to have either the string `dem` or a [feature shortname](River-design-features) in its name for getting recognized. The directory of the modified DEM can be changed by clicking on the `Set directory of CAD-modified DEM rasters` button, but the **name convention (raster DEM name contains `dem` or [feature shortname](River-design-features)) always needs to be respected**. [More information on volume difference (fill/excavate) calculation](#mtvoldiff) with customary DEMs is below provided.
 
 ## Input: Widen and Grading options<a name="mtdemmod"></a>
 
-The "Widen" and "Grading" features use the maximum required distance to the groundwater table, which is admissible for plantings. These threshold values are defined in the [*LifespanDesign*][3] module's workbook `RiverArchitect/LifespanDesign/Input/.templates/thresholdvalues.xlsx`. If the `Enable max. lifespan raster-based terrain modification (Grading and Widen only)` check box is selected, the module provides the option `Run: DEM Modification` to apply the threshold values defined in the cells `J6:M6` for lowering the terrain where maximum lifepsan rasters indicate that widening and grading are most pertinent. Thus, the prior run of the [*MaxLifespan*][4] module is required to enable *ModifyTerrain* reading rasters containing the keywords `grade` or `widen` from the folder `RiverArchitect/MaxLifespan/Output/Rasters/condition/`. Moreover, a depth to groundwater table raster (GRID format) with the name `d2w` is required in the directory `RiverArchitect/LifespanDesign/Input/condition/`.\
-The directory of maximum lifespan and depth to groundwater rasters can be modified by clicking on the `Change feature max. lifespan raster directory (widen/grading)` button, but there need to be rasters in the defined folders which contain the keywords `grade` or `widen` in their name. The DEM modification auto-selects the `Enable volume difference calculator` check box. Please note that the volume calculator is executed after the automated terrain modification, even if the check box is deselected.\
+The ["Widen"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) and ["Grading"](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) features use the maximum required distance to the groundwater table, which is admissible for plantings. These threshold values are defined in the [*LifespanDesign*][3] module's workbook `RiverArchitect/LifespanDesign/Input/.templates/threshold_values.xlsx`. If the `Enable max. lifespan raster-based terrain modification (Grading and Widen only)` check box is selected, the module provides the option `Run: DEM Modification` to apply the threshold values defined in the cells `J6:M6` for lowering the terrain where maximum lifepsan rasters indicate that widening and grading are most pertinent. Thus, the prior run of the [*MaxLifespan*][4] module is required to enable *ModifyTerrain* reading rasters containing the keywords `grade` or `widen` from the folder `RiverArchitect/MaxLifespan/Output/Rasters/CONDITION/`. Moreover, a depth to groundwater table raster (*GeoTIFF* format) with the name `d2w.tif` is required in the directory `RiverArchitect/LifespanDesign/Input/CONDITION/`.\
+The directory of maximum lifespan and depth to groundwater rasters can be modified by clicking on the `Change feature max. lifespan raster directory (widen/grading)` button. This directory needs to contain tif-rasters, which have the keywords `grade` or `widen` in their filename. The DEM modification auto-selects the `Enable volume difference calculator` check box. Please note that the volume calculator is executed after the automated terrain modification, even if the check box is deselected.\
 Selecting the check box `Automatically run mapping after DEM / volume calculation` enables mapping of volume differences between the initial DEM and the customary modified DEM, as well as mapping of the modified DEMs after widening and grading.
 
 ## Input: Prepare mapping layouts<a name="mtlyt"></a>
 
-The Run: Map Maker uses layout files (`.mxd`) stored in the directory `ModifyTerrain/Input/Layouts/condition/`. Template layout files are provided in `ModifyTerrain/Input/Layouts/Templates/` and need to be manually copied and adapted to the `condition`:
+The Run: `Map Maker` uses layout files stored in the *ArcPro* project file `RiverArchitect/02_Maps/templates/river_template.aprx`. Running `Map Maker` for the first time for a `CONDITION ` will produce a copy of the template project file (`.aprx`) that is stored in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. Before the running `Map Maker` for the first time for a `CONDITION `, ensure that the background layer points at the good background raster (typically `RiverArchitect/01_Conditions/CONDITION/back.tif`) The relevant layout names for the *ModifyTerrain* module are:
 
-1.  Copy relevant layouts from `ModifyTerrain/Input/Layouts/Templates/`.
+ - `volumes_cust_neg` for mapping the terrain differences (excavation terraforming works) of a manually modified DEM
+ - `volumes_cust_pos` for mapping the terrain differences (fill terraforming works) of a manually modified DEM
+ - `volumes_grade_neg` for mapping the terrain differences of parametrically (threshold-based) floodplain [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
+ - `volumes_widen_neg` for mapping the terrain differences of parametrically (threshold-based) river [widening](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
+ 
 
-2.  Create new folder `ModifyTerrain/Input/Layouts/condition/` and paste copied layouts in this folder.
-
-3.  Open copied layouts in *ArcMap* and adapt links to raster source files, page setup, symbology, legend title, background image source  or any other styles.\
-    *Hint 1: The layer names in the templates refer to distinct reaches. Do not remove, add or rename layers, even if the source is  missing.*\
-    *Hint 2: Ensure that the raster sources in the `neg.mxd` file point at rasters ending on \"dneg\" in the directory     `ModifyTerrain/Output/Rasters/condition/`, and similar for `pos.mxd` files.*\
-    *Hint 3: Therefore, it is recommended to not auto-include mapping in the case of `widen` and/or `grading`.*
+The *ModifyTerrain* module produces maps with the extents of the input raster by default. Refer to the [[Mapping]] wiki for more information on map extents, symbology, and legend modifications.
 
 ## Run<a name="mtrun"></a>
 
@@ -95,28 +93,27 @@ All run options in the `Run` dropdown menu are deactivated at the GUI start-up a
 -   becomes available since the selection of any feature; calculates fill and excavation volumes by comparing the input condition DEM with a modified DEM.
 
 -   prepares map assemblies (`pdf`s) of modified rasters and/or volume differences maps of selected reaches in the directory
-    `RiverArchitect/ModifyTerrain/Output/Maps/condition/` (see [output map creation](#mtoutmaps)).
+    `RiverArchitect/02_Maps/CONDITION/`.
 
 ## Alternative run options<a name="mtaltrun"></a>
 
 The *ModifyTerrain* module has no standalone statement and it is recommended to use the GUI for launching the modules routines. If needed, the module can alternatively be imported and used as python package as follows:
 
-1.  Go to ArcGIS Python folder\
-    Example: `C:/Python27/ArcGISx64XX.X`
+1.  Go to *ArcPro*s Python folder and double-click one of the following:\
+    `C:\Program Files\ArcGIS\Pro\bin\Python\scripts\propy.bat` or\
+    `C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe`
 
-2.  Launch `python.exe`
+1.  Enter `import os`
 
-3.  Enter `import os`
-
-4.  Navigate to Script direction using the command `os.chdir("ScriptDirectory")`\
+1.  Navigate to Script direction using the command `os.chdir("ScriptDirectory")`\
     Example: `os.chdir("D:/Python/RiverArchitect/ModifyTerrain/")`
 
-5.  Import the module: `import cModifyTerrain as cmt`
+1.  Import the module: `import cModifyTerrain as cmt`
 
-6.  Instantiate a *ModifyTerrain* object:\
+1.  Instantiate a *ModifyTerrain* object:\
 	`mt = cmt.ModifyTerrain(condition , unit_system, feature_ids , topo_in_dir , feat_in_dir , reach_ids)`\
     `unit_system` must be either "us" or "si"\
-    `feature_ids` is a list of features shortnames ([Signposts][2])\
+    `feature_ids` is a list of [features shortnames](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#introduction-and-feature-groups)\
     `topo_in_dir` is an input directory for DEM and depth to groundwater table rasters\
     `feat_in_dir` is an input directory for feature max. lifespan rasters; for custom DEMs `feat_in_dir` can be a dummy directory\
     `reach_ids` is a list of reach names to limit the analysis
@@ -125,34 +122,19 @@ The *ModifyTerrain* module has no standalone statement and it is recommended to 
 
 8.  The analysis is limited to running the Volume Calculator when the *ModifyTerrain* object is called with arguments: `logfile = mt(True, path_to_modified_DEM)`
 
-9.  Mapping requires importing the modules mapping class file: `import cMapModifiedTerrain as cmat`
-
-10. A map object is instantiated with: `mapper = cmat.Mapper(condition, feature_shortname)`
-
-11. Automatically generated DEMs of adapted terrain after grading or widening can be mapped by looping over relevant reach IDs as []defined in the reach-defining workbook](#mtsetreaches)\
-	`for rID in reach_ids:`\
-	    `    mapper.map_reach(rID, feature_shortname , volume_type=-1)`\
-    If `volume_type` is -1, excavation areas are mapped and if the is 1, fill areas are mapped.
-
-12. Terrain elevation differences between an initial (condition-defined) DEM and a customary modified DEM can be mapped with: `mapper.map_custom(self. in vol , volume_type=...)`
-
-13. IMPORTANT: The final step for drawing maps is entering: `mapper.finalize_map()`\
-    The command prompt informs about mapping progress and occasional warning/error messages.
+Mapping requires the `Mapper()` class from `RiverArchitect/.site_packages/riverpy/cMapper.py` and an object is instantiated as `map_builder = cMapper.Mapper(condition, feature_shortname)`. The `Mapper()` functions are tailored for working within in the GUI framework, and therefore, alternative run options are not provided.
 
 
 ## Output<a name="mtoutput"></a>
 
 ### Rasters<a name="mtoutras"></a>
 
-The module creates rasters of modified DEMs for grading and/or widen features and terrain difference rasters for all relevant feature types (grading, widen, custom) in the directory `.../ModifyTerrain/Output/Rasters/condition/`). Raster names contain a reach identifier (`r00`, `r01`, \... `r07` corresponding to spreadsheet rows 6--13), part of the feature shortname and, if it is a terrain **d**ifference raster, "`d`" with either "`neg`" for excavation or "`pos`" for fill.
+The module creates rasters of modified DEMs for grading and/or widen features and terrain difference rasters for all relevant feature types (grading, widen, custom) in the directory `.../ModifyTerrain/Output/Rasters/CONDITION/`). Raster names contain a reach identifier (`r00`, `r01`, \... `r07` corresponding to spreadsheet rows 6--13), part of the [features shortnames](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#introduction-and-feature-groups) and, if it is a terrain **d**ifference raster, "`d`" with either "`neg`" for excavation or "`pos`" for fill.
 
-### Layouts and Maps<a name="mtoutmaps"></a>
+### Maps<a name="mtoutmaps"></a>
 
-The Map Maker uses `.mxd` layout templates stored in `.../ModifyTerrain/.templates/layouts/` to overlay
+The `Map Maker` produces `pdf` maps of volume difference rasters (stored in `.../ModifyTerrain/Output/Rasters/CONDITION/`) and a map project file in  `RiverArchitect/02_Maps/CONDITION/` (descriptions of map preparation steps are [above described](#mtlyt) and in the [[Mapping] wiki]). 
 
--   a background raster (`.../RiverArchitect/LifespanDesign/Input/condition/back`) and
-
--   volume difference rasters stored in `.../ModifyTerrain/Output/Rasters/condition/`.
 
 ### Workbook (spreadsheets)<a name="mtoutspread"></a>
 
@@ -182,13 +164,13 @@ Then, the difference DEMs result from `diff_dem_pos = Con(act_dem < new_dem, new
 The volume of excavation and fill results from `arcpy`'s `SurfaceVolume_3d` function, which requires an *ArcGIS* `3D` extension:\
 `volume_fill = arcpy.SurfaceVolume_3d(diff_dem_pos, "", "ABOVE", 0.0, 1.0)`\
 `volume_excavation = arcpy.SurfaceVolume_3d(diff_dem_neg, "", "ABOVE", 0.0, 1.0)`\
-The variable and are then written to the [output spreadsheet](#mtoutspread).
+The variable and are then written to the [output workbook](#mtoutspread).
 
 # Code modification: Feature sets for maximum lifepsan maps<a name="mtcode"></a>
 
 ## Change sensitivity threshold (lod) for terrain modification detection<a name="mtchange"></a>
 
-The `lod` variable serves for the elimination of virtual terrain differences that result from the interpolation of rasters from contour lines (see [above explanations](#mtvoldiff)). The internal variable name for `lod` is `self.volume_threshold` and it is defined in the initiator of the *ModifyTerrain* class (file `.../ModifyTerrain/cModifyTerrain`). The assigned values of 0.99 fr (U.S. customary) or 0.305 m (SI metric) can be changed in  `class ModifyTerrain()` -> `def __init__(self, condition, ...):` -> `## set unit system` paragraph`:\
+The `lod` variable serves for the elimination of virtual terrain differences that result from the interpolation of rasters from contour lines (see [above explanations](#mtvoldiff)). The internal variable name for `lod` is `self.volume_threshold` and it is defined in the initiator of the *ModifyTerrain* class (file `.../ModifyTerrain/cModifyTerrain`). The assigned values of 0.99 fr (U.S. customary) or 0.305 m (SI metric) can be changed in  `class ModifyTerrain()` -> `def __init__(self, condition, ...):` -> `# set unit system` paragraph`:\
 
 ```python
   if self.units == "us":
@@ -202,7 +184,7 @@ The `lod` variable serves for the elimination of virtual terrain differences tha
 
 ```
 
-Ensure that a layout exists in `ModifyTerrain/Input/Layouts/condition/` ([see above descriptions](#mtlyt)).
+Ensure that a layout exists in `RiverArchitect/02_Maps/templates/river_template.aprx` ([see above descriptions](#mtlyt)).
 
 ## Add routine for automated DEM modification<a name="addmtmod"></a>
 
@@ -264,7 +246,7 @@ Other routines for the automated generation of modified terrains can be added as
    
 Note:
 
- -   The `self , feat_id , extents` arguments are required for the implementation in the call-routine, where is a feature shortname ([Signposts][2]) `extent` and is an `arcpy.Extent` variable that limits DEM creation to this extent.
+ -   The `self , feat_id , extents` arguments are required for the implementation in the call-routine, where is a [features shortnames](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#introduction-and-feature-groups) `extent` and is an `arcpy.Extent` variable that limits DEM creation to this extent.
 
  -   `self.logger.info()` sends messages to the logger, which are also printed on the *Python* terminal.
 
