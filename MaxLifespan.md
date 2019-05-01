@@ -7,7 +7,7 @@ Maximum Lifespan Assessment (MaxLifespan)
   * [Alternative run options](#actrun)
   * [Output](#actoutput)
     + [Geofiles](#actoutgeo)
-    + [Mapping](actoutmaps)
+    + [Mapping](#mapping)
   * [Quit module and logfiles](#actquit)
 - [Working principle](#actprin)
 - [Code modification: Add feature sets for maximum lifespan maps](#actcode)
@@ -78,13 +78,13 @@ The principal output of the module's Geofile Maker is one raster called `max_lf`
 
 ### Mapping<a name="actoutmaps"></a>
 
-The Layout Maker uses `.mxd` layout templates to overlay
+The `Map Maker` uses predefined layout templates to overlay
 
--   a background raster (`.../RiverArchitect/01_Conditions/CONDITION/back.tif`),
+-   a background raster (`RiverArchitect/01_Conditions/CONDITION/back.tif`),
 
--   the best lifespan raster (`.../MaxLifespan/Output/Rasters/CONDITION/max_lf.tif`), and
+-   the best lifespan raster (`/MaxLifespan/Output/Rasters/CONDITION/max_lf.tif`), and
 
--   shapefiles of best performing feature areas (`.../MaxLifespan/Output/Shapefiles/CONDITION/lf_feat...` or `dsfeat...`).
+-   shapefiles of best performing feature areas (`/MaxLifespan/Output/Shapefiles/CONDITION/lf_feat...` or `ds_feat...`).
 
 The module enforces overwriting of existing raster and shapefiles in the output folder (`/MaxLifespan/Output/`) and it tries to delete any existing content. Therefore, it is recommended to copy relevant outputs to the directory `.../MaxLifespan/Products/.../...`.\
 Prior to running `Map Maker`, the layout templates are stored in `RiverArchitect/02_Maps/templates/river_template.aprx` and they are named after the feature set type. The [mapping pages](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts) provide a list of layout names and explain possibilities for modifying the symbology, legend, or map extents. After running `Map Maker`, the map project file and `PDF`s are stored in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. Anew modifications should be made within this project file (`.aprx`), which is not overwritten, if *River Architect* identifies an existing `CONDITION`-project file.
