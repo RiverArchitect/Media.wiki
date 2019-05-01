@@ -4,7 +4,7 @@ Error messages and Troubleshooting
 # How to use this Wiki<a name="howto"></a>
 If *River Architect* encounters problems, the code writes *WARNING* and *ERROR* messages to the *Python* command line and to the same logfile where all other computation progress information is logged. The *WARNING* and *ERROR* messages provide information on the error cause and this Wiki contains all possible *WARNING* and *ERROR* messages of *River Architect*.
 
-Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message. Do not include specific parameters or expressions in parentheses.
+Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message. Do not include specific parameters or expressions in parentheses or brackets.
 
 Otherwise, the *WARNING* and *ERROR* messages are listed in alphabetic order (starting with **E**rror messages, then **E**xceptionalError message, then **W**arning messages ...).
 
@@ -30,8 +30,8 @@ Error messages
 
     - *Cause:*   Usage of the wrong python interpreter
     - *Remedy:*
-        + Make sure to use the *ArcGIS**x64**XX.X* python interpreter (64 bit).
-        + Make sure that all input rasters are in *(Esri) Grid* format and well placed in the folder `LifespanDesign/Input/CONDITION/`.
+        + Make sure to use the correct *Python* environment ([see installation guide](https://github.com/sschwindt/RiverArchitect/wiki/Installation#install-and-get-started))
+        + Make sure that all input rasters are in *GeoTIFF* format and well placed in the folder `RiverArchitect/01_Conditions/CONDITION/`.
         + Rebooting the system can help in some cases.
 
 	
@@ -46,8 +46,8 @@ Error messages
 
 	
  - **`ERROR: (arcpy) in *PAR*.`**
-    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by the `analysis_...`,`design_...` and other functions when `arcpy* raster calculations could not be performed. Missing rasters, bad raster assignments, errors in input geodata files, or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
-    - *Remedy:*  See`ExceptionERROR: (arcpy) ...*
+    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...`. The error is raised by the `analysis_...`,`design_...` and other functions when `arcpy* raster calculations could not be performed. Missing rasters, bad raster assignments, errors in input geodata files, or bad raster calculation expressions are possible reasons. The error can also occur when the `SpatialAnalyst` license is not available.
+    - *Remedy:*  See `ExceptionERROR: (arcpy) ...`
 
 	
  - **`ERROR: Analysis stopped ([...] failed).`**
@@ -83,7 +83,7 @@ Error messages
 
 	
  - **`ERROR: Boundary shapefile in arcpy.PolygonToRaster[...].`**
-    - *Cause:*   Raised the HabitatEvaluation module's `make_boundary_ras(self, shapefile)` function (`cHSI.py`) when it could not convert a provided shapefile defining calculation boundaries to a raster and load it as `arcpy.Raster(.../HabitatEvaluation/HSI/condition/bound_ras)`.
+    - *Cause:*   Raised the HabitatEvaluation module's `make_boundary_ras(self, shapefile)` function (`cHSI.py`) when it could not convert a provided shapefile defining calculation boundaries to a raster and load it as `arcpy.Raster(.../HabitatEvaluation/HSI/CONDITION/bound_ras)`.
     - *Remedy:*  Verify that a the selected boundary shapefile ([HabitatEvaluation computation boundaries](HabitatEvaluation#hebound)) has a valid rectangle and an `Id` field value of `1` for that rectangle.
 
 	
@@ -95,7 +95,7 @@ Error messages
  - **`ERROR: Calculation of cell statistics failed.`**
     - *Cause:*   Raised by `identify_best_features(self)` of [*MaxLifespan*][4]'s `ArcpyContainer()` class in `MaxLifespan/cActionAssessment.py` when `arcpy.sa.CellStatistics()` could not be executed.
     - *Remedy:*
-        + The latest feature added to the internal best lifespan raster may contain inconsistent data. Manually load the last feature raster (the logfile tells the feature name) into *ArcMap* and trace back the error. If needed, re-run lifespan/design Raster Maker.
+        + The latest feature added to the internal best lifespan raster may contain inconsistent data. Manually load the last feature raster (the logfile tells the feature name) into *ArcPro* and trace back the error. If needed, re-run lifespan/design Raster Maker.
         +In the case that the error occurs already with the first feature added, the [*MaxLifespan*][4]'s `zero` raster may be corrupted. The remedy described for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required* can be used to manually re-create the `zero` raster.
 
 	
@@ -140,26 +140,22 @@ Error messages
 		
 	
  - **`ERROR: Could not append PDF page XX to map assembly.`**
-    - *Cause:*   The `make_pdf_maps(self, *args)` or`map_custom(self, input_ras_dir, *args)`,`map_reach(self, reach_id, feature_id, *args)` functions of the `Mapper* class in `MaxLifespan/cMapper.py` or `ModifyTerrain/cMapModifiedTerrain.py` raise this error when they failed to map the current page (extent).
-    - *Remedy:* 
-	        + [*MaxLifespan*][4]: Ensure that the definitions of `MaxLifespan/.templates/mapping.inp` are correct, analog to the descriptions of the [*LifespanDesign*][3] module in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
-	        + [*ModifyTerrain*][5]: Also refer to error message `ERROR: Could not create PDF*.
-	        + General: Ensure that no other program accesses the `MaxLifespan/.cache/`, `ModifyTerrain/.cache/` or `MaxLifespan/Output/`, `ModifyTerrain/Output/` directories or its contents.
+    - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it failed to map the current page (extent).
+    - *Remedy:*
+	    + [[LifespanDesign]] / [[MaxLifespan]]: Ensure that the definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) are correct.
+	    + [ModifyTerrain][5]: Verify the definitions in the [reach coordinates workbook](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches) and also refer to error message `ERROR: Could not create new project`.
+	    + General: Ensure that no other program accesses the `LifespanDesign/.cache/`, `MaxLifespan/.cache/`, `ModifyTerrain/.cache/` or `MaxLifespan/Output/`, `ModifyTerrain/Output/` directories or its contents (close *ArcPro*).
 
 	
  - **`ERROR: Could not calculate CellStatistics (raster comparison).`**
     - *Cause:*   Raised by `compare_raster_set(self, ...)` function of the `arcpyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided it failed to combine the lifespan according to the provided input rasters (hydraulic or scour fill or morphological units).
     - *Remedy:*  Manually open the input rasters and ensure that they comply with the requirements stated in the [Conditions / Input Rasters section](Signposts#conditions).
 
-	
- - **`ERROR: Could not create PDF`**
-    - *Cause:*   The `map_custom(self, input_ras_dir, *args)` function of the `Mapper()` class (`ModifyTerrain/cMap ModifiedTerrain.py`) raises this error message when it `arcpy.mapping.ExportToPDF(self.mxd, self.output_map_dir + map_name, image_compression="ADAPTIVE", resolution=96)` failed.
-    - *Remedy:*  Ensure consistent layout template definitions according to the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt).
     
     
 - **`ERROR: Could not create new project (...)`**
     - *Cause:*   A module cannot find a project for mapping when it tries to open `aprx_origin = arcpy.mp.ArcGISProject(self.ref_lyt_dir + "module_name.aprx")` or when it tries to save a copy of the source project (`aprx_origin.saveACopy(self.output_mxd_dir + "module_name.aprx")`).
-    - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and that the target directory (`to:`) can be accessed (writing rights). If the source project is missing, re-download it from the [source code][sourcecode].
+    - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and that the target directory (`to:`) can be accessed (writing rights / close *ArcPro*). If the source project is missing, re-download it from the [source code][sourcecode].
 
 	
  - **`ERROR: Could not create Raster of the project area.`**
@@ -173,8 +169,8 @@ Error messages
 
 	
  - **`ERROR: Could not export PDF page no. XX`**
-    - *Cause:*   The `make_pdf_maps(self, *args)` function of the `Mapper* class in `MaxLifespan/cMapper.py` raises this error when `MaxLifespan/.templates/mapping.inp` contains invalid xy-coordinates (format).
-    - *Remedy:*  Ensure the definitions of `MaxLifespan/.templates/mapping.inp` analog to the descriptions of the [*LifespanDesign*][3] module in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
+    - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when `LifespanDesign/.templates/mapping.inp` or `MaxLifespan/.templates/mapping.inp` contain invalid xy-coordinates (format).
+    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp`and `MaxLifespan/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) are correct.
 
 	
  - **`ERROR: Could not find max. lifespan Rasters.`**
@@ -240,7 +236,7 @@ Error messages
 	
 - **`ERROR: Could not read source project (...)`**
     - *Cause:*   A module cannot find a project for mapping when it tries to open `aprx_origin = arcpy.mp.ArcGISProject(self.ref_lyt_dir + "module_name.aprx")`.
-    - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and not opened in any other application (e.g., *ArcPro Desktop*). If the source (origin) project is missing, re-download it from the [source code][sourcecode].
+    - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and not opened in any other application (e.g., close *ArcPro*). If the source (origin) project is missing, re-download it from the [source code][sourcecode].
     
 
 	
@@ -381,8 +377,8 @@ Error messages
 
 	
  - **`ERROR: Failed to save PDF map assembly.`**
-    - *Cause:*   The `make_pdf_maps(self, *args)` function of the `Mapper* class in `MaxLifespan/cMapper.py` or `ModifyTerrain/cMapper.py` raises this error when the map assembly is corrupted.
-    - *Remedy:*  Ensure that no other program accesses the `MaxLifespan/.cache/`, `ModifyTerrain/.cache/` or `MaxLifespan/Output/`, `ModifyTerrain/Output/` directories or their contents.
+    - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when the map assembly is corrupted.
+    - *Remedy:*  Ensure that no other program accesses the `LifespanDesign/.cache/`, `MaxLifespan/.cache/`, `ModifyTerrain/.cache/`, `LifespanDesign/Output/`, `MaxLifespan/Output/`, or `ModifyTerrain/Output/` directories or their contents (close *ArcPro* and verify read/write rights for `RiverArchitect/02_Maps/CONDITION/`).
 
 	
  - **`ERROR: Failed to save WORKBOOK.`**
@@ -394,14 +390,7 @@ Error messages
     - *Cause:*   The automated terrain modification with grading and/or widen features in the `lower_dem_for_plants(self, feat_id, extents)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when the reach extents defined in `ModifyTerrain/.templates/computation _extents.xlsx` are not readable.
     - *Remedy:*  Follow the instructions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches) for correct reach definitions.
 
-	
- - **`ERROR: Feature identification failed. Using default layout.`**
-    - *Cause:*   Raised by `choose_ref_layout(self, feature_type)` of [*MaxLifespan*][4]'s `Mapper` class in `MaxLifespan/cMapActions.py` when there no layout could be assigned to The  `feature_type` argument. The  `feature_type` argument is not either `"terraforming"`, `"plantings"`, `"bioengineering"`, or `"maintenance"`.
-    - *Remedy:*
-        + If code was modified: Ensure that the new feature set can be recognized by the `choose_ref_layout(self, feature_type)` function. If needed, expand the `if* statement by the new feature set.
-        + Check consistency of suspected lifespan/design rasters, the correctness of lifespan/design input directory definitions ([MaxLifespan Quick GUIde](MaxLifespan#actquick)) and if needed re-run lifespan/design Raster Maker.
 
-	
  - **`ERROR: FEAT SHORTNAME contains non-valid data or is empty.`**
     - *Cause:*   Raised by `get_design_data(self)` in `MaxLifespan/cActionAssessment.py` when the  feature `shortname` raster is empty or the `shortname* itself does not match the code conventions.
     - *Remedy:*        
@@ -451,14 +440,14 @@ Error messages
     - *Cause:*   Error raised by the `__init__(self, ...)` function of the `ThresholdDirector()` class in `/LifespanDesign/cThresholdDirector.py`, when the feature IDs (shortnames) in `/LifespanDesign/.templates/threshold_values.xlsx` are incorrectly defined.
     - *Remedy:*
         + Ensure correct definitions in `/LifespanDesign/.templates/threshold_values.xlsx` ([Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)).
-	        + Consider replacing corrupted threshold workbooks with the original file.
+        + Consider replacing corrupted threshold workbooks with the original file.
 
 	
  - **`ERROR: Invalid file name or data.`**
     - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) or `ProjectMaker/cIO.py`) when it cannot save `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx` or a copy of the cost master workbook.
     - *Remedy:*
-        + [*HabitatEvaluation*][6]: Close all applications that may use `CONDITION_*fill*.xlsx` and ensure that its template exists. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi).
-			+[*ProjectMaker*][7]:  Close all applications that may use the cost master workbook (`REACH_stn_costs_VERSION.xlsx`) and ensure that it exists. Detailed information are available in [ProjectMaker Cost quantity section](ProjectMaker#pmcq).
+        + [*HabitatEvaluation*][6]: Close all applications that may use `CONDITION_fill.xlsx` and ensure that its template exists. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi).
+        + [*ProjectMaker*][7]:  Close all applications that may use the cost master workbook (`REACH_stn_costs_VERSION.xlsx`) and ensure that it exists. Detailed information are available in [ProjectMaker Cost quantity section](ProjectMaker#pmcq).
 
 	
  - **`ERROR: Invalid interpolation data type (type(Q flowdur) ==  ...)`**
@@ -466,21 +455,11 @@ Error messages
     - *Remedy:*  Ensure the correct setup of the used flow duration curve in `HabitatEvaluation/FlowDurationCurves/`. The file structure must correspond to that of the provided template `flow_duration_template.xlsx`. Review the [HHSI input preparation](HabitatEvaluation#hemakehsi) for details.
 
 	
- - **`ERROR: Invalid x-y coordinates in mapping.inp`**
-    - *Cause:*   The `make_pdf_maps(self, *args)` function of the `Mapper* class in `MaxLifespan/cMapActions.py` raises this error when `MaxLifespan/.templates/mapping.inp` contains invalid map definitions (extents).
-    - *Remedy:*  Ensure the definitions of `MaxLifespan/.templates/mapping.inp` analog to the descriptions of the [*LifespanDesign*][3] module in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
+ - **`ERROR: Invalid x-y coordinates in extent source [mapping.inp / reaches].`**
+    - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper` class in `.site_packages/riverpy/cMapper.py` raises this error when either the `LifespanDesign/.templates/mapping.inp`, `MaxLifespan/.templates/mapping.inp`, or `ModifyTerrain/.templates/computation_extents.xlsx` contains invalid map definitions (extents).
+    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches) are valid numeric values according to the module descriptions.
 
-	
- - **`ERROR: Invalid x-y coordinates in reach spreadsheet.`**
-    - *Cause:*   The `map_custom(self, input_ras_dir, *args)`,`map_reach(self, reach_id, feature_id, *args)` functions of the `Mapper* class in `ModifyTerrain/cMapModifiedTerrain.py` raises this error when the reach definition spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) contains invalid coordinates.
-    - *Remedy:*  Ensure the definitions in `ModifyTerrain/.templates/computation_extents.xlsx` correspond to the descriptions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches), using consistent coordinate and unit systems.
 
-	
- - **`ERROR: Invalid xy-extents.`**
-    - *Cause:*   The `map_custom(self, input_ras_dir, *args)`,`map_reach(self, reach_id, feature_id, *args)` functions of`Mapper()` class (`ModifyTerrain/cMapModifiedTerrain.py` raises this error message when the customary defined DEM raster is corrupted.
-    - *Remedy:*  Ensure that customary defined DEM rasters are non-empty rasters with coherent coordinate and units systems and that rasters are in the stated directory for customary DEMs (default directory: `ModifyTerrain/Input/DEM/CONDITION/`), as described in the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt).
-
-	
  - **`ERROR: Invalid keyword for feature type.`**
     - *Cause:*   The `Manager` class in `MaxLifespan/cFeatureActions.py` raises this error when it received a `feature_type` argument that is not `"terraforming"`, `"plantings"`, `"bioengineering"`, or `"maintenance"`. The error may occur either after code modifications or when`geo_file_maker(condition, feature_type, *args)` in `MaxLifespan/action_planner.py` was executed as standalone or imported as a package in an external application.
     - *Remedy:*
@@ -494,31 +473,28 @@ Error messages
         + Check lifespan/design folder definitions (review [MaxLifespan Quick GUIde](MaxLifespan#actquick)).
         + Ensure that lifespan and/or design rasters are in the defined folder.
 
+
+ - **`ERROR: Mapping could not assign xy-values. Undefined zoom.`**
+    - *Cause:*   Error raised by the `zoom2map(self, xy)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) when it receives a bad format of *x*-*y* values.
+    - *Remedy:*
+	    + [*LifespanDesign*][3] or [*MaxLifespan*][4]: Ensure the correct format of [`mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) is correct.
+        + [*ModifyTerrain*][5]: Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+        + For more settings, review the [Mapping wiki](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#modify-map-extents).
+
 	
  - **`ERROR: Mapping failed.`**
-    - *Cause:*   The function`make_pdf_maps(self, *args)` (`LifespanDesign/cMapLifespanDesign.py` or `MaxLifespan/cMapActions.py`) or`map_custom(self, input_ras_dir, *args)`,`map_reach(self, reach_id, feature_id, *args)` (`ModifyTerrain/cMapModifiedTerrain.py`) raise this error message when it could not create `PDF` maps. 
-    - *Remedy:*
-        + *LifespanDesign (1)*: The layout files in `LifespanDesign/Output/Mapping/CONDITION/Layouts/` are either corrupted or non-existent. Re-run`Layout Maker* or successively re-run`Raster Maker* and`Layout Maker*. Follow exactly the instructions for preparing map files (see the [*LifespanDesign* Output maps](LifespanDesign#outmaps)).
-        + *LifespanDesign (2)*: Make sure that the file `legend.ServerStyle* exists in `LifespanDesign/Output/Mapping/.ReferenceLayouts`
-        + [*MaxLifespan*][4]: Ensure consistent layout files in `MaxLifespan/.templates/layouts/` (see the [MaxLifespan module's layout and maps](MaxLifespan#actoutmaps)) and trace back earlier warning and error messages.
-        + [*ModifyTerrain*][5]: Ensure consistent layout files in `ModifyTerrain/Input/Layouts/` (see the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt)) and trace back earlier warning and error messages.
+    - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it could not create `PDF` maps. 
+    - *Remedy:* Ensure that all layouts ([see module-specific layout names](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)) are consistently defined in RiverArchitect/02_Maps/templates/river_template.aprx` and/or `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. Note that modifying layout and/or layer names may cause this error. Therefore, the template layer and layout names must not be changed. Read more about modifications of the smybology, legend, map extents, or code modifications in the [[Mapping]] wiki.
 
 	
  - **`ERROR: Map layout preparation failed.`**
-    - *Cause:*   The `prepare_layout(self)` functions of`Mapper()` classes (`LifespanDesign/cMapLifespanDesign.py`, `MaxLifespan/cMapActions.py` or `ModifyTerrain/cMapModifiedTerrain.py`) raise this error message when they encounter problems with either the provided rasters or layout (`.mxd`) files.
+    - *Cause:*   The `prepare_layout(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it encounters problems with either the provided rasters or the layouts in the *ArcGIS* project file (`.aprx`).
     - *Remedy:*
-        + [*LifespanDesign*][3]: If a layout (`.mxd`) in `LifespanDesign/Output/Mapping/.ReferenceLayouts/` was modified, ensure similar layer structures in the `.mxd` files corresponding to the existing templates  (default directory: `LifespanDesign/Output/Rasters/CONDITION/`) or layout templates (`.mxd` files in `LifespanDesign/Output/Mapping/.ReferenceLayouts`).
-        + [*MaxLifespan*][4]: Ensure that all relevant `.mxd` layouts (`"terraforming"`, `"plantings"`, `"bioengineering"`, or `"maintenance"`) are contained in the `MaxLifespan/.templates/layouts/` directory (see also the [MaxLifespan module's layout and maps](MaxLifespan#actoutmaps)). If needed, add new layouts after code modifications (the [MaxLifespan module code modification possibilities](MaxLifespan#actcode)).
-	    + [*ModifyTerrain*][5]: Ensure that a layout template exists (explanations in the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt)).
+        + [*LifespanDesign*][3]: If a layout was modified ([see default list](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)), ensure that links to databases and datasets are correct.
+        + [*MaxLifespan*][4]: Ensure that all relevant layouts ([see default list](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)) are contained in the *ArcGIS* project file (see [mapping descriptions](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#about-mapping-with-river-architect)). If needed, add new layouts after code modifications (the [MaxLifespan module code modification possibilities](MaxLifespan#actcode)).
+	    + [*ModifyTerrain*][5]: Ensure that all relevant layouts ([see default list](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)) are contained in the *ArcGIS* project file (see [mapping descriptions](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#about-mapping-with-river-architect)).
 
-	
- - **`ERROR: Mapping could not assign xy-values. Undefined zoom.`**
-    - *Cause:*   Error raised by the `zoom2map(self, xy)` functions of the `Mapper()` classes (`LifespanDesign/cMapLifespanDesign.py`, `MaxLifespan/cMapActions.py` or `ModifyTerrain/cMapModifiedTerrain.py`) when it receives a bad format of *x*-*y* values.
-    - *Remedy:*
-        + Ensure the correct format of `mapping.inp` ([*LifespanDesign*][3] or [*MaxLifespan*][4] modules) corresponding to the definitions in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
-        + Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
-	
  - **`ERROR: Missing (or wrong format of) raster input definitions.`**
     - *Cause:*   Raised by `get_line_entries(self, line_no)` function of the `Info()` class in `LifespanDesign/cRead InpLifespan.py` when  `LifespanDesign/.templates/input_definitions.inp` is corrupted.
     - *Remedy:*  Ensure that the file `LifespanDesign/.templates/input_definitions.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files). In case of doubts: Replace `LifespanDesign/.templates/input_definitions.inp` with the original file and re-apply modifications strictly following the [Conditions / Input Rasters section](Signposts#conditions).
@@ -533,24 +509,14 @@ Error messages
     - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when `HabitatEvaluation/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` has valid contents according to [HabitatEvaluation Fish section](HabitatEvaluation#hefish).
 
-	
- - **`ERROR: No custom (DEM/feature) raster found.`**
-    - *Cause:*   The `map_custom(self, input_ras_dir, *args)` function of`Mapper()` class (`ModifyTerrain/cMapModifiedTerrain.py` raises this error message when it cannot find customary defined DEM rasters (default directory: `ModifyTerrain/Input/DEM/CONDITION/`).
-    - *Remedy:*  Ensure that customary defined DEM rasters are in the stated directory for customary DEMs (default directory: `ModifyTerrain/Input/DEM/CONDITION/`), as described in the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt).
 
-		
  - **`ERROR: No HSI assigned for parameter type ...`**
     - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` has valid contents according to [HabitatEvaluation Fish section](HabitatEvaluation#hefish).
-	
-	
- - **`ERROR: No layout template found (feature ID: FEAT).`**
-    - *Cause:*   Error raised by the `choose_ref_layout(self, feature_id, volume_type)` function of the `Mapper()` class in `ModifyTerrain/cMapModifiedTerrain.py` when it cannot match layout files in `ModifyTerrain/Input/Layouts/CONDITION/` for the feature shortname `FEAT` and a`neg* or`pos` string.
-    - *Remedy:*  Ensure that a layout is available in `ModifyTerrain/Input/Layouts/CONDITION/` according to the descriptions in the [layout preparation for the *ModifyTerrain* module](ModifyTerrain#mtlyt).
-    - 
-    
+
+
 - **`ERROR: No project/layout available (...).`**
-    - *Cause:*   Error raised by mapping routines when map making without project file (*.aprx*) or layout file (*.mxd*) is invoked.
+    - *Cause:*   Error raised by mapping routines when map making without project file (*.aprx*) is invoked.
     - *Remedy:*  Using the [LifespanDesign][3] module, ensure to run the `Layout Maker` first.
 
 	
@@ -575,14 +541,6 @@ Error messages
         + The directory `ModifyTerrain/Output/Rasters/CONDITION/` was deleted or it is locked by another program. Ensure that the directory exists and no other program uses `ModifyTerrain/Output/Rasters/CONDITION/` or its contents.
 
 
-	
- - **`ERROR: Raster identification failed. Omitting layout creation of ...`**
-    - *Cause:*   Error message raised by the `choose_ref_layout(self, raster_name)` function in `LifespanDesign/cMapLifespanDesign.py` when it cannot assign a layout template from `LifespanDesign/Output/Mapping/.ReferenceLayouts` to a raster (default storage directory: `LifespanDesign/Output/Rasters/CONDITION/`).
-    - *Remedy:* 
-        + If a layout (`.mxd`) in `LifespanDesign/Output/Mapping/.ReferenceLayouts/` was modified, make sure to implement changes also in the `choose_ref_layout(self, raster_name)` function (`LifespanDesign/cMapLifespanDesign.py`).
-        + If a new output raster type results from modifications or extensions of the parameters, analysis or feature methods ([Code Extension / Extend Features within the *LifespanDesign* module](LifespanDesign-code)), ensure that the conditional phrases in`choose_ref_layout(self, raster_name)` (`LifespanDesign/cMapLifespanDesign.py`) can identify it and assign an existing layout (`.mxd`) from `LifespanDesign/Output/Mapping/.Referen ceLayouts/` .
-
-	
  - **`ERROR: Received request for volume calculation but not input directory ...`**
     - *Cause:*   The `__call__(self, *args)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when it received `args[0] = True* (enable volume calculator only), but no input directory for a modified terrain is given (missing `args[1] = DIRECTORY`). This error may occur if the code was modified or called externally.
     - *Remedy:*  Ensure that the input directory of manually modified (Customary Feature) raster DEMs (default: `ModifyTerrain/Input/DEM/CONDITION/`) is correctly passed to the [*ModifyTerrain*][5] object.
@@ -630,9 +588,9 @@ Error messages
 
 	
  - **`ExceptionERROR: (arcpy) [...].`**
-    - *Cause:*   The error is raised if any `arcpy* application of any module encountered problems; e.g., The `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` raise this error when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
+    - *Cause:*   The error is raised if any `arcpy* application of any module encountered problems; e.g., the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` raise this error when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `SpatialAnalyst` license is not available.
     - *Remedy:*
-        + Make sure that a `Spatial* license is available.
+        + Make sure that a `SpatialAnalyst` license is available.
         + Trace back previous error and warning messages.
         + Verify raster calculation expressions in concerned`analysis_...` and `design_...` functions  (`LifespanDesign/cLifespanDesignAnalysis.py`).
         + Verify raster definitions in concerned`analysis_...` and `design_...` functions (`LifespanDesign/cLifespanDesignAnalysis.py`).
@@ -646,18 +604,18 @@ Error messages
 
 	
  - **`ExceptionERROR: Cannot open reference (condition) ...`**
-    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find a `...* raster in `01_Conditions/CONDITION/` (or other user defined input directory), where `...* is either a `dem` or a `wt_depth_base` raster. A `wt_depth_base` raster is required for automated terrain modification after grading and/or widen features. 
-    - *Remedy:*  Ensure that the missing raster (`dem` or a `wt_depth_base`) exists in `01_Conditions/CONDITION/`, or if applies, the user defined input directory. If no `wt_depth_base` raster is available, the terrain modification of grading and/or widen features cannot be automated. In this case, consider adding a new DEM automation function (explained in the [Add Routine section in the *ModifyTerrain* module](ModifyTerrain#addmtmod)) or modifying the DEM manually.
+    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find a *...* raster in `01_Conditions/CONDITION/` (or other user defined input directory), where *...* is either a `dem.tif` or a `wt_depth_base.tif` raster. A `wt_depth_base.tif` raster is required for automated terrain modification after grading and/or widen features. 
+    - *Remedy:*  Ensure that the missing raster (`dem` or a `wt_depth_base`) exists in `01_Conditions/CONDITION/`, or if applies, the user defined input directory. If no `wt_depth_base.tif` raster is available, the terrain modification of grading and/or widen features cannot be automated. In this case, consider adding a new DEM automation function (explained in the [Add Routine section in the *ModifyTerrain* module](ModifyTerrain#addmtmod)) or modifying the DEM manually.
 
 	
  - **`ExceptionERROR: Could not find base raster for assigning lifespans.`**
-    - *Cause:*   Raised by [*MaxLifespan*][4]'s `ArcpyContainer()` class (`__init__(self,condition, feature_type, *args)`) in `MaxLifespan/cActionAssessment.py` when it cannot find its zero raster template in `MaxLifespan/.templates/rasters/zeros`.
-    - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/rasters/zeros` raster.
+    - *Cause:*   Raised by [*MaxLifespan*][4]'s `ArcpyContainer()` class (`__init__(self,condition, feature_type, *args)`) in `MaxLifespan/cActionAssessment.py` when it cannot find its zero raster template in `MaxLifespan/.templates/rasters/zeros.tif`.
+    - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/rasters/zeros.tif` raster.
 
 	
  - **`ExceptionERROR: Could not retrieve zero raster from [*MaxLifespan*][4].`**
-    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find the zero raster template in `MaxLifespan/.templates/rasters/zeros`.
-    - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/rasters/zeros` raster.
+    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find the zero raster template in `MaxLifespan/.templates/rasters/zeros.tif`.
+    - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/rasters/zeros.tif` raster.
 
 	
  - **`ExceptionERROR: Missing fundamental packages (required: ...).`**
@@ -667,38 +625,40 @@ Error messages
 	
  - **`ExceptionERROR: Unable to create ZERO Raster. Manual intervention required`**
     - *Cause:*   [*MaxLifespan*][4] failed to create a zero raster covering the computation area.
-    - *Remedy:*  The raster creation needs to be manually made in *ArcMap*'s Python interpreter (the external interpreter could not do the job and only the cuckoo from California knows why). Thus, manually create the zeros raster as follows:
-	  + Launch *ArcMap* and its implemented Python window (`Geoprocessing` dropdown menu: `Python`).
+    - *Remedy:*  The raster creation needs to be manually made in *ArcPro*'s Python interpreter (the external interpreter could not do the job and only the cuckoo from California knows why). Thus, manually create the zeros raster as follows:
+	  + Launch *ArcPro* and its implemented Python window (`Geoprocessing` dropdown menu: `Python`).
 	  + Enter the following sequences (replace `REPLACE_...` according to the local environment):\
-		`import os`
-		`from arcpy.sa import *`
-		`zero_ras_str = os.getcwd() + ".templatesrasterszeros"`
-		`condition = "REPLACE_CONDITION"`
-		`base_dem = arcpy.Raster("REPLACE_PATHRiverArchitectLifespanDesignInput" + condition + "dem")`
-		`arcpy.gp.overwriteOutput = True`
-		`arcpy.env.extent = base_dem.extent`
-		`arcpy.env.workspace = "D:PythonRiverArchitectLifespanDesignInput" + condition + ""`
-		`zero_ras = Con(IsNull(base_dem), 0, 0)`
+		`import os`\
+		`from arcpy.sa import *`\
+		`zero_ras_str = os.getcwd() + ".templates\rasters\zeros.tif"`\
+		`condition = "REPLACE_CONDITION"`\
+		`base_dem = arcpy.Raster("REPLACE_PATHRiverArchitectLifespanDesignInput" + condition + "dem.tif")\
+		`arcpy.gp.overwriteOutput = True`\
+		`arcpy.env.extent = base_dem.extent`\
+		`arcpy.env.workspace = "D:\PythonRiver\Architect\LifespanDesign\Input\" + condition + ""`\
+		`zero_ras = Con(IsNull(base_dem), 0, 0)`\
 		`zero_ras.save(zero_ras_str)`
 		
-		+ Close *ArcMap*
-
+	  + Close *ArcPro*
 
 
 	
  - **`ExecuteERROR: (arcpy) [...].`**
-    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...*. The error is raised by `arcpy* applications of all modules; e.g., by the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` or when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `Spatial* license is not available.
-    - *Remedy:*  See `ExceptionERROR: (arcpy) [...]*
-	
-- **`WindowsError: [Error 32] The process cannot access the file because ...`**
-    - *Cause:*   Files in the `.cache`--folder or the `Output*--folder are used by another program.
-    - *Remedy:*
-        + Make sure that *ArcGIS* Desktop is not running.
-        + Make sure that no other code copy (Python) uses these folders.
+    - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...`. The error is raised by `arcpy* applications of all modules; e.g., by the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` or when raster calculations could not be performed. Missing rasters, bad raster assignments or bad raster calculation expressions are possible reasons. The error can also occur when the `SpatialAnalyst` license is not available.
+    - *Remedy:*  See `ExceptionERROR: (arcpy) [...]`
+
 
 - **`OSError: ....`**
     - *Cause:*   `arcpy` raises this error for various reasons; in particular, if code was modified or the code environment is not set up properly.
-    - *Remedy:*  Check the correct installation of *Rvier Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages). Make sure that no other program uses files required by *River Architect*.
+    - *Remedy:*  Check the correct installation of *River Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages and use the [good Python environment](https://github.com/sschwindt/RiverArchitect/wiki/Installation#install-and-get-started)). Make sure that no other program uses files required by *River Architect*.
+
+	
+- **`WindowsError: [Error 32] The process cannot access the file because ...`**
+    - *Cause:*   Files in the `.cache` folder or the `Output` folder are used by another program.
+    - *Remedy:*
+        + Make sure that *ArcPro* is not running.
+        + Make sure that no other code copy (*Python*) uses these folders.
+
 
 
 Warning messages
@@ -714,33 +674,35 @@ Warning messages
     - *Remedy:*  Review cHSI rasters `HabitatEvaluation/CHSI/CONDITION/`.
 
  - **`WARNING: Cannot load ...\LifespanRasterSymbology.lyrx.`**
-    - *Cause:*   Raised by `prepare_layout(...)` of the `Mapper()` (`.site_packages/riverpy/cMapper.py`) when it cannot load */RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx*.
-    - *Remedy:*  Ensure that */RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx* exists and that the layer file is not broken (e.g., by opening the file in *ArcGIS Pro*).
+    - *Cause:*   Raised by `prepare_layout(...)` of the `Mapper()` (`.site_packages/riverpy/cMapper.py`) when it cannot load `/RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx`.
+    - *Remedy:*  Ensure that `/RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx` exists and that the layer file is not broken (e.g., by opening the file in *ArcGIS Pro*).
+    
+
+ - **`WARNING: Cannot zoom to defined extent.`**
+    - *Cause:*   Raised by the `zoom2map(...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) when it cannot interprete the provided coordinates.
+    - *Remedy:*
+	    + All modules: Ensure that the [`mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) and the [`reach definitions`](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches) files contain valid data.
+    	+ [[LifespanDesign]]: Ensure that either a correct background raster dataset was defined prior to mapping.
 
 
  - **`WARNING: computation_extents.xls contains too many reach names.`**
     - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cTerrainIO.py` when `ModifyTerrain/.templates/computation_extents.xlsx` contains more than eight reach names in columns `B` and/or `C`.
-    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches, i.e., only cells `B6:C13* contain reach names and identifiers (cf. [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 	
 	
  - **`WARNING: Conversion to polygon failed (FEAT).`**
-    - *Cause:*   Raised by `identify_best_features(self)` in `MaxLifespan/cActionAssessment.py` when the `arcpy.RasterToPolygon_conversion(FEAT raster)` failed, e.g., because of an empty `FEAT` raster.
+    - *Cause:*   Raised by `identify_best_features(self)` in `MaxLifespan/cActionAssessment.py` when the `arcpy.RasterToPolygon_conversion(FEAT raster)` failed (e.g., because of an empty `FEAT` raster).
     - *Remedy:*  An empty `FEAT` raster of best lifespans occurs when the feature has no spatial relevance. Consider other terrain modifications or maintenance features to increase the features lifespans and start over planning the feature (set).
 
 	
 - **`WARNING: Could not clear/remove .cache.`**
     - *Cause:*   All modules may raise this warning message when the content in the `.cache` folder was accessed and locked by another software.
-    - *Remedy:*  Make sure that no other software, including *ArcMap* Desktop or `explorer.exe` uses the `MODULE/.cache` folder.
+    - *Remedy:*  Make sure that no other software, including *ArcPro* or `explorer.exe` uses the `MODULE/.cache` folder.
 
 	
  - **`WARNING: Could not clean up PDF map temp_pages.`**
-    - *Cause:*   The `make_pdf_maps(self, *args)` or`finalize_map(self)` functions of`Mapper()` classes in either `Life spanDesign/cMapLifespanDesign.py`, `MaxLifespan/cMapActions.py` or `Modify*`Terrain/cMapModifiedTerrain.py` create single `PDF`s of every map image. These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. If the single-page `PDF`s are locked by another process or corrupted, The `make_pdf_maps(self, *args)` function raises this warning message when it cannot remove temporary .
-    - *Remedy:*  Ensure that no other program is using the `PDF` files in `MODULE/Output/Maps/CONDITION/` while mapping is in progress.
-
-	
- - **`WARNING: Could not clear temp.lyr`**
-    - *Cause:*   The function`prepare_layout(self)` (`LifespanDesign/cMapLifespanDesign.py`) prints this warning message when it cannot remove the `temp* layer from the layout template.
-    - *Remedy:*  Ensure that no other program is using the `.mxd` files (layout), which is used for the map preparation, or the `.cache` folder.
+    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) or the [reach coordinates workbook](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
+    - *Remedy:*  Ensure that no other program is using the `PDF` files in `RiverArchitect/02_Maps/CONDITION/` while mapping is in progress (close *ArcPro*).
 
 
  - **`WARNING: Could not divide [...] by [...]"`**
@@ -777,7 +739,7 @@ Warning messages
 
 	
  - **`WARNING: Design map - Could not assign frequency threshold. [...]`**
-    - *Cause:*   Design maps, such as stable grain size, refer to hydraulic data related to a defined return period. If`design_...` functions ) `LifespanDesign/cLifespanDesignAnalysis.py`) cannot identify a particular`threshold_freq* value,`design_...` functions automatically try to use hydraulic data related to the first entry of`lifespans* (`Return periods` entry in `LifespanDesign/.templates/input_defini tions.inp`, see the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files)).
+    - *Cause:*   Design maps, such as stable grain size, refer to hydraulic data related to a defined return period. If`design_...` functions ) `LifespanDesign/cLifespanDesignAnalysis.py`) cannot identify a particular`threshold_freq* value,`design_...` functions automatically try to use hydraulic data related to the first entry of `lifespans* (`Return periods` entry in `LifespanDesign/.templates/input_defini tions.inp`, see the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files)).
     - *Remedy:*
         + Assign a float value to the concerned feature in the `Mobility frequency threshold* row of the `LifespanDesign/.templates/threshold_values.xlsx[thresholds]* spreadsheet (see also [Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)).
 	    + Make sure that the defined defined `Mobility frequency threshold* float is consistent with the defined `Return periods` in `LifespanDesign/.templates/input_definitions.inp` (see the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files)).
@@ -838,26 +800,13 @@ Warning messages
     - *Cause:*   Raised by the `logging_start(logfile_name)` function (multiple classes) when the logfiles are locked by another process. The parenthesis `[...]` indicate the concerned run task.
     - *Remedy:*  Ensure that the logfiles of the concerned module are not opened in any other process/program.
 
-	
- - **`WARNING: Overwriting existing/old ...`**
-    - *Cause:*   The concerned directory already contains an output file of the same name, which is overwritten now. 
-    - *Remedy:*  Ensure to save important layout files in another directory if overwriting is not desired. Cut and paste relevant layouts and maps after every run of Layout Maker or Map Maker to `LifespanDesign/Products/.../CONDITION/` and modify file names.
-
-	
- - **`WARNING: Raster / layout identification failed. Using lifespan ...`**
-    - *Cause:*   Warning message from The `choose_ref_layer(self, feature_type)` function (`LifespanDesign/cMapLifespanDesign.py`) if it cannot determine the raster type (i.e., whether it is a lifespan or a design raster). In this case, the layer symbology of lifespan maps is assign by default, which can cause errors later on.
-    - *Remedy:*
-        + Verify the layout templates (`.mxd`) in `LifespanDesign/Output/Mapping/.ReferenceLayouts/` for correct layer names (i.e., `"lf_sym"` for lifespan and `"ds_sym"` for design map templates).
-        + Ensure that all layout templates (`.mxd`) in `LifespanDesign/Output/Mapping/.Reference Layouts/` names either start with `lf` or `ds` for lifespan and design layouts, respectively.
-
- - **`WARNING: The provided path to rasters for mapping are invalid. Using templates instead.`**
-    - *Cause:*   Raised by the `Mapper()` in `.site_packages/riverpy/cMapper.py` when it could not work with the provided input raster path.
-    - *Remedy:*  If code changes were made, ensure that `Mapper()` received correct `condition` and `map_type` arguments. Otherwise, `Mapper()` will use the template raster files located in `RiverArchitect/02_Maps/templates/rasters/`.
+ - **`WARNING: The provided path to rasters for mapping is invalid. Using templates instead.`**
+    - *Cause:*   Raised by the `Mapper()` class in `.site_packages/riverpy/cMapper.py` when it could not process the provided input raster path.
+    - *Remedy:*  If code changes were made, ensure that `Mapper()` received correct `CONDITION` and `map_type` arguments. Otherwise, `Mapper()` will use the template raster files located in `RiverArchitect/02_Maps/templates/rasters/`.
 	
  - **`WARNING: Volume value assignment failed.`**
     - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
     - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
-	
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
