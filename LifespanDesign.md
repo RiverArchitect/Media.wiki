@@ -79,8 +79,8 @@ Three "Run" drop-down menu provides the following routines:
 -   `Raster Maker` prepares lifespan and design rasters in the directory `RiverArchitect/LifespanDesign/Output/Rasters/CONDITION/`
 
 -   `Map Maker` prepares project maps and *PDF* assemblies in the directory `RiverArchitect/02_Maps/CONDITION/`;\
-	*Before running `Map Maker`, ensure that the correct background image (`01_Conditions/CONDITION/back.tif`) is linked in the project template file `RiverArchitect/02_Maps/templates/river_template.aprx`*.\
- 	*The [[Mapping]] Wiki explains how the symbology, layouts or extents may be modified.*
+	Before running `Map Maker`, ensure that the correct background image (`01_Conditions/CONDITION/back.tif`) is linked in the project template file `RiverArchitect/02_Maps/templates/river_template.aprx`.\
+ 	The mapping extents can be modified using the [`mapping.inp` input file](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) and the [[Mapping]] Wiki explains how the symbology, layouts and other extent settings may be modified.
 
 Either "Run" option causes a run confirmation window popping up and clicking "OK" calls the analysis, which will run in the background python window and it freezes the GUI windows. Running the `Raster Maker` may take 0.1 to 10 hours, depending on the feature set and habitat matching.\
 After the analysis, the GUI unfreezes and a red button will appear, which invites reading the logfiles with information, error and warning messages that occurred during the analysis.\
@@ -177,7 +177,7 @@ The output rasters are either of the types lifespan (`lf_shortname`) or design (
 
 ### Mapping<a name="outmaps"></a>
 
-The module produces an *ArcPro* project file (`.aprx`) and `pdf`s in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. For map modifications, read the [above](#lfrungui) descriptions or the [[Mapping]] Wiki.
+The module produces an *ArcPro* project file (`.aprx`) and `pdf`s in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. The map extents can be modified in the [`mapping.inp` input file](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping). For map modifications, read the [above](#lfrungui) descriptions or the [[Mapping]] Wiki.
 
 
 ### Interpretation
