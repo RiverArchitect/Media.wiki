@@ -129,7 +129,7 @@ Error messages
     - *Remedy:*  Ensure that the stated is not opened in any other program (*ArcPro Desktop*) and that the stated project file exists.
 
 	
-	 - **`ERROR: Could not access Fish.xlsx (...).`**
+- **`ERROR: Could not access Fish.xlsx (...).`**
     - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`HabitatEvaluation/cFish.py`) or the `main()` function in `s40_compare_wua.py` raise this error message when it cannot access `Fish.xlsx` or copy read values from the `/HabitatEvaluation/AUA/`condition*` directory.
     - *Remedy:*  Ensure that neither `HabitatEvaluation/.templates/Fish.xlsx` nor any file in `/HabitatEvaluation/AUA/`condition*` is used by another program.
 
@@ -150,7 +150,6 @@ Error messages
  - **`ERROR: Could not calculate CellStatistics (raster comparison).`**
     - *Cause:*   Raised by `compare_raster_set(self, ...)` function of the `arcpyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided it failed to combine the lifespan according to the provided input rasters (hydraulic or scour fill or morphological units).
     - *Remedy:*  Manually open the input rasters and ensure that they comply with the requirements stated in the [Conditions / Input Rasters section](Signposts#conditions).
-
     
     
 - **`ERROR: Could not create new project (...)`**
@@ -566,10 +565,13 @@ Error messages
         + [*ModifyTerrain*][5]: Ensure that `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` contain the `template` sheet ([output descriptions of the *ModifyTerrain* module](ModifyTerrain#mtoutput)).
         + [*HabitatEvaluation*][6]: Ensure that `HabitatEvaluation/.templates/Q_def_hab_template_....xlsx` contains the `summary` sheet; re-install the templates if necessary.
 
-	
-- **`ERROR: u/h/hyd--raster analysis does not accept ras_*name* raster.`**
+ - **`ERROR: The source discharge file contains non-detectable date formats in col. A`**
+    - *Cause:* The date format provided in the hydraulic habitat suitability indey flow duration curve preparation file contains invalid date formats.
+    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#input-hhsi). Use the provided sample data file (`RiverArchitect/HabitatEvaluation/FlowDurationCurves/flow_sample_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
+
+ - **`ERROR: u/h/hyd--raster analysis does not accept ras_*name* raster.`**
     - *Cause:*   Internal programming error: A parameter module called a raster which does not match the batch processing hierarchy.
-    - *Remedy:*  Move new model downward in the processing hierarchy and avoid calling an u/h/hyd--raster with the optional argument `raster_info*.
+    - *Remedy:*  Move new model downward in the processing hierarchy and avoid calling an u/h/hyd--raster with the optional argument `raster_info`.
 
 	
  - **`ERROR: Volume value assignment failed.`**
