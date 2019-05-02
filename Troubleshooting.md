@@ -567,7 +567,7 @@ Error messages
 
  - **`ERROR: The source discharge file contains non-detectable date formats in col. A`**
     - *Cause:* The date format provided in the hydraulic habitat suitability indey flow duration curve preparation file contains invalid date formats.
-    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#input-hhsi). Use the provided sample data file (`RiverArchitect/HabitatEvaluation/FlowDurationCurves/flow_sample_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
+    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#input-hhsi). Use the provided example data file (`RiverArchitect/HabitatEvaluation/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
 
  - **`ERROR: u/h/hyd--raster analysis does not accept ras_*name* raster.`**
     - *Cause:*   Internal programming error: A parameter module called a raster which does not match the batch processing hierarchy.
