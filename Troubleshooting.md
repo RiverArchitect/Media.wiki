@@ -4,7 +4,7 @@ Error messages and Troubleshooting
 # How to use this Wiki<a name="howto"></a>
 If *River Architect* encounters problems, the code writes *WARNING* and *ERROR* messages to the *Python* command line and to the same logfile where all other computation progress information is logged. The *WARNING* and *ERROR* messages provide information on the error cause and this Wiki contains all possible *WARNING* and *ERROR* messages of *River Architect*.
 
-Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message. Do not include specific parameters or expressions in parentheses or brackets.
+Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message. Do not include specific parameters, file names, or expressions in parentheses or brackets.
 
 Otherwise, the *WARNING* and *ERROR* messages are listed in alphabetic order (starting with **E**rror messages, then **E**xceptionalError message, then **W**arning messages ...).
 
@@ -180,19 +180,14 @@ Error messages
 
 	
  - **`ERROR: Could not find any worksheet.`**
-    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `ProjectMaker/cIO.py`) when the concerned workbook contains errors.
+    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) when the concerned workbook contains errors.
     - *Remedy:*
         + Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)).
-        +Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker Cost quantity section](ProjectMaker#pmcq)).
-
-	
- - **`ERROR: Could not find sheet.`**
-    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `HabitatEvaluation/cHabitatIO.py`) when the template workbook contains errors.
-    - *Remedy:*  Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)) and the completeness of `HabitatEvaluation/.templates/Q_def_hab_template_si.xlsx` and `HabitatEvaluation/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
+        + Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker's Cost quantity workbook](ProjectMaker#pmcq)).
 
 	
  - **`ERROR: Could not find sheet ``extents'' in computation_extents.xlsx.`**
-    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `extents* sheet in the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the `extents* sheet in the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
     - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
@@ -202,22 +197,23 @@ Error messages
 
 	
  - **`ERROR: Could not interpolate exceedance probability of Q =  [...]`**
-    - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cHSI.py` when the flow duration curve contains invalid data.
+    - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cFlows.py` when the flow duration curve contains invalid data.
     - *Remedy:*  Ensure the correct setup of the used flow duration curve in `HabitatEvaluation/FlowDurationCurves/`. The file structure must correspond to that of the provided template `flow_duration_template.xlsx` and all discharge values need to be positive floats. Review the [HHSI input preparation](HabitatEvaluation#hemakehsi) for details.
 
 	
  - **`ERROR: Could not open workbook.`**
-    - *Cause:*   Error raised by the `__init__(self)` function of the `Read()` class in `ProjectMaker/cIO.py`) when the concerned workbook contains errors.
-    - *Remedy:*  Ensure the correct usage of the concerned workbook ([*ProjectMaker* Wiki][7]).
+    - *Cause:*   Error raised by the `__init__(self)` function of the `Read()` class in `riverpy/cInputOutput.py`) when the concerned workbook contains errors.
+    - *Remedy:* 
+	    +  [[ProjectMaker]]: Ensure the correct usage of the concerned workbook ([*ProjectMaker* Wiki][7]).
 
 	
  - **`ERROR: Could not load newly created Raster of the project area.`**
-    - *Cause:*   Raised by `set_project_area(self)` of *ProjectMakers*'s `CAUA()` class in `ProjectMaker/cWUA.py` when the converted the project area shapefile is corrupted.
+    - *Cause:*   Raised by `set_project_area(self)` of the *[[ProjectMaker]]*'s `CAUA()` class in `ProjectMaker/cWUA.py` when the converted the project area shapefile is corrupted.
     - *Remedy:*  Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
 
 	
  - **`ERROR: Could not perform spatial radius operations [...].`**
-    - *Cause:*   The `spatial_join_analysis(self, rater, curve_data)` function of the `CovHSI(HHSI)` class (`Habitat Evaluation/cHSI.py`) raises this error message when one or several spatial calculations failed, including `arcpy.RasterToPoint_conversion[...]*, `arcpy.SpatialJoin_analysis[...]* and / or  `arcpy.PointToRaster_conversion[...]*.
+    - *Cause:*   The `spatial_join_analysis(self, rater, curve_data)` function of the `CovHSI(HHSI)` class (`Habitat Evaluation/cHSI.py`) raises this error message when one or several spatial calculations failed, including `arcpy.RasterToPoint_conversion[...]`, `arcpy.SpatialJoin_analysis[...]` and / or  `arcpy.PointToRaster_conversion[...]`.
     - *Remedy:*  Ensure that the cover input files and habitat suitability (curve) parameters are properly defined according to [CoverHSI](HabitatEvaluation#hemakecovhsi).
 
 	
@@ -227,16 +223,20 @@ Error messages
 
 		
  - **`ERROR: Could not read parameter type [...] from Fish.xlsx.`**
-    - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`HabitatEvaluati on/cFish.py`) raises this error message when it cannot read a habtiat suitability curve from `Fish.xlsx`.
+    - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`HabitatEvaluation/cFish.py`) raises this error message when it cannot read a habitat suitability curve from `Fish.xlsx`.
     - *Remedy:*
         + Ensure that`HabitatEvaluation/.templates/Fish.xlsx` is not opened in any other program.
         + Ensure that a habitat suitability curve is defined in `Fish.xlsx` for the considered hydraulic or cover parameter according to [HabitatEvaluation Fish section](HabitatEvaluation#hefish).
 	
-	
+
+- **`ERROR: Could not read source file.`**
+    - *Cause:*   The `Read` class (`RiverArchitect/.site_packages/riverpy/cInputOutput.py`) raises this error when it cannot read the data from the provided workbook.
+    - *Remedy:*  Ensure that the provided workbook respects the input requirements described in the instructions of the applied module.
+
+
 - **`ERROR: Could not read source project (...)`**
     - *Cause:*   A module cannot find a project for mapping when it tries to open `aprx_origin = arcpy.mp.ArcGISProject(self.ref_lyt_dir + "module_name.aprx")`.
     - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and not opened in any other application (e.g., close *ArcPro*). If the source (origin) project is missing, re-download it from the [source code][sourcecode].
-    
 
 	
  - **`ERROR: Could not retrieve reach coordinates.`**
@@ -298,12 +298,12 @@ Error messages
 	
 	
  - **`ERROR: Could not transfer AUA data for [FISH].`**
-    - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not retrieve AUA data from the `/HabitatEvaluation/AUA/` module to  `AUA_evaluation*_unit*.xlsx`.
-    - *Remedy:*  Open `AUA_evaluation*_template_unit*.xlsx` and verify the calculated values. Trace back potential error sources in the CHSI rasters `/HabitatEvaluation/` folder and other error messages.
+    - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not retrieve AUA data from the `/HabitatEvaluation/AUA/` module to  `AUA_evaluation_UNIT.xlsx`.
+    - *Remedy:*  Open `AUA_evaluation_TEMPLATE_UNIT.xlsx` and verify the calculated values. Trace back potential error sources in the CHSI rasters `/HabitatEvaluation/` folder and other error messages.
 	
 	
  - **`ERROR: Could not write value to CELL [...]`**
-    - *Cause:*   Error raised by the `write_data_cekk(self, column, row, value)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when it cannot write a value to `RiverArchitect/HabitatEvaluation/AUA/`condition_fill*.xlsx`.
+    - *Cause:*   Error raised by the `save_close_wb(self, ...)` (`Write()` in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) or `write_data_cell(self, column, row, value)` (`MakeFishFlowTable` in `HabitatEvaluation/cMakeTable.py`) when it cannot write a value to `RiverArchitect/HabitatEvaluation/AUA/`condition_fil.xlsx`.
     - *Remedy:*  Close all applications that may use `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx`. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi) section.
 
 	
@@ -318,7 +318,7 @@ Error messages
 	
 	
  - **`ERROR: Extent is not FLOAT. Substituting to extent = 7000.00.`**
-    - *Cause:*   Raised by the `save_design(self, name)` or`save_lifespan(self, name)` functions of the `arcpyAnalysis* class in either `LifespanDesign/cLifespanDesignAnalysis.py` when the output folder for rasters (the folder directory is stated in the logfile) contains rasters of the same name which cannot be deleted.
+    - *Cause:*   Raised by the `save_design(self, name)` or`save_lifespan(self, name)` functions of the `ArcPyAnalysis` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the output folder for rasters (the folder directory is stated in the logfile) contains rasters of the same name which cannot be deleted.
     - *Remedy:*  Ensure that no other program uses the raster output folder and consider moving existing files in that folder to `LifespanDesign/Products/Rasters/CONDITION`.
 
 	
@@ -332,20 +332,25 @@ Error messages
     - *Remedy:*
         + Make sure that The `self.parameter_list`s of features ([Code Extension / Extend Features within the *LifespanDesign* module](LifespanDesign-code)) has valid entries that also occur in `analysis_call(*args)` (`LifespanDesign/feature_analysis.py`).
 	        + Make sure that valid function names exist in `LifespanDesign/cLifespanDesignAnalysis.py` ([Add analysis within the *LifespanDesign* module](LifespanDesign-code#addana)).
+	        
+
+ - **`ERROR: Failed to access [...].`**
+    - *Cause:*   Error raised by the `open_wb(self, ...)` function of the `Read()` (or the inheriting `Write()`)class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) when a workbook could not be opened.
+    - *Remedy:*  Ensure that the listed workbook is not opened in any other program and that the workbook is correctly installed according to the module descriptions.
 
 	
  - **`ERROR: Failed to access computation_extents.xlsx.`**
-    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `Mod ifyTerrain/cReadTerrainIO.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
-    - *Remedy:*  Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
+    - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
- - **`ERROR: Failed to access /load  Fish.xlsx / Q_def_hab ...`**
-    - *Cause:*   Error raised by the `open_wb(self)` and`make_condition_xlsx(self, fish_sn)` functions of the `Read()` class in `HabitatEvaluation/cHabitatIO.py`) when the template workbook contains errors.
+ - **`ERROR: Failed to access /load [...]`**
+    - *Cause:*   Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py`) when the template workbook contains errors.
     - *Remedy:*  Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)) and the completeness of `HabitatEvaluation/.templates/Q_def_hab_template_si.xlsx` and `HabitatEvaluation/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
 
 	
  - **`ERROR: Failed to access WORKBOOK.`**
-    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) or the `__init__(..)` function of *ProjectMakers*'s `Read()` class in `ProjectMaker/cIO.py` when The `WORKBOOK` is inaccessible or locked by another program.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) or the `__init__(..)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py` when The `WORKBOOK` is inaccessible or locked by another program.
     - *Remedy:*  Ensure that the concerned workbook exists and no other program uses the workbook.
 
 	
@@ -356,17 +361,22 @@ Error messages
         + Review the input flow velocity and depth rasters according to the [Conditions / Input Rasters section](Signposts#conditions).
 
 	
- - **`ERROR: Failed to create WORKBOOK.`**    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
+ - **`ERROR: Failed to create WORKBOOK.`**    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
     - *Remedy:*  Trace back earlier error messages, ensure that no other program locked `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` and ensure that `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx` was not deleted.
 
 	
  - **`ERROR: Failed to open Fish.xlsx. Ensure that the workbook is not open.`**
     - *Cause:*   Raised by the `edit_xlsx(self)` function of the `Fish()` class in `HabitatEvaluation/cFish.py` when  `HabitatEvaluation/.templates/Fish.xlsx` is opened by another program or non-existent.
     - *Remedy:*  Ensure that the file `HabitatEvaluation/.templates/Fish.xlsx` exists and close any software that may use the workbook.
+    
+
+ - **`ERROR: Failed to load [...].`**
+    - *Cause:*   Raised by the `make_condition_xlsx(self, ...)` function of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py` when it could not copy a template workbook for creating fish-lifestage-specific flow tables (copy of `empty.xlsx`).
+    - *Remedy:*  Ensure that all template files in `HabitatEvaluation/.templates/` exist as provided with the installation files (in particular: `empty.xlsx`, `Q_def_hab_template_si.xlsx`, `Q_def_hab_template_us.xlsx`, and `flow_duration_template.xlsx`).
 
 	
  - **`ERROR: Failed to read coordinates from computation_extents.xlsx (return 0).`**
-    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `.site_packages/riverpy/cTerrainIO.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) contains invalid data.
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `.site_packages/riverpy/cReachManager.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) contains invalid data.
     - *Remedy:*  Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
@@ -381,8 +391,8 @@ Error messages
 
 	
  - **`ERROR: Failed to save WORKBOOK.`**
-    - *Cause:*   Raised by `calculate_wua(self)` of [*HabitatEvaluation*][6]'s `CHSI()` class in `HabitatEvaluation/cHSI.py` when it could not save `CONDITION_*fill*.xlsx`.
-    - *Remedy:*  Ensure that no other software uses `HabitatEvaluation/AUA/CONDITION_fill.xlsx`.
+    - *Cause:*   Raised by `calculate_wua(self)` of [*HabitatEvaluation*][6]'s `CHSI()` class in `HabitatEvaluation/cHSI.py` when it could not save `CONDITION_fil.xlsx`.
+    - *Remedy:*  Ensure that no other software uses `HabitatEvaluation/AUA/CONDITION_fil.xlsx`.
 
 	
  - **`ERROR: Failed to set reach extents -- output is corrupted.`**
@@ -426,12 +436,12 @@ Error messages
 
 	
  - **`ERROR: Invalid cell assignment for discharge / rasters.`**
-    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when it cannot write discharge values to `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx`.
-    - *Remedy:*  Ensure that the flow duration curve is well defined (see the [HHSI input preparation](HabitatEvaluation#hemakehsi)) and that `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx` is not used by any other application.
+    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py`) when it cannot write discharge values to `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fil.xlsx`.
+    - *Remedy:*  Ensure that the flow duration curve is well defined (see the [HHSI input preparation](HabitatEvaluation#hemakehsi)) and that `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fil.xlsx` is not used by any other application.
 	
 	
  - **`ERROR: Invalid feature names for column headers.`**
-    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`, when the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) has inconsistent feature (short-) names.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`, when the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) has inconsistent feature (short-) names.
     - *Remedy:*  Ensure that `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` contain consistent header names ([output descriptions of the *ModifyTerrain* module](ModifyTerrain#mtoutput)) corresponding to the definitions in the [River Design and Restoration Features pages](River-design-features#featoverview).
 
 	
@@ -443,14 +453,14 @@ Error messages
 
 	
  - **`ERROR: Invalid file name or data.`**
-    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) or `ProjectMaker/cIO.py`) when it cannot save `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fill.xlsx` or a copy of the cost master workbook.
+    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `MakeFishFlowTable()` or `Write()` class in `HabitatEvaluation/cMakeTable.py`) or `RiverArchitect/.site_packages/riverpy/cInputOutput.py`), respectively, when it cannot save a workbook (typically `RiverArchitect/HabitatEvaluation/AUA/CONDITION_fil.xlsx` or a copy of the [cost master workbook](https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker#pmcq)).
     - *Remedy:*
-        + [*HabitatEvaluation*][6]: Close all applications that may use `CONDITION_fill.xlsx` and ensure that its template exists. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi).
+        + [*HabitatEvaluation*][6]: Close all applications that may use `CONDITION_fil.xlsx` and ensure that its template exists. Detailed information on [*HabitatEvaluation*][6] workbook outputs are available in the [HHSI input preparation](HabitatEvaluation#hemakehsi).
         + [*ProjectMaker*][7]:  Close all applications that may use the cost master workbook (`REACH_stn_costs_VERSION.xlsx`) and ensure that it exists. Detailed information are available in [ProjectMaker Cost quantity section](ProjectMaker#pmcq).
 
 	
  - **`ERROR: Invalid interpolation data type (type(Q flowdur) ==  ...)`**
-    - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cHSI.py` when the flow duration curve contains invalid data.
+    - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cFlows.py` when the flow duration curve contains invalid data.
     - *Remedy:*  Ensure the correct setup of the used flow duration curve in `HabitatEvaluation/FlowDurationCurves/`. The file structure must correspond to that of the provided template `flow_duration_template.xlsx`. Review the [HHSI input preparation](HabitatEvaluation#hemakehsi) for details.
 
 	
@@ -560,12 +570,11 @@ Error messages
 
 	
  - **`ERROR: TEMPLATE sheet does not exist.`**
-    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) or the `make_condition_xlsx(self, fish_sn)` of the `Write()` class in `HabitatEvaluation/cHabitatIO.py`) when the `template` sheet in the output (template) workbooks (`Modi fyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx`, `...volume_tem plate.xlsx` or `HabitatEvaluation/.templates/Q_def_hab_template_....xlsx`) are corrupted.
-    - *Remedy:*
-        + [*ModifyTerrain*][5]: Ensure that `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` contain the `template` sheet ([output descriptions of the *ModifyTerrain* module](ModifyTerrain#mtoutput)).
-        + [*HabitatEvaluation*][6]: Ensure that `HabitatEvaluation/.templates/Q_def_hab_template_....xlsx` contains the `summary` sheet; re-install the templates if necessary.
+    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `HabitatEvaluation/.templates/Q_def_hab_template_[...].xlsx`) are corrupted.
+    - *Remedy:* Ensure that `HabitatEvaluation/.templates/Q_def_hab_template_[...].xlsx` contains the `summary` sheet and that `HabitatEvaluation/.templates/empty.xlsx` is available; re-install the templates if necessary.
 
- - **`ERROR: The source discharge file contains non-detectable date formats in col. A`**
+
+ - **`ERROR: The source discharge file contains non-detectable formats (...).`**
     - *Cause:* The date format provided in the hydraulic habitat suitability indey flow duration curve preparation file contains invalid date formats.
     - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#input-hhsi). Use the provided example data file (`RiverArchitect/HabitatEvaluation/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
 
@@ -575,13 +584,13 @@ Error messages
 
 	
  - **`ERROR: Volume value assignment failed.`**
-    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when it received invalid volume data.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`) when it received invalid volume data.
     - *Remedy:*  Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volume.xlsx` and trace back earlier errors (modified DEM rasters may be corrupted).
 
 	
  - **`ERROR: Writing failed.`**
-    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cTerrainIO.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
-    - *Remedy:*  See error message `ERROR: Failed to create WORKBOOK*.
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
+    - *Remedy:*  See error message `ERROR: Failed to create WORKBOOK`.
 
 	
  - **`ERROR: Wrong format of lifespan list (.inp)`**
@@ -688,7 +697,7 @@ Warning messages
 
 
  - **`WARNING: computation_extents.xls contains too many reach names.`**
-    - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cTerrainIO.py` when `ModifyTerrain/.templates/computation_extents.xlsx` contains more than eight reach names in columns `B` and/or `C`.
+    - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cReachManager.py` when `ModifyTerrain/.templates/computation_extents.xlsx` contains more than eight reach names in columns `B` and/or `C`.
     - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 	
 	
@@ -708,7 +717,7 @@ Warning messages
 
 
  - **`WARNING: Could not divide [...] by [...]"`**
-    - *Cause:*   Raised by `calculate_relative_exceedance(self)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cHSI.py` when the flow duration curve contains invalid data.
+    - *Cause:*   Raised by `calculate_relative_exceedance(self)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cFlows.py` when the flow duration curve contains invalid data.
     - *Remedy:*  Ensure the correct setup of the used flow duration curve in `HabitatEvaluation/FlowDurationCurves/`. The data types and file structure must correspond to that of the provided template `flow_duration _template.xlsx` and all discharge values need to be positive floats. Review the [HHSI input preparation](HabitatEvaluation#hemakehsi) for details.
 
 	
@@ -726,7 +735,7 @@ Warning messages
     - *Remedy:*  Make sure that there is a `back.tif` raster in the `CONDITION` folder. Otherwise, uncheck the checkbox, but using a background raster `back.tif` is strongly recommended.
 
  - **`WARNING: Could not reset styles.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) is either locked or not accessible.
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) is either locked or not accessible.
     - *Remedy:*  Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
 	
@@ -762,17 +771,17 @@ Warning messages
 			
 
  - **`WARNING: Failed to arrange worksheets.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when it could not bring to front the latest copy of the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`), which contains the calculation results.
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not bring to front the latest copy of the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`), which contains the calculation results.
     - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
 	
  - **`WARNING: Failed to write unit system to worksheet.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
     - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 	
 	
  - **`WARNING: Flow_duration[...].xlsx has different lengths of [...]"`**
-    - *Cause:*   Raised by `get_flow_data(self, *args)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cHSI.py` when the flow duration curve contains invalid data.
+    - *Cause:*   Raised by `get_flow_data(self, *args)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cFlows.py` when the flow duration curve contains invalid data.
     - *Remedy:*  Ensure that columns `B` and `C` of the flow duration curve workbook have the same length (in particular the last value / row must be the same) and check for empty cells.
 
 	
@@ -782,14 +791,14 @@ Warning messages
 
 	
  - **`WARNING: Invalid feature names for column headers.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when it could not write feature names to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write feature names to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
     - *Remedy:* 
         + Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` contains valid reach descriptions ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
         + Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_ volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
 	
  - **`WARNING: Invalid type assignment -- setting reach names to IDs.`**
-    - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cTerrainIO.py` when The `type* argument is not`full_name* or`Id`. In this case, the [*ModifyTerrain*][5] module uses column `C` in `ModifyTerrain/.templates/computation_extents.xlsx` for reach names and IDs.
+    - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cReachManager.py` when The `type` argument is not`full_name* or`Id`. In this case, the [*ModifyTerrain*][5] module uses column `C` in `ModifyTerrain/.templates/computation_extents.xlsx` for reach names and IDs.
     - *Remedy:*  This warning message only occurs if the GUI application was changed or when the [*ModifyTerrain*][5] module is externally called with bad argument order. Review the argument order/assignments in the external call and ensure that The `type* variable is in the `allowed_types = ["full_name", "id"]` list.
 
 	
@@ -807,7 +816,7 @@ Warning messages
     - *Remedy:*  If code changes were made, ensure that `Mapper()` received correct `CONDITION` and `map_type` arguments. Otherwise, `Mapper()` will use the template raster files located in `RiverArchitect/02_Maps/templates/rasters/`.
 	
  - **`WARNING: Volume value assignment failed.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cTerrainIO.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
     - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
 
