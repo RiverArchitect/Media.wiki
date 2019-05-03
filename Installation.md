@@ -1,7 +1,7 @@
 ***
 
 - [Install and start *River Architect*](#started)
-- [Prepare file structure](#rastruct)
+- [Prepare file structure](#structure)
 - [Program environment setup and batchfile modification](#raenv)
 - [Requirements](#req)
 - [Logfiles](#logs)
@@ -145,7 +145,6 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `morphology_designer.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
     -   `run_make_….bat` are a batchfiles that run `make_….py` on Windows x64.
     -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows x64.
-
 
 
 ## Program environment setup and batchfile modification<a name="raenv"></a>
