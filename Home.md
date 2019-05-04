@@ -32,6 +32,8 @@ Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchite
      * [Working principles](Habitat-working-principles#heprin)
      * [Predefined **Fish** species](HabitatEvaluation#hefish)
      * [Edit Fish template](Fish-modification#hecode)
+   - Make eco-morphological assessments of river conditions with the [`EcoMorphology` module][60]
+     * Implementation pending.
    - Make shovel-ready project plans and tables with the [`ProjektMaker` module][7]
      * [Quick GUIde](ProjectMaker#pmquick)
      * [**Cost** quantity assessment](ProjectMaker#pmcq)
@@ -126,6 +128,7 @@ The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4], [*Modif
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
 [6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[60]: https://github.com/sschwindt/RiverArchitect/wiki/EcoMorphology
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
