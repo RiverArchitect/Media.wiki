@@ -164,11 +164,11 @@ Two combination buttons are available: a) `WITHOUT COVER` and b) `WITH COVER`. A
 
 ## Calculate AUA<a name="herunaua"></a>
 
-The `Usable Area Analysis ...` buttons launch the [calculation of annually (seasonal) usable habitat area](#herunchsi) based on the combined habitat suitability index (*cHSI*). Usable (habitat) area is defined as the surface where *cHSI* (or *CSI*) pixel values are larger than the `AUA threshold` *&theta;*:
+The `Usable Area Analysis ...` buttons launch the [calculation of annually (seasonal) usable habitat area](#herunchsi) based on the combined habitat suitability index (*cHSI*). Usable (habitat) area is defined as the surface where *cHSI* (or *CSI*) pixel values are larger than the `AUA threshold` *&theta;*. Annual usable area (AUA) is defined as the sum of usable habitat areas of *cHSI* of relevant discharges multiplied with the relative presence (*p<sub>Qk</sub>*). Relevant discharges occur every year during the fish-lifestage presence season that is defined by the [*Season start* and *Season end* taggs in *Fish.xlsx*](#hefish). Thus, *AUA* as the sum of discharge-related weighted usable habitat area is:
 
 *AUA = &Sigma;p<sub>Qk</sub></sub> \[ &Sigma;<sub>pixels</sub>cHSI > &theta;\] · p<sub>Qk</sub>*
 
-By default, this threshold value *&theta;* is 0.4 (i.e., the routine sums up the surface of pixels where the *cHSI* is larger than 0.4. The threshold value can be changed by clicking on the `Set AUA threshold` button. *p<sub>Qk</sub>* denotes the relative seasonal presence of a discretized discharge *Q<sub>k</sub>* that is associated with a set of hydraulic rasters (flow depth and velocity). The below figure illustrates the AUA integration scheme based on the application of four discharge (1000, 2000, 3000, and 4000 m<sup>3</sup>/s or cfs).
+By default, this threshold value *&theta;* is 0.4 (i.e., the routine sums up the surface of pixels where the *cHSI* is larger than 0.4. The threshold value can be changed by clicking on the `Set AUA threshold` button. *p<sub>Qk</sub>* denotes the relative seasonal presence of a discretized discharge *Q<sub>k</sub>* that is associated with a set of hydraulic rasters (flow depth and velocity). The below figure illustrates the AUA integration scheme based on the application of four discharges (1000, 2000, 3000, and 4000 m<sup>3</sup>/s or cfs), if a fish-lifestage season was present during the entire year (365 days - *not realistic, but good for an example*).
 
 ![auaint](https://github.com/sschwindt/RiverArchitect/raw/master/images/RA_HE_integration.png)
 
