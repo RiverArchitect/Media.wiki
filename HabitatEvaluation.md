@@ -72,7 +72,7 @@ The `Set fish` menu enables the definition of flow depth and velocity dependent 
 
 - Cover (vegetative) in row 84 to 85. `Rad.` defines the radius around single `Plants` or `Wood` placements, where habitat improves by an HSI value.
 
-The `Season start` and `Season end` dates are important in the flow duration generation for *HHSI* curves. For the consideration of completed hydrology years, define `Season start` as `1-Oct` and `Season end` as `30-Sep`. However, consider that fish grows and a lifestage (e.g., juvenile) may not be relevant for the entire year (that means: possibly not use the entire year).
+The `Season start` and `Season end` dates are important in the flow duration generation for *HHSI* curves. For the consideration of entire hydrological years, define `Season start` as `1-Oct` and `Season end` as `30-Sep`. However, consider that fish grows and a lifestage (e.g., juvenile) may not be relevant for the entire year (that means: possibly not use the entire year).
 
 Ensure the application of the correct unit system; the drop down menu in the `Fish.xlsx` workbook automatically sets the units of flow velocity *u*, flow depth *h*, grain size *D*, and delineation radius *Rad* around polygons. The radius *Rad* describes the *"effect"* perimeter of boulders, plants and / or wood that is drawn around the delineated polygons.
 
