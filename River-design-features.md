@@ -230,8 +230,8 @@ The survival analysis of plantings assumes a general cutting length of min. 7 ft
 
 -   Cottonwood (*Populus Fremontii*)
 	   + Parameters (extracted from [Stromberg et al. 1993][stromberg93]; [Polzin and Rood 2006][polzin06]; [Wilcox and Shafroth 2013][wilcox13]; [Bywater-Reyes 2015][bywater15]; [Kui and Stella 2016][kui16a]):\
-	     `hyd` with *h >=* 1.5·0.2·7 ft (2.13 m) and *u >=* 3.0 fps (1 m/s), \
-	     `tcd` with scour*>=* 0.1·0.8·7 ft (2.13 m) ·6 years and fill *>=* 0.8·0.2·7 ft·6 years, and \
+	     `hyd` with *h* >= 1.5·0.2·7 ft (2.13 m) and *u >=* 3.0 fps (1 m/s), \
+	     `tcd` with scour >= 0.1·0.8·7 ft (2.13 m) ·6 years and fill *>=* 0.8·0.2·7 ft·6 years, and \
 	     `d2w` with a lower threshold of 5 ft (1.5 m) and an upper threshold of 10 ft (3 m);
 	   + The example calculations in the parentheses apply sample values of a minimum cutting length of 7 ft (2.13 m), a topographic change observation period length of 6 years and a planting depth of 80\% (0.8) of the cutting length.
 
