@@ -1,7 +1,7 @@
 [[Home]]
 ***
 
-<details><summary>[[Install and Get Started]]</summary><p>
+<details><summary>[Install and Get Started](Installation)</summary><p>
 
    - [Installation and start *River Architect*](Installation#started)
    - [Program file structure](Installation#structure)
