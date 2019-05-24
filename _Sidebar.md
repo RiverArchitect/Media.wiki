@@ -9,7 +9,7 @@
 
 </p></details>
 
-<details><summary>Get Started and Signposts</summary><p>
+<details><summary>Get Started and [[Signposts]]</summary><p>
 
    - [Get Started (create **Conditions**)](Signposts#getstarted)
    - [Manage *Conditions*, input rasters and folders](Signposts#conditions)
