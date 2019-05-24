@@ -18,8 +18,9 @@ To start using *River Architect*:
  1. Right-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` and click on `Edit`.
      - In the `Start_River_Architect.bat`chfile, ensure that the Python path is correctly defined according to the installed version of *ArcGIS*: `call `**EDIT>>`"%PROGRAMFILES%\ArcGIS\Pro\bin\Python\Scripts\propy"`<<**`"%cd%\masetr_gui.py"`. For more information about running standalone Python scripts in *ArcPro*s conda environment, read their [descriptions](https://pro.arcgis.com/en/pro-app/arcpy/get-started/using-conda-with-arcgis-pro.htm).
      - Save and close `Start_River_Architect.bat`.
- 1. Create a [Condition](Signposts#condition)
- 1. Double-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` to start *River Architect* and create an ecohydraulic paradise for target [(fish) species](HabitatEvaluation#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
+ 1. Double-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` to start *River Architect*.
+ 1. Create a [Condition](Signposts#getstarted) on the Welcome (*Get Started*) tab.
+ 1. Analyze and create ecohydraulic paradises for target [(fish) species](HabitatEvaluation#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
     *Hint: The **Quick GUIde** sections in the module Wikis provide straight-forward application guidance.*
 
 
@@ -61,6 +62,18 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   *Not yet available (under construction based on @leogoesger's [FFF-connectors](https://github.com/leogoesger/FFF-connectors))*
     -   `ecomy_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the **[[EcoMorphology]]* module.
     -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `ecomy_gui.py`.
+
+-   **Module (folder): [`RiverArchitect/GetStarted`](Signposts#getstarted)**\
+    Prepare input *Conditions* from scratch or existing conditions.
+    -   `.cache` folder occurs temporarily when the module is executed.
+    -   `.templates` folder should not be modified and contains the welcome screen imagery.
+    -   `cConditionCreator.py` contains a managing class for creating and populating *Conditions*.
+    -   `cDepth2Groundwater.py` provides routines for calculating depth to groundwater Rasters.
+    -   `cDetrendedDEM.py` provides routines for generating detrended DEM Rasters.
+    -   `cMorphUnit.py` provides routines for calculating instream morphological units ([Wyrick and Pasternack 2014][wyrick14]).
+    -   `fSubCondition.py` contains routines for creating a spatial sub-set of an existing *Condition*.
+    -   `popup_ ... .py` contain popup window classes guiding through the creation and population of *Conditions*.
+    -   `welcome_gui.py` contains the `Get Started` tab source code.
 
 -   **Module (folder): [`RiverArchitect/LifespanDesign`][3]**\
     [Lifespan and Design analyses of restoration features][3].
@@ -135,18 +148,12 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains a template workbooks for multiple purposes.
     -   `Products` folder contains results of any script in this folder.
-    -   `cDepth2Groundwater.py` provides routines for calculating depth to groundwater Rasters.
-    -   `cDetrendedDEM.py` provides routines for generating detrended DEM Rasters.
     -   `cHydraulic.py` contains a class with routines for calculating cross-section-averaged flow characteristics.
     -   `cInputOutput.py` contains classes required for reading and writing data, as well as calculation progress logging.
-    -   `cMorphUnit.py` provides routines for calculating instream morphological units ([Wyrick and Pasternack 2014][wyrick14]).
     -   `cPoolRiffle.py` provides routines for designing self-sustaining pool-riffle channels.
     -   `fTools.py` is a set of functions used by other Python applications within this folder.
     -   `make_annual_peak.py` prepares required input data for statistic flow analyses and with the U.S. Army Corps of Engineers' [*HEC-SPP*][hecspp] software.
-    -   `make_d2w.py` calculates depth to groundwater Rasters (uses `cDepth2Groundwater.py`).
-    -   `make_det.py` calculates detrended DEM Rasters (uses `cDetrendedDEM.py`).
     -   `make_annual_flow_duration.py` - *deprecated (will be removed)* creates flow duration curves (annual averages) for the assessment of AUA (deprecated). *A more sophisticated version of this function is integrated in the [[HabitatEvaluation]] module with options to limit flow duration assessments to fish-lifestage seasons.*
-    -   `make_mu.py` calculates instream morphological unit Rasters (uses `cMorphUnit.py`).
     -   `morphology_designer.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
     -   `run_make_….bat` are a batchfiles that run `make_….py` on Windows.
     -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows.
