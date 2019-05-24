@@ -1,18 +1,18 @@
 [[Home]]
 ***
 
-<details><summary>[Install and Get Started](Installation)</summary><p>
-
-   - [Installation and start *River Architect*](Installation#started)
+<details><summary>[[Installation]]</summary><p>
+   - [Install and launch *River Architect*](Installation#started)
    - [Program file structure](Installation#structure)
    - [Requirements](Installation#req)
    - [Logfiles](Installation#logs)
 
 </p></details>
 
-<details><summary>[[Signposts]]</summary><p>
+<details><summary>Get Started and Signposts</summary><p>
 
-   - [**Conditions**, input rasters and folder management](Signposts#conditions)
+   - [Get Started (create **Conditions**)](Signposts#getstarted)
+   - [Manage *Conditions*, input rasters and folders](Signposts#conditions)
    - [Geofile name conventions](Signposts#terms)
    - [Input file preparation](Signposts#inputs)
    - [River **Reach** definitions](Signposts#introsetreaches)
