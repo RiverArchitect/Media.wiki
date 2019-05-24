@@ -12,14 +12,14 @@
 <details><summary>Get Started and [[Signposts]]</summary><p>
 
    - [Get Started (create **Conditions**)](Signposts#getstarted)
+   - [Manage *Conditions* and folders](Signposts#conditions)
    - [Geofile name conventions](Signposts#terms)
-   - [Manage *Conditions*, input rasters and folders](Signposts#inputs)
+   - [Prepare input Rasters](Signposts#inputs)
    - [River **Reach** definitions](Signposts#introsetreaches)
 
 </p></details>
 
 <details><summary>[[Mapping]]</summary><p>
-
 
    - [Layouts](Mapping#lyts)
    - [Modify symbology](Mapping#symbology)
