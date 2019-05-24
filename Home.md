@@ -3,15 +3,17 @@ Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchite
 <details><summary> Table of Contents </summary><p>
 
 1. [Setup River Architect][1]
+   - [Installation](Installation#started)
    - [Program file structure](Installation#structure)
+   - [Setup code environment](Installation#raenv)
    - [Requirements](Installation#req)
    - [Logfiles](Installation#logs)
-1. [Getting started, terminology and signposts][2]
-   - [Geofile conventions](Signposts#rastruct)
-   - [Setup code environment](Signposts#raenv)
-   - [Welcome GUI](Signposts#welcomegui)
-   - [**Conditions**, input rasters and folder management](Signposts#conditions)
-   - [River **Reach** definitions](Signposts#define)
+1. [Get started, terminology and signposts][2]
+   - [Welcome and **Condition** creation](Signposts#getstarted)
+   - [Manage *Conditions* and folders](Signposts#conditions)
+   - [Geofile conventions](Signposts#terms)
+   - [Prepare input Rasters](Signposts#inputs)
+   - [River **Reach** definitions](Signposts#introsetreaches)
 1. Modules
    - Lifespan mapping with the [`LifespanDesign` module][3]
      * [Parameter hypothesis](LifespanDesign-parameters)
