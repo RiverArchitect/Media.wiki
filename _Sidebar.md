@@ -12,9 +12,8 @@
 <details><summary>Get Started and [[Signposts]]</summary><p>
 
    - [Get Started (create **Conditions**)](Signposts#getstarted)
-   - [Manage *Conditions*, input rasters and folders](Signposts#conditions)
    - [Geofile name conventions](Signposts#terms)
-   - [Input file preparation](Signposts#inputs)
+   - [Manage *Conditions*, input rasters and folders](Signposts#inputs)
    - [River **Reach** definitions](Signposts#introsetreaches)
 
 </p></details>
