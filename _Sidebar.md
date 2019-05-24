@@ -1,9 +1,9 @@
 [[Home]]
 ***
 
-<details><summary>[[Installation]]</summary><p>
+<details><summary>[[Install and Get Started]]</summary><p>
 
-   - [Install and start *River Architect*](Installation#started)
+   - [Installation and start *River Architect*](Installation#started)
    - [Program file structure](Installation#structure)
    - [Requirements](Installation#req)
    - [Logfiles](Installation#logs)
