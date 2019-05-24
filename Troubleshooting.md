@@ -80,6 +80,19 @@ Error messages
  - **`ERROR: Bad mapping input file.`**
     - *Cause:*   Raised by either`get_map_extent(self, direction)`,`coordinates_read(self)` or`get_map_scale(self)` function of the `Info()` class in either `LifespanDesign/cReadInpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has wrong formats or it is missing.
     - *Remedy:*  See `ERROR: Bad call of map centre coordinates [...]`.
+    
+ - **`ERROR: Baseflow MU calculation failed.`**
+    - *Cause:*   Error raised by the `MU` class (`GetStarted/cMorphUnits.py`) when the defined flow depth and / or velocity Rasters are not usable.
+    - *Remedy:*
+        + Ensure that no other program uses the selected in flow depth and velocity Rasters, and *Condition* folder.
+        + Manually / visually verify the consistency of the provided input Rasters (*Float* - type).
+        + See also next error message (*Baseflow MU update failed.*)
+        
+ - **`ERROR: Baseflow MU update failed.`**
+    - *Cause:*   Error raised by the `MU` class (`GetStarted/cMorphUnits.py`) when processing the provided flow depth and / or velocity Rasters lead to non-meaningful results.
+    - *Remedy:*
+        + Ensure that the flow depth and velocity Rasters have consistent units.
+        + ISSUE: The current code uses U.S. customary units for MU delineation according to [Wyrick and Pasternack (2014)](https://www.sciencedirect.com/science/article/pii/S0169555X14000099). If required, manual changes of the delineation functions can be made in `GetStarted/cMorphUnits.py` (`calculate_mu_baseflow` function approximately from line 75 onward). We are working on improving the Morphological Unit generator.
 
 	
  - **`ERROR: Boundary shapefile in arcpy.PolygonToRaster[...].`**
@@ -160,23 +173,39 @@ Error messages
  - **`ERROR: Could not create Raster of the project area.`**
     - *Cause:*   Raised by `set_project_area(self)` of *ProjectMakers*'s `CAUA()` class in `ProjectMaker/cWUA.py` when it failed to convert the project area shapefile to a raster, which it needs for limiting spatial calculations to the project extent.
     - *Remedy:*  Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
+    
+- **`ERROR: Could not create sub-condition folder: ... .`**
+    - *Cause:*   Raised by `make_sub_condition(...)` (`GetStarted/fSubCondition`) when the defined sub-*Condition* name is invalid.
+    - *Remedy:*  Ensure that the target sub-*Condition* folder is not in use by any other program and that there are no invalid characters for folder names (such as `$` or `?!`).
+
+ - **`ERROR: Could not crop RASTER.`**
+    - *Cause:*   The `make_sub_condition(...)` (`GetStarted/fSubCondition.py`) function raises this error message when it failed cropping the raster with the spatial analyst operation `Con(~IsNull(boundary_ras), Float(source_raster))`.
+    - *Remedy:*  Verify the consistency of the Rasters in the source condition and make sure that no other program is using data from the source condition or the new sub-*Condition* folder.
 
 	
  - **`ERROR: Could not crop raster to defined flow depth.`**
-    - *Cause:*   The `crop_input_raster(self, fish_species, fish_lifestage, depth_raster_path)` function of the `CovHSI(HHSI)` class (`HybitatEvluation/cHSI.py`) raises this error message when it failed cropping the raster with the spatial analyst operation`Con((Float(h_raster) >= h_min), cover_type_raster)`.
+    - *Cause:*   The `crop_input_raster(self, fish_species, fish_lifestage, depth_raster_path)` function of the `CovHSI(HHSI)` class (`HabitatEvluation/cHSI.py`) raises this error message when it failed cropping the raster with the spatial analyst operation `Con((Float(h_raster) >= h_min), cover_type_raster)`.
     - *Remedy:*  Ensure that the provided flow depth file (selected in the GUI) contains valid data and that `Fish.xlsx` contains a minimum flow depth value for the selected fish species and lifestage.
 
 	
  - **`ERROR: Could not export PDF page no. XX`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when `LifespanDesign/.templates/mapping.inp` or `MaxLifespan/.templates/mapping.inp` contain invalid xy-coordinates (format).
-    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp`and `MaxLifespan/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) are correct.
+    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) are correct.
+
+
+ - **`ERROR: Could not find / access input Rasters.`**
+    - *Cause:*   Error raised by the `D2W` class (`GetStarted/cDepth2Groundwater.py`) or the `DET` class (`GetStarted/cDetrendedDEM.py`) or the `MU` class (`GetStarted/cMorphUnits.py`) when the defined DEM, flow depth, or velocity *GeoTIFF*s are not usable.
+    - *Remedy:*
+        + Ensure that no other program uses the selected in DEM / flow depth Raster and *Condition* folder.
+        + Manually / visually verify the consistency of the provided input Rasters.
+        + Avoid running `d2w.tif`, `mu.tif` and `det.tif` creation simultaneously and for multiple conditions (the *.cache* folders are locked by individual instantiations).
 
 	
  - **`ERROR: Could not find max. lifespan Rasters.`**
-    - *Cause:*   Error raised by the `main()` function in `ProjectMaker/s20_plantings_delineation.py`) when the defined directory of max. lifespan rasters contains invalid or corrupted raster data.
+    - *Cause:*   Error raised by the `main()` function in `ProjectMaker/s20_plantings_delineation.py`) when the defined directory of max. lifespan Rasters contains invalid or corrupted raster data.
     - *Remedy:*
         + Ensure the correct usage of variables and input definitions ([ProjectMaker Quick GUIde](ProjectMaker#pmquick)).
-        + Ensure that max. lifespan Rasters were generated without errors; if necessary, visually control the consistency of max. lifespan rasters in `.../MaxLifespan/Output/Rasters/CONDITION_reach_lyr20_plants/` and `.../MaxLifespan/Products/Rasters/CONDITION_reach_lyr20_plants/` or ...`bioengineering` (cf. [ProjectMaker Vegetation Plantings and Supporting Features](ProjectMaker#pmplants)).
+        + Ensure that max. lifespan Rasters were generated without errors; if necessary, visually control the consistency of max. lifespan Rasters in `.../MaxLifespan/Output/Rasters/CONDITION_reach_lyr20_plants/` and `.../MaxLifespan/Products/Rasters/CONDITION_reach_lyr20_plants/` or ...`bioengineering` (cf. [ProjectMaker Vegetation Plantings and Supporting Features](ProjectMaker#pmplants)).
 
 	
  - **`ERROR: Could not find any worksheet.`**
@@ -186,7 +215,7 @@ Error messages
         + Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker's Cost quantity workbook](ProjectMaker#pmcq)).
 
 	
- - **`ERROR: Could not find sheet ``extents'' in computation_extents.xlsx.`**
+ - **`ERROR: Could not find sheet "extents" in computation_extents.xlsx.`**
     - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the `extents* sheet in the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
     - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
@@ -199,6 +228,16 @@ Error messages
  - **`ERROR: Could not interpolate exceedance probability of Q =  [...]`**
     - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of [*HabitatEvaluation*][6]'s `FlowAssessment()` class in `HabitatEvaluation/cFlows.py` when the flow duration curve contains invalid data.
     - *Remedy:*  Ensure the correct setup of the used flow duration curve in `HabitatEvaluation/FlowDurationCurves/`. The file structure must correspond to that of the provided template `flow_duration_template.xlsx` and all discharge values need to be positive floats. Review the [HHSI input preparation](HabitatEvaluation#hemakehsi) for details.
+    
+ - **`ERROR: Could not load boundary Raster: ... .`**
+    - *Cause:*   Raised by `make_sub_condition(...)` (`GetStarted/fSubCondition`) when the defined boundary Raster contains invalid data.
+    - *Remedy:*  Ensure that the spatial boundary was correctly delineated (similar as described in [Project Area Polygon preparation](ProjectMaker#pminp2)) and converted to an Integer Raster: On-values have to be Integer 1 and Off-values have to be Integer 0. The sub-*Condition* creation only considers Pixels with On-values (Integer 1).
+        
+ - **`ERROR: Could not load existing Raster of the project area.`**
+    - *Cause:*   Raised by `set_project_area(self)` of *ProjectMakers*'s `CAUA()` class in `ProjectMaker/cWUA.py` when it found a raster that delineates the project area, but this raster is corrupted. The function requires the shapefile to raster conversion to limit applicable rasters to the project extent range, which is done with raster calculator operations.
+    - *Remedy:*
+        + Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
+        + Manually inspect the project delineation raster.
 
 	
  - **`ERROR: Could not open workbook.`**
@@ -230,8 +269,10 @@ Error messages
 	
 
 - **`ERROR: Could not read source file.`**
-    - *Cause:*   The `Read` class (`RiverArchitect/.site_packages/riverpy/cInputOutput.py`) raises this error when it cannot read the data from the provided workbook.
-    - *Remedy:*  Ensure that the provided workbook respects the input requirements described in the instructions of the applied module.
+    - *Cause:*   The `Read` class (`RiverArchitect/.site_packages/riverpy/cInputOutput.py`) or `make_sub_condition` (`GetStarted/fSubCondition`) raise this error when the data from the provided workbook or Raster, respectively, cannot be processed.
+    - *Remedy:*
+        + `riverpy`: Ensure that the provided workbook respects the input requirements described in the instructions of the applied module.
+        + `Gestarted/fSubCondition`: Verify the consistency of the Rasters in the source condition and make sure that no other program is using data from the source condition.
 
 
 - **`ERROR: Could not read source project (...)`**
@@ -271,6 +312,11 @@ Error messages
         + Ensure that no other software uses data from neither the `HabitatEvaluation/` nor the `RiverArchitect/01_Conditions/` directories.
         + Review the input flow velocity and depth rasters according to the [Conditions / Input Rasters section](Signposts#conditions).
 
+ - **`ERROR: Could not save RASTER .`**
+    - *Cause:*   Raised by `save_tif(self, ...)` of [*GetStarted*][11]'s `ConditionCreator()` class in `GetStarted/cConditionCreator.py` or `make_sub_condition` (`GetStarted/fSubCondition.py`) when a Raster file could not be saved to a New or Sub *Condition*, respectively.
+    - *Remedy:*
+        + Ensure that no other program uses the new `RiverArchitect/01_Conditions/` directory.
+        + Visually verify the consistency of provided input Rasters.
 	
  - **`ERROR: Could not save WORKBOOK.`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not save `AUA_evaluation*_unit*.xlsx`.
@@ -284,13 +330,10 @@ Error messages
         + Ensure that neither the directory `HabitatEvaluation/.cache/` nor the directory `HabitatEvaluation/AUA/` or their contents are in use by other programs.
         + Review the input settings according to [HabitatEvaluation Quick GUIde](HabitatEvaluation#hegui).
 
-	
- - **`ERROR: Could not load existing Raster of the project area.`**
-    - *Cause:*   Raised by `set_project_area(self)` of *ProjectMakers*'s `CAUA()` class in `ProjectMaker/cWUA.py` when it found a raster that delineates the project area, but this raster is corrupted. The function requires the shapefile to raster conversion to limit applicable rasters to the project extent range, which is done with raster calculator operations.
-    - *Remedy:*
-        + Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
-        + Manually inspect the project delineation raster.
-
+       
+ - **`ERROR: Could not set arcpy environment (permissions and licenses?).`**
+    - *Cause:*   A script using `arcpy` and / or `arcpy.sa` could not set up the work environment.
+    - *Remedy:*  Either the wrong *Python* interpreter was used or `arcpy` and / or a *Spatial Analyst* extension are not available. [Read more on setting up the Python environment.](https://github.com/sschwindt/RiverArchitect/wiki/Installation#started)
 	
  - **`ERROR: Could not transfer net AUA gain.`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not copy the calculated AUA from `AUA_evaluation*_unit*.xlsx` to **`REACH_stn_costs_vii.xlsx`**.
@@ -344,9 +387,12 @@ Error messages
     - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
- - **`ERROR: Failed to access /load [...]`**
-    - *Cause:*   Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py`) when the template workbook contains errors.
-    - *Remedy:*  Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)) and the completeness of `HabitatEvaluation/.templates/Q_def_hab_template_si.xlsx` and `HabitatEvaluation/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
+ - **`ERROR: Failed to access / Failed to load [...]`**
+    - *Cause:*   (1) Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py`) when the template workbook contains errors.\
+                 (2) Error raised by the *GetStarted* module's `ConditionCreator` (*cConditionCreator.py*).
+    - *Remedy:*
+        + Ensure the correct usage of `HabitatEvaluation/.templates/Fish.xlsx` ([HabitatEvaluation Fish section](HabitatEvaluation#hefish)) and the completeness of `HabitatEvaluation/.templates/Q_def_hab_template_si.xlsx` and `HabitatEvaluation/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
+        + *GetStarted:* Ensure that the provided Raster exists.
 
 	
  - **`ERROR: Failed to access WORKBOOK.`**
@@ -425,6 +471,13 @@ Error messages
         + Ensure that the file `LifespanDesign/.templates/input_definitions.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files).
 	        + Ensure that the file `mapping.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
 	        + In the case of doubts: Replace `LifespanDesign/.templates/input_definitions.inp` and `mapping.inp` with the original files and re-apply modifications strictly following the [Conditions / Input Rasters section](Signposts#conditions).
+	        
+ - **`ERROR: Input Rasters contain invalid data.`**
+    - *Cause:*   Error raised by the `D2W` class (`GetStarted/cDepth2Groundwater.py`) or the `DET` class (`GetStarted/cDetrendedDEM.py`) when the defined DEM or flow depth *GeoTIFF* are not usable.
+    - *Remedy:*
+        + Ensure that no other program uses the selected in DEM / flow depth Raster and *Condition* folder.
+        + Manually / visually verify the consistency of the provided DEM / flow depth Rasters.
+        + Avoid running both routines simultaneously and for multiple *Conditions* (there is only one *.cache* folder that is locked by every process call).
 
 	
  - **`ERROR: Insufficient data. Check raster consistency and add more flows(?).`**
@@ -572,7 +625,12 @@ Error messages
  - **`ERROR: TEMPLATE sheet does not exist.`**
     - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeFishFlowTable()` class in `HabitatEvaluation/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `HabitatEvaluation/.templates/Q_def_hab_template_[...].xlsx`) are corrupted.
     - *Remedy:* Ensure that `HabitatEvaluation/.templates/Q_def_hab_template_[...].xlsx` contains the `summary` sheet and that `HabitatEvaluation/.templates/empty.xlsx` is available; re-install the templates if necessary.
-
+    
+ - **`ERROR: The selected folder does not contain any depth/velocity Raster containing the defined string.`**
+    - *Cause:*   Error raised by the `ConditionCreator` class (`GetStarted/cConditionCreator.py`) when the defined folder does not contain any valid depth or velocity Raster.
+    - *Remedy:*
+        + Ensure that no other program uses the selected folder.
+        + Manually / visually verify the selected folder and provided settings for creating the *Condition*.
 
  - **`ERROR: The source discharge file contains non-detectable formats (...).`**
     - *Cause:* The date format provided in the hydraulic habitat suitability indey flow duration curve preparation file contains invalid date formats.
@@ -705,7 +763,12 @@ Warning messages
     - *Cause:*   Raised by `identify_best_features(self)` in `MaxLifespan/cActionAssessment.py` when the `arcpy.RasterToPolygon_conversion(FEAT raster)` failed (e.g., because of an empty `FEAT` raster).
     - *Remedy:*  An empty `FEAT` raster of best lifespans occurs when the feature has no spatial relevance. Consider other terrain modifications or maintenance features to increase the features lifespans and start over planning the feature (set).
 
-	
+
+ - **`WARNING: Could not access hydraulic Raster extents. Using MAXOF instead.`**
+    - *Cause:*   Raised by the `D2W` class (`GetStarted/cDepth2Groundwater.py`) when the defined flow depth *GeoTIFF* has no valid extents.
+    - *Remedy:*
+        + Manually / visually verify the provided flow depth raster and make corrections / overwrite it if necessary.
+
 - **`WARNING: Could not clear/remove .cache.`**
     - *Cause:*   All modules may raise this warning message when the content in the `.cache` folder was accessed and locked by another software.
     - *Remedy:*  Make sure that no other software, including *ArcPro* or `explorer.exe` uses the `MODULE/.cache` folder.
