@@ -210,7 +210,7 @@ The survival analysis of plantings assumes a general cutting length of min. 2.1 
 	   * `scour` >= 0.1 *times root depth* ([Polzin and Rood 2006][polzin06]), or >= 0.2 *times root depth* ([Kui and Stella 2016][kui16a]), or >= 0.5 *times root depth* ([Bywater-Reyes 2015][bywater15])
 	   * `fill` >= 0.8 *times seedling length* ([Kui and Stella 2016][kui16a], [Polzin and Rood 2006][polzin06])
 	+  `d2w` with a lower threshold of 5 ft (1.5 m) and an upper threshold of 10 ft (3 m)\
-	   *Full source ranges: 0.6 m to 4.6 m ([Stella et al. 2003][stella03]), 0.6 m to 2.7 m ([SYRCL 2013][syrcl13]), 0.6 m to 2.8 m above baseflow level for the closely-related black cottonwood (*Populus trichocarpa*, extracted from [Polzin and Rood 2006][polzin06]),up to 2.9 m ([Shafroth et al. 1998][shafroth98], [2000][shafroth00]), up to 2.0 m ([Stromberg et al. 1996][stromberg96]), up to 1.0 m, [Stromberg et al. 1991][stromberg91]), up to 4.5 m for adult lifestages ([Busch and Smith 1995][busch95]), up to 3.5 m for adult lifestages ([Lite and Stromberg 2005][lite05]), up to 4-5 m for salicae in general ([Politti et al. 2018][politti18])*
+	   *Full source ranges: 0.6 m to 4.6 m ([Stella et al. 2003][stella03]), 0.6 m to 2.7 m ([SYRCL 2013][syrcl13]), 0.6 m to 2.8 m above baseflow level for the closely-related black cottonwood (*Populus trichocarpa*, extracted from [Polzin and Rood 2006][polzin06]), 0.23±0.08 m to 1.58±0.14 m for establishment of woody riparian species and up to 2.9 m for existing plants ([Shafroth et al. 1998][shafroth98], [2000][shafroth00]), up to 2.0 m ([Stromberg et al. 1996][stromberg96]), up to 1.0 m, [Stromberg et al. 1991][stromberg91]), up to 4.5 m for adult lifestages ([Busch and Smith 1995][busch95]), up to 3.5 m for adult lifestages ([Lite and Stromberg 2005][lite05]), up to 4-5 m for salicae in general ([Politti et al. 2018][politti18])*
 	+  The base case applies sample values of a minimum cutting length of 7 ft (2.1 m), a topographic change observation period length of 3 years and a planting depth of 80\% (0.8) of the cutting length.
 
 -   White Alder (*Alnus Rhombifolia*)
@@ -219,10 +219,10 @@ The survival analysis of plantings assumes a general cutting length of min. 2.1 
 	+  `d2w` with a lower threshold of 0.9 m (3 ft) and an upper threshold of 1.5 m (5 ft) ([Stillwater Sciences 2006][stillwater06]) or less than 5.0 m for grown up trees ([Claessens et al. 2010][claessens10])
 
 -   Willows
-	+  (Goodings) Black willow (*Salix nigra* including *Salix Goodingii*)
+	+  (Goodding\'s) Black willow (*Salix nigra* including *Salix Gooddingii*)
 	   * `h` >= 1.0-1.5 *times the shrub height* ([Stromberg et al. 1993][stromberg93])
 	   * `d2w` with a lower threshold of 0.3 m (1.0 ft) and an upper threshold of 1.5 m  (4.9 ft) \
-         *Full source ranges: 0.6 m to 2.7 m ([SYRCL 2013][syrcl13]), 0.9 m to 1.5 m ([Stillwater Sciences 2006][stillwater06]), up to 2.0 m ([Shafroth et al. 1998][shafroth98]), up to 2.0 m ([Stromberg et al. 1996][stromberg96]), up to 3.2 m for adult lifestages, [Stromberg et al. 1996][stromberg96]), up to 4-5 m for salicae in general ([Politti et al. 2018][politti18]), up to 3.5 m for adult lifestages ([Lite and Stromberg 2005][lite05])*
+         *Full source ranges: 0.6 m to 2.7 m ([SYRCL 2013][syrcl13]), 0.9 m to 1.5 m ([Stillwater Sciences 2006][stillwater06]), up to 2.0 m ([Shafroth et al. 1998][shafroth98]), 0.21±0.05 m to 1.44±0.22 m for establishment of woody riparian species, up to 2.0 m for existing plants([Stromberg et al. 1996][stromberg96]), up to 3.2 m for adult lifestages, [Stromberg et al. 1996][stromberg96]), up to 4-5 m for salicae in general ([Politti et al. 2018][politti18]), up to 2.6 m for native plants ([Lite and Stromberg 2005][lite05])*
 	+  Red willow (*Salix laevigata*)
 	   * `d2w` with a lower threshold of 0.3 m (1.0 ft) and an upper threshold of 1.5 m  (4.9 ft) \
 	     *Full source ranges: 0.6 m to 2.7 m ([SYRCL 2013][syrcl13]), 0.9 m to 1.5 m ([Stillwater Sciences 2006][stillwater06]), up to 3.0 m ([USACE, YWA and 2017][usace17], [2019][usace19])*
