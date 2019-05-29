@@ -41,8 +41,11 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `riverpy`\
         Package-own python scripts with recurring routines and classes that are used in multiple modules.
         -   `cDefinitions.py` contains inter-module information of reach and feature keywords.
+        -   `cFish.py` contains the class that reads characteristic species and lifestage data from `riverpy/templates/Fish.xlsx`.
+        -   `cFlows.py` contains classes for creating flow duration curves and interpolating the annual/seasonal flow durations of 2D-modeled discharges.
         -   `cGravel.py` contains subfeatures of the Gravel augmentation-feature in `cFeatures`.
         -   `cInputOutput.py` contains workbook (`.xlsx`) read and write routines.
+        -   `cMakeTables.py` make habitat evaluation workbook tables (`.xlsx` format).
         -   `cMapper.py` contains mapping routines (see [[Mapping]] Wiki).
         -   `cPlants.py` contains subfeatures of the Plantings-feature in `cFeatures` and the `ModifyTerrain` module.
         -   `cReachManager.py` processes reach information and reach-wise terrain change (volume differences).
@@ -117,15 +120,11 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
 -   **Module (folder): [`RiverArchitect/HabitatEvaluation`][6]**\
     [Creates Habitat Suitability Index Rasters / maps and quantifies annually usable habitat area for target fish species and a user-defined range of discharges][6].
     -   `CHSI` contains subfolders with with composite habitat suitability index Rasters for pre- and post-project `conditions`.
-    -   `FlowDurationCurves` contains workbooks with flow series and duration curves (exceedance probabilities). Refer to the [`Tools`][8] to generate appropriate workbooks.
     -   `HSI` contains subfolders with with habitat suitability index `Rasters` for pre- and post-project `conditions`.
-    -   `AUA` contains result workbooks with AUA values for examined `conditions`. The `Rasters` subfolder contains the associated composite habitat suitability Rasters.
+    -   `SHArea` contains result workbooks with SHArea values for examined `conditions`. The `Rasters` subfolder contains the associated composite habitat suitability Rasters.
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains spreadsheet templates for the quantification of annually usable habitat area and the definition of fish species, lifestages and associated habitat suitability curves.
-    -   `cFish.py` contains the class that reads characteristic species and lifestage data from `.templates/Fish.xlsx`.
-    -   `cFlows.py` contains classes for creating flow duration curves and interpolating the annual/seasonal flow durations of 2D-modeled discharges.
     -   `cHSI.py` contains classes to calculate composite habitat suitability Rasters, hydraulic habitat suitability Rasters and interpolating the annual flow duration of considered discharges.
-    -   `cMakeTables.py` make habitat evaluation workbook tables (`.xlsx` format).
     -   `habitat_gui.py` contains the class of this module.
     -   `sub_gui_covhhsi.py` opens a new GUI window to create cover habitat suitability Rasters.
     -   `sub_gui_hhsi.py` opens a new GUI window to create hydraulic habitat suitability Rasters and determine associated annual flow duration.
