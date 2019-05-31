@@ -26,7 +26,7 @@ Error messages
     - *Remedy:*  If this error occurs within the calculation of SHArea (Seasonal Habitat Area) calculations, it may be ignored because some discharges do not provide any usable habitat area for a target fish species within a defined project area. Otherwise, trace back files and check the shapefile consistency.
 
 	
-- **`ERROR 999998: Unexpected Error.`**This is an operating system error and it can indicate different error conditions (i.e., the real reasons may have various error sources). Some of the most probable causes are:
+- **`ERROR 999998: Unexpected Error.`** This is an operating system error and it can indicate different error conditions (i.e., the real reasons may have various error sources). Some of the most probable causes are:
 
     - *Cause:*   Usage of the wrong python interpreter
     - *Remedy:*
@@ -143,8 +143,8 @@ Error messages
 
 	
 - **`ERROR: Could not access Fish.xlsx (...).`**
-    - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`SHArC/cFish.py`) or the `main()` function in `s40_compare_wua.py` raise this error message when it cannot access `Fish.xlsx` or copy read values from the `/SHArC/SHArea/`condition` directory.
-    - *Remedy:*  Ensure that neither `SHArC/.templates/Fish.xlsx` nor any file in `/SHArC/SHArea/`condition*` is used by another program.
+    - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`.site_packages/riverpy/cFish.py`) or the `main()` function in `s40_compare_wua.py` raise this error message when it cannot access `Fish.xlsx` or copy read values from the `/SHArC/SHArea/`condition` directory.
+    - *Remedy:*  Ensure that neither `.site_packages/templates/Fish.xlsx` nor any file in `/SHArC/SHArea/`condition*` is used by another program.
 
 	
  - **`ERROR: Could not add cover HSI.`**
@@ -211,7 +211,7 @@ Error messages
  - **`ERROR: Could not find any worksheet.`**
     - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) when the concerned workbook contains errors.
     - *Remedy:*
-        + Ensure the correct usage of `SHArC/.templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)).
+        + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)).
         + Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker's Cost quantity workbook](ProjectMaker#pmcq)).
 
 	
@@ -259,6 +259,10 @@ Error messages
     - *Cause:*   The `spatial_join_analysis(self, rater, curve_data)` function of the `CovHSI(HHSI)` class (`Habitat Evaluation/cHSI.py`) raises this error message when one or several spatial calculations failed, including `arcpy.RasterToPoint_conversion[...]`, `arcpy.SpatialJoin_analysis[...]` and / or  `arcpy.PointToRaster_conversion[...]`.
     - *Remedy:*  Ensure that the cover input files and habitat suitability (curve) parameters are properly defined according to [CoverHSI](SHArC#hemakecovhsi).
 
+
+ - **`ERROR: Could not process flow series.`**
+    - *Cause:*   Error raised by the `build_flow_duration_data(self.)` (`SeasonalFlowProcessor()` in `RiverArchitect/.site_packages/riverpy/cFlows.py`) when it could not read the provided flow series data file.
+    - *Remedy:*  Ensure that the format of the provided flow series workbook corresponds to the provided example data file (`00_Flows/InputFlowSeries/flow_series_example_data.xlsx`).
 	
  - **`ERROR: Could not process information from [...].`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not calculate the annually usable habitat area for condition or (set of) discharge(s).
@@ -266,10 +270,11 @@ Error messages
 
 		
  - **`ERROR: Could not read parameter type [...] from Fish.xlsx.`**
-    - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`SHArC/cFish.py`) raises this error message when it cannot read a habitat suitability curve from `Fish.xlsx`.
+    - *Cause:*   The `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class (`.site_packages/riverpy/cFish.py`) and the `SeasonalFlowProcessor` class (`riverpy/cFlows.py`) raise this error message when it cannot read a habitat suitability curve from `Fish.xlsx`.
     - *Remedy:*
-        + Ensure that`SHArC/.templates/Fish.xlsx` is not opened in any other program.
+        + Ensure that `.site_packages/templates/Fish.xlsx` is not opened in any other program.
         + Ensure that a habitat suitability curve is defined in `Fish.xlsx` for the considered hydraulic or cover parameter according to [SHArC Fish section](SHArC#hefish).
+        + Ensure that the lifestages defined in `.site_packages/templates/Fish.xlsx` are  part of the following dictionary: `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "h > x": 5, "u > x": 7}`. If lifestages were otherwise modified, either consider using one of the lifestages defined in the dictionary or modify the dictionary (`self.ls_col_add`) in the `Fish` class (`.site_packages/riverpy/cFish.py`).
 	
 
 - **`ERROR: Could not read source file.`**
@@ -349,9 +354,13 @@ Error messages
     - *Remedy:*  Open `SHArea_evaluation_TEMPLATE_UNIT.xlsx` and verify the calculated values. Trace back potential error sources in the CHSI Rasters `/SHArC/` folder and other error messages.
 	
 	
+ - **`ERROR: Could not write flow duration curve data.`**
+    - *Cause:*   Error raised by the `make_flow_duration(self, ...)` (`SeasonalFlowProcessor()` in `RiverArchitect/.site_packages/riverpy/cFlows.py`) when it could not write flow duration curve data to `RiverArchitect/00_Flows/CONDITION/flow_duration_fil.xlsx`.
+    - *Remedy:*  Close all applications that may use `00_Flows/CONDITION/flow_duration_fil.xlsx`.
+    
  - **`ERROR: Could not write value to CELL [...]`**
     - *Cause:*   Error raised by the `save_close_wb(self, ...)` (`Write()` in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) or `write_data_cell(self, column, row, value)` (`MakeFishFlowTable` in `SHArC/cMakeTable.py`) when it cannot write a value to `RiverArchitect/SHArC/SHArea/`condition_fil.xlsx`.
-    - *Remedy:*  Close all applications that may use `RiverArchitect/SHArC/SHArea/CONDITION_fill.xlsx`. Detailed information on [*SHArC*][6] workbook outputs are available in the [HHSI input preparation](SHArC#hemakehsi) section.
+    - *Remedy:*  Close all applications that may use `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx`. Detailed information on [*SHArC*][6] workbook outputs are available in the [HHSI input preparation](SHArC#hemakehsi) section.
 
 	
  - **`ERROR: Could not write SHArea data for [FISH].`**
@@ -395,7 +404,7 @@ Error messages
     - *Cause:*   (1) Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeFishFlowTable()` class in `SHArC/cMakeTable.py`) when the template workbook contains errors.\
                  (2) Error raised by the *GetStarted* module's `ConditionCreator` (*cConditionCreator.py*).
     - *Remedy:*
-        + Ensure the correct usage of `SHArC/.templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)) and the completeness of `SHArC/.templates/Q_def_hab_template_si.xlsx` and `SHArC/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
+        + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)) and the completeness of `SHArC/.templates/Q_def_hab_template_si.xlsx` and `SHArC/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
         + *GetStarted:* Ensure that the provided Raster exists.
 
 	
@@ -416,8 +425,8 @@ Error messages
 
 	
  - **`ERROR: Failed to open Fish.xlsx. Ensure that the workbook is not open.`**
-    - *Cause:*   Raised by the `edit_xlsx(self)` function of the `Fish()` class in `SHArC/cFish.py` when  `SHArC/.templates/Fish.xlsx` is opened by another program or non-existent.
-    - *Remedy:*  Ensure that the file `SHArC/.templates/Fish.xlsx` exists and close any software that may use the workbook.
+    - *Cause:*   Raised by the `edit_xlsx(self)` function of the `Fish()` class in `.site_packages/riverpy/cFish.py` when  `.site_packages/templates/Fish.xlsx` is opened by another program or non-existent.
+    - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` exists and close any software that may use the workbook.
     
 
  - **`ERROR: Failed to load [...].`**
@@ -455,15 +464,18 @@ Error messages
     - *Remedy:*        
         + If code was modified: Review code modifications and ensure to define feature `shortname`s as listed in the [River Design and Restoration Features pages](River-design-features#featoverview). If a new feature was added, it also needs to be appended in the container lists (`self.id_list, self.threshold_cols, self.name_list`) of the `Feature()` class in `.site_packages/riverpy/cDefinit ions.py`. A new feature also requires modifications of the `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx` spreadsheet ([Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)), in line with the column state in the `self.threshold_cols* list of the `Feature()` class.
         + Check consistency of suspected lifespan/design Rasters, the correctness of lifespan/design input directory definitions ([MaxLifespan Quick GUIde](MaxLifespan#actquick)) and if needed re-run lifespan/design Raster Maker.
-
+        
+- **`ERROR: Flow series analysis failed.`**
+    - *Cause:*   The `make_flow_duration(self, ...)` function in `riverpy/cFlows.py` (`SeasonalFlowAssessment` class) raises this error message when executing the `self.build_flow_duration_data(self)` function failed.
+    - *Remedy:*  The provided flow series workbook may be erroneous. Ensure that the workbook follows the formats provided in `00_Flows7InputFlowSeries/flow_series_example_data.xlsx` and follow up previous warning and error messages.
 	
 - **`ERROR: Function analysis_call received bad arguments.`**
-    - *Cause:*   The `analysis_call(*args)` method in `LifespanDesign/feature_analysis.py` causes this error when it is not able to assign an analysis function based on the provided `parameter_name*. It may come along with `ERROR: .cache folder in use.* or after changes have been effected in the code.
+    - *Cause:*   The `analysis_call(*args)` function in `LifespanDesign/feature_analysis.py` causes this error when it is not able to assign an analysis function based on the provided `parameter_name`. It may come along with `ERROR: .cache folder in use.* or after changes have been effected in the code.
     - *Remedy:*  If the `.cache` folder is in use, delete it manually (works sometimes only after logging of and on). If the error occurs after code modifications, make sure that The `self.parameter_list`s of features ([Code Extension / Extend Features within the *LifespanDesign* module](LifespanDesign-code)) has valid entries that occur in `analysis_call(*args)` (`LifespanDesign/feature_analysis.py`) and that valid function names exist in `LifespanDesign/cLifespanDesignAnalysis.py` ([Add analysis within the *LifespanDesign* module](LifespanDesign-code#addana)).
 
 	
  - **`ERROR: Incoherent data in RAS (Raster comparison).`**
-    - *Cause:*   Raised by `compare_Raster_set(self, ...)` function of the `arcpyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided input Raster `RAS` (hydraulic or scour fill or morphological units) are invalid.
+    - *Cause:*   Raised by `compare_Raster_set(self, ...)` function of the `ArcPyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided input Raster `RAS` (hydraulic or scour fill or morphological units) are invalid.
     - *Remedy:*
         + Manually open the concerned `RAS` Raster and ensure that it complies with the requirements for input Rasters stated in the [Conditions / Input Rasters section](Signposts#conditions).
         + Verify that the Rasters defined in `LifespanDesign/.templates/input_definitions.inp` (lines 8 to 18) correspond to the GRID Raster names in the select conditions folder in `01_Conditions/`.
@@ -495,7 +507,16 @@ Error messages
  - **`ERROR: Invalid cell assignment for discharge / Rasters.`**
     - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `MakeFishFlowTable()` class in `SHArC/cMakeTable.py`) when it cannot write discharge values to `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx`.
     - *Remedy:*  Ensure that the flow duration curve is well defined (see the [HHSI input preparation](SHArC#hemakehsi)) and that `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx` is not used by any other application.
+    - 
 	
+ - **`ERROR: Invalid date date and / or flow ranges in discharge series.`**
+    - *Cause:*   Error raised by the `make_flow_season_data(self, ...)` function (`SeasonalFlowProcessor` class in `.site_packages/riverpy/cFlows.py`) when the data provided in the flow series workbook cannot be interpreted.
+    - *Remedy:*  Ensure that the provided flow series workbook corresponds to the formats defined in the example data set (`00_Flows/InputFlowSeries/flow_series_example_data.xlsx`). In particular, the date and discharge columns and start rows are hard-coded (we will work on the issue in future ...) and need to correspond those in the sample data set.
+    
+ - **`ERROR: Invalid date assignment (Fish.xlsx).`**
+    - *Cause:*   Error raised by the `get_season_dates(self, ...)` function of the `Fish()` class in `.site_packages/riverpy/cFish.py` ot the `build_flow_duration_data(self)` function (`SeasonalFlowProcessor` class in `.site_packages/riverpy/cFlows.py`) when either function cannot read the dates defined in `.site_packages/templates/Fish.xlsx`.
+    - *Remedy:*  Ensure that the date assignment in `.site_packages/templates/Fish.xlsx` corresponds to template conditions.
+
 	
  - **`ERROR: Invalid feature names for column headers.`**
     - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`, when the `template` sheet in the output (template) workbook (`Modify Terrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) has inconsistent feature (short-) names.
@@ -567,18 +588,18 @@ Error messages
 
 	
  - **`ERROR: Multiple openings of Fish.xlsx. Close all office apps ...`**
-    - *Cause:*   Raised by the `assign_fish_names(self)` function of the `Fish()` class in `SHArC/cFish.py` when  `SHArC/.templates/Fish.xlsx` is opened by another program or non-existent.
-    - *Remedy:*  Ensure that the file `SHArC/.templates/Fish.xlsx` exists and close any software that may use the workbook.
+    - *Cause:*   Raised by the `assign_fish_names(self)` function of the `Fish()` class in `.site_packages/riverpy/cFish.py` when  `.site_packages/templates/Fish.xlsx` is opened by another program or non-existent.
+    - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` exists and close any software that may use the workbook.
 
 	
  - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when `SHArC/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
-    - *Remedy:*  Ensure that the file `SHArC/.templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
+    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
+    - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
 
 
  - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when  `SHArC/.templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
-    - *Remedy:*  Ensure that the file `SHArC/.templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
+    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when  `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
+    - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
 
 
 - **`ERROR: No project/layout available (...).`**
