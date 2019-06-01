@@ -209,10 +209,11 @@ Error messages
 
 	
  - **`ERROR: Could not find any worksheet.`**
-    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) when the concerned workbook contains errors.
+    - *Cause:*   Error raised by the `open_wb(self)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py` or the `MakeFlowTable` class (`RiverArchitect/.site_packages/riverpy/cMakeTable.py`) when the concerned workbook contains errors.
     - *Remedy:*
         + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)).
         + Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker's Cost quantity workbook](ProjectMaker#pmcq)).
+        + Open `SHArC/SHArea/CONDITION_sharea_FILI.xlsx`, verify the data contents and make sure that the file is not opened in any other program.
 
 	
  - **`ERROR: Could not find sheet "extents" in computation_extents.xlsx.`**
@@ -226,8 +227,8 @@ Error messages
 
 	
  - **`ERROR: Could not interpolate exceedance probability of Q =  [...]`**
-    - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of [*SHArC*][6]'s `FlowAssessment()` class in `SHArC/cFlows.py` when the flow duration curve contains invalid data.
-    - *Remedy:*  Ensure the correct setup of the used flow duration curve in `SHArC/FlowDurationCurves/`. The file structure must correspond to that of the provided template `flow_duration_template.xlsx` and all discharge values need to be positive floats. Review the [HHSI input preparation](SHArC#hemakehsi) for details.
+    - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of the `FlowAssessment()` class in `.site_packages/riverpy/cFlows.py` when the flow duration curve contains invalid data.
+    - *Remedy:*  Ensure the correct setup of the used flow duration curve in `00_Flows/CONDITION/flow_duration ... .xlsx`. The file structure must correspond to that of the provided template `flow_duration_template.xlsx` and all discharge values need to be positive floats. Review the [HHSI input preparation](SHArC#hemakehsi) for details.
     
  - **`ERROR: Could not load ... .`**
     - *Cause:*   Raised by several functions, when they cannot find a built-in template file.
@@ -244,10 +245,11 @@ Error messages
         + Manually inspect the project delineation Raster.
 
 	
- - **`ERROR: Could not open workbook.`**
-    - *Cause:*   Error raised by the `__init__(self)` function of the `Read()` class in `riverpy/cInputOutput.py`) when the concerned workbook contains errors.
+ - **`ERROR: Could not open workbook (...).`**
+    - *Cause:*   Error raised by the `__init__(self)` function of the `Read()` class in `riverpy/cInputOutput.py` or the `write_flow_duration2xlsx(self, ...)` function of the `SeasonalFlowProcessor()` class (`riverpy/cFlows.py`) when the concerned workbook contains errors or cannot be opened for other reasons.
     - *Remedy:* 
 	    +  [[ProjectMaker]]: Ensure the correct usage of the concerned workbook ([*ProjectMaker* Wiki][7]).
+	    +  Flow generator: Ensure that the template workbook in the parentheses is not opened in any other program and that the template workbook was not modified.
 
 	
  - **`ERROR: Could not load newly created Raster of the project area.`**
@@ -259,7 +261,6 @@ Error messages
     - *Cause:*   The `spatial_join_analysis(self, rater, curve_data)` function of the `CovHSI(HHSI)` class (`Habitat Evaluation/cHSI.py`) raises this error message when one or several spatial calculations failed, including `arcpy.RasterToPoint_conversion[...]`, `arcpy.SpatialJoin_analysis[...]` and / or  `arcpy.PointToRaster_conversion[...]`.
     - *Remedy:*  Ensure that the cover input files and habitat suitability (curve) parameters are properly defined according to [CoverHSI](SHArC#hemakecovhsi).
 
-
  - **`ERROR: Could not process flow series.`**
     - *Cause:*   Error raised by the `build_flow_duration_data(self.)` (`SeasonalFlowProcessor()` in `RiverArchitect/.site_packages/riverpy/cFlows.py`) when it could not read the provided flow series data file.
     - *Remedy:*  Ensure that the format of the provided flow series workbook corresponds to the provided example data file (`00_Flows/InputFlowSeries/flow_series_example_data.xlsx`).
@@ -267,6 +268,13 @@ Error messages
  - **`ERROR: Could not process information from [...].`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not calculate the annually usable habitat area for condition or (set of) discharge(s).
     - *Remedy:*  Ensure that the variable (parameters) are properly defined according to [ProjectMaker Quick GUIde](ProjectMaker#pmquick) and that the [*SHArC*][6] module contains the required information.
+    
+
+ - **`ERROR: Could not read flow duration curve data.`**
+    - *Cause:*   Raised by `get_flow_data(self, ...)` of the `FlowAssessment()` class in `.site_packages/riverpy/cFlows.py` when the flow duration curve contains invalid data.
+    - *Remedy:*
+        + Used within `SHArC`: Ensure that a flow duration curve for all selected *Aquatic ambiances* and the select hydraulic *Condition* was generated. The flow duration curves are typically saved as `00_Flows/CONDITION/flow_duration_FILI.xlsx`, where `FILI` is a placeholder of the first two letters of the selected species and lifestage (*Aquatic ambiance*), respectively. For example for *Chinook Salmon - Juvenile*, `FILI` becomes `chju`, or for *All Aquatic - hydrologic year*, `FILI` becomes `alhy`.
+        + Ensure that the provided discharge series contains valid data formats as indicated in the example workbook (`00_Flows/InputFlowSeries/flow_series_example_data.xlsx`).
 
 		
  - **`ERROR: Could not read parameter type [...] from Fish.xlsx.`**
@@ -274,7 +282,7 @@ Error messages
     - *Remedy:*
         + Ensure that `.site_packages/templates/Fish.xlsx` is not opened in any other program.
         + Ensure that a habitat suitability curve is defined in `Fish.xlsx` for the considered hydraulic or cover parameter according to [SHArC Fish section](SHArC#hefish).
-        + Ensure that the lifestages defined in `.site_packages/templates/Fish.xlsx` are  part of the following dictionary: `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "h > x": 5, "u > x": 7}`. If lifestages were otherwise modified, either consider using one of the lifestages defined in the dictionary or modify the dictionary (`self.ls_col_add`) in the `Fish` class (`.site_packages/riverpy/cFish.py`).
+        + Ensure that the lifestages defined in `.site_packages/templates/Fish.xlsx` are  part of the following dictionary: `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. If lifestages were otherwise modified, either consider using one of the lifestages defined in the dictionary or modify the dictionary (`self.ls_col_add`) in the `Fish` class (`.site_packages/riverpy/cFish.py`).
 	
 
 - **`ERROR: Could not read source file.`**
@@ -328,8 +336,8 @@ Error messages
         + Visually verify the consistency of provided input Rasters.
 	
  - **`ERROR: Could not save WORKBOOK.`**
-    - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not save `SHArea_evaluation_unit.xlsx`.
-    - *Remedy:*  Ensure that the workbook exists, has valid contents, and is not opened by another program.
+    - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` or the `write_flow_duration2xlsx(self, ...)` function of the `SeasonalFlowProcessor()` class (`riverpy/cFlows.py`) raise this error message when they could not save the `WORKBOOK`.
+    - *Remedy:*  Ensure that the target workbook can be overwritten, has valid contents, and is not opened by another program. Trace back earlier warning and error messages.
 
 		
  - **`ERROR: Could not save SHArea-CHSI Raster.`**
@@ -352,14 +360,17 @@ Error messages
  - **`ERROR: Could not transfer SHArea data for [FISH].`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not retrieve SHArea data from the `/SHArC/SHArea/` module to  `SHArea_evaluation_UNIT.xlsx`.
     - *Remedy:*  Open `SHArea_evaluation_TEMPLATE_UNIT.xlsx` and verify the calculated values. Trace back potential error sources in the CHSI Rasters `/SHArC/` folder and other error messages.
+
+ - **`ERROR: Could not write flow data set.`**
+    - *Cause:*   Error raised by the `write_flow_duration2xlsx(self, ...)` function of the `SeasonalFlowProcessor()` class (`riverpy/cFlows.py`) when it could not write flow duration data set to `RiverArchitect/00_Flows/CONDITION/flow_duration_fil.xlsx`.
+    - *Remedy:*  Close all applications that may use `00_Flows/CONDITION/flow_duration_fil.xlsx` and trace back earlier warning and error messages.
 	
-	
- - **`ERROR: Could not write flow duration curve data.`**
-    - *Cause:*   Error raised by the `make_flow_duration(self, ...)` (`SeasonalFlowProcessor()` in `RiverArchitect/.site_packages/riverpy/cFlows.py`) when it could not write flow duration curve data to `RiverArchitect/00_Flows/CONDITION/flow_duration_fil.xlsx`.
+ - **`ERROR: Could not write flow duration curve data (...).`**
+    - *Cause:*   Error raised by the `make_flow_duration(self, ...)` or `make_condition_flow_duration(self, ...)` functions (`SeasonalFlowProcessor()` in `RiverArchitect/.site_packages/riverpy/cFlows.py`) when it could not write flow duration curve data to `RiverArchitect/00_Flows/CONDITION/flow_duration_fil.xlsx`.
     - *Remedy:*  Close all applications that may use `00_Flows/CONDITION/flow_duration_fil.xlsx`.
     
  - **`ERROR: Could not write value to CELL [...]`**
-    - *Cause:*   Error raised by the `save_close_wb(self, ...)` (`Write()` in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) or `write_data_cell(self, column, row, value)` (`MakeFishFlowTable` in `SHArC/cMakeTable.py`) when it cannot write a value to `RiverArchitect/SHArC/SHArea/`condition_fil.xlsx`.
+    - *Cause:*   Error raised by the `save_close_wb(self, ...)` (`Write()` in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) or `write_data_cell(self, column, row, value)` (`MakeTable` in `.site_packages/riverpy/cMakeTable.py`) when it cannot write a value to `RiverArchitect/SHArC/SHArea/`condition_fil.xlsx`.
     - *Remedy:*  Close all applications that may use `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx`. Detailed information on [*SHArC*][6] workbook outputs are available in the [HHSI input preparation](SHArC#hemakehsi) section.
 
 	
@@ -391,17 +402,21 @@ Error messages
 	        
 
  - **`ERROR: Failed to access [...].`**
-    - *Cause:*   Error raised by the `open_wb(self, ...)` function of the `Read()` (or the inheriting `Write()`)class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py`) when a workbook could not be opened.
-    - *Remedy:*  Ensure that the listed workbook is not opened in any other program and that the workbook is correctly installed according to the module descriptions.
+    - *Cause:*   Error raised by the `open_wb(self, ...)` function of the `Read()` (or the inheriting `Write()`)class in `RiverArchitect/.site_packages/riverpy/cInputOutput.py` or the `MakeFlowTable` class in `RiverArchitect/.site_packages/riverpy/cMakeTable.py`) when a workbook could not be opened.
+    - *Remedy:*
+        + Ensure that the listed workbook is not opened in any other program and that the workbook is correctly installed according to the module descriptions.
+        + Used within `SHArC`:
+        	+ Ensure that a flow duration curve for all selected *Aquatic Ambiances* and the select hydraulic *Condition* was generated. The flow duration curves are typically saved as `00_Flows/CONDITION/flow_duration_FILI.xlsx`, where `FILI` is a placeholder of the first two letters of the selected species and lifestage (*Aquatic Ambiance*), respectively. For example for *Chinook Salmon - Juvenile*, `FILI` becomes `chju`, or for *All Aquatic - hydrologic year*, `FILI` becomes `alhy`.
+        	+ Open `SHArC/SHArea/CONDITION_sharea_FILI.xlsx`, verify the data contents and make sure that the file is not opened in any other program.
 
 	
  - **`ERROR: Failed to access computation_extents.xlsx.`**
-    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
     - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
 	
  - **`ERROR: Failed to access / Failed to load [...]`**
-    - *Cause:*   (1) Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeFishFlowTable()` class in `SHArC/cMakeTable.py`) when the template workbook contains errors.\
+    - *Cause:*   (1) Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when the template workbook contains errors.\
                  (2) Error raised by the *GetStarted* module's `ConditionCreator` (*cConditionCreator.py*).
     - *Remedy:*
         + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)) and the completeness of `SHArC/.templates/Q_def_hab_template_si.xlsx` and `SHArC/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
@@ -420,7 +435,8 @@ Error messages
         + Review the input flow velocity and depth Rasters according to the [Conditions / Input Rasters section](Signposts#conditions).
 
 	
- - **`ERROR: Failed to create WORKBOOK.`**    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
+ - **`ERROR: Failed to create WORKBOOK.`**
+ 	- *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`) when the `template` it could not add new sheets in `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` or write to copies of `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx`.
     - *Remedy:*  Trace back earlier error messages, ensure that no other program locked `ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` and ensure that `ModifyTerrain/Output/Spreadsheets/volume_template.xlsx` was not deleted.
 
 	
@@ -430,7 +446,7 @@ Error messages
     
 
  - **`ERROR: Failed to load [...].`**
-    - *Cause:*   Raised by the `make_condition_xlsx(self, ...)` function of the `MakeFishFlowTable()` class in `SHArC/cMakeTable.py` when it could not copy a template workbook for creating fish-lifestage-specific flow tables (copy of `empty.xlsx`).
+    - *Cause:*   Raised by the `make_condition_xlsx(self, ...)` function of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py` when it could not copy a template workbook for creating fish-lifestage-specific flow tables (copy of `empty.xlsx`).
     - *Remedy:*  Ensure that all template files in `SHArC/.templates/` exist as provided with the installation files (in particular: `empty.xlsx`, `Q_def_hab_template_si.xlsx`, `Q_def_hab_template_us.xlsx`, and `flow_duration_template.xlsx`).
 
 	
@@ -440,7 +456,7 @@ Error messages
 
 	
  - **`ERROR: Failed to read maximum depth to water value for [...].`**
-    - *Cause:*   Error raised by the `lower_dem_for_plants* function of the `ModifyTerrain* class in `ModifyTerrain/cModifyTerrain.py`) when the threshold workbook (`LifespanDesign/.templates/thresh old_values.xlsx`) is not accessible or does not contain values for *Depth to groundwater (min) / max*  contains invalid data.
+    - *Cause:*   Error raised by the `lower_dem_for_plants* function of the `ModifyTerrain` class in `ModifyTerrain/cModifyTerrain.py`) when the threshold workbook (`LifespanDesign/.templates/thresh old_values.xlsx`) is not accessible or does not contain values for *Depth to groundwater (min) / max*  contains invalid data.
     - *Remedy:*  Ensure the correct setup of `LifespanDesign/.templates/threshold_values.xlsx` ([Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)). Note that *ModifyTerrain* starts reading depth to ground water values column by column, until it meets a non-numeric value.
 
 	
@@ -455,7 +471,7 @@ Error messages
 
 	
  - **`ERROR: Failed to set reach extents -- output is corrupted.`**
-    - *Cause:*   The automated terrain modification with grading and/or widen features in the `lower_dem_for_plants(self, feat_id, extents)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when the reach extents defined in `ModifyTerrain/.templates/computation _extents.xlsx` are not readable.
+    - *Cause:*   The automated terrain modification with grading and/or widen features in the `lower_dem_for_plants(self, feat_id, extents)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when the reach extents defined in `ModifyTerrain/.templates/computation_extents.xlsx` are not readable.
     - *Remedy:*  Follow the instructions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches) for correct reach definitions.
 
 
@@ -505,7 +521,7 @@ Error messages
 
 	
  - **`ERROR: Invalid cell assignment for discharge / Rasters.`**
-    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `MakeFishFlowTable()` class in `SHArC/cMakeTable.py`) when it cannot write discharge values to `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx`.
+    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when it cannot write discharge values to `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx`.
     - *Remedy:*  Ensure that the flow duration curve is well defined (see the [HHSI input preparation](SHArC#hemakehsi)) and that `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx` is not used by any other application.
     - 
 	
@@ -531,7 +547,7 @@ Error messages
 
 	
  - **`ERROR: Invalid file name or data.`**
-    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `MakeFishFlowTable()` or `Write()` class in `SHArC/cMakeTable.py`) or `RiverArchitect/.site_packages/riverpy/cInputOutput.py`), respectively, when it cannot save a workbook (typically `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx` or a copy of the [cost master workbook](https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker#pmcq)).
+    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `MakeTable()` or `Write()` class in `.site_packages/riverpy/cMakeTable.py`) or `RiverArchitect/.site_packages/riverpy/cInputOutput.py`), respectively, when it cannot save a workbook (typically `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx` or a copy of the [cost master workbook](https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker#pmcq)).
     - *Remedy:*
         + [*SHArC*][6]: Close all applications that may use `CONDITION_fil.xlsx` and ensure that its template exists. Detailed information on [*SHArC*][6] workbook outputs are available in the [HHSI input preparation](SHArC#hemakehsi).
         + [*ProjectMaker*][7]:  Close all applications that may use the cost master workbook (`REACH_stn_costs_VERSION.xlsx`) and ensure that it exists. Detailed information are available in [ProjectMaker Cost quantity section](ProjectMaker#pmcq).
@@ -648,8 +664,12 @@ Error messages
 
 	
  - **`ERROR: TEMPLATE sheet does not exist.`**
-    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeFishFlowTable()` class in `SHArC/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `SHArC/.templates/Q_def_hab_template_[...].xlsx`) are corrupted.
+    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `SHArC/.templates/Q_def_hab_template_[...].xlsx`) are corrupted.
     - *Remedy:* Ensure that `SHArC/.templates/Q_def_hab_template_[...].xlsx` contains the `summary` sheet and that `SHArC/.templates/empty.xlsx` is available; re-install the templates if necessary.
+    
+ - **`ERROR: The Raster name is not coherent with the name conventions. Name correction needed.`**
+    - *Cause:*   Error raised by the `MakeFlowTable` class (`riverpy/cMakeTable.py`) when a Raster was wrongly identified as being a flow depth Raster because of a violation of file name conventions.
+    - *Remedy:* Ensure that all file names in the `01_Conditions/CONDITION/` folder follow the [file name conventions](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#terms). If the *Condition* folder contains other files than flow depth and velocity *GeoTiff*s starting with the letter `h` or `u`, rename these files or remove them from the *Condition* folder.
     
  - **`ERROR: The selected folder does not contain any depth/velocity Raster containing the defined string.`**
     - *Cause:*   Error raised by the `ConditionCreator` class (`GetStarted/cConditionCreator.py`) when the defined folder does not contain any valid depth or velocity Raster.
@@ -658,7 +678,7 @@ Error messages
         + Manually / visually verify the selected folder and provided settings for creating the *Condition*.
 
  - **`ERROR: The source discharge file contains non-detectable formats (...).`**
-    - *Cause:* The date format provided in the hydraulic habitat suitability indey flow duration curve preparation file contains invalid date formats.
+    - *Cause:* The date format provided in the hydraulic habitat suitability index flow duration curve preparation file contains invalid date formats.
     - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/sschwindt/RiverArchitect/wiki/SHArC#input-hhsi). Use the provided example data file (`RiverArchitect/SHArC/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
 
  - **`ERROR: u/h/hyd--Raster analysis does not accept ras_*name* Raster.`**
@@ -735,12 +755,16 @@ Error messages
 		
 	  + Close *ArcPro*
 
-
 	
  - **`ExecuteERROR: (arcpy) [...].`**
     - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...`. The error is raised by `arcpy` applications of all modules; e.g., by the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` or when Raster calculations could not be performed. Missing Rasters, bad Raster assignments or bad Raster calculation expressions are possible reasons. The error can also occur when the `SpatialAnalyst` license is not available.
     - *Remedy:*  See `ExceptionERROR: (arcpy) [...]`
 
+ - **`Internal Error: ... .`**
+    - *Cause:*  Internal Error messages are raised when the code communicates erroneous data between class functions.
+    - *Remedy:* 
+        + If the code was modified, revise or revert changes.
+        + If Internal Errors occur that are not known issues as stated in other error messages, please provide us with feedback (use the [bug report template](https://github.com/sschwindt/RiverArchitect_development/blob/master/.github/ISSUE_TEMPLATE/bug_report.md) or send us an email: river.architect.program [at] gmail.com)
 
 - **`OSError: ....`**
     - *Cause:*   `arcpy` raises this error for various reasons; in particular, if code was modified or the code environment is not set up properly.
@@ -761,6 +785,10 @@ Warning messages
  - **`WARNING: .cache folder will be removed by package controls.`**
     - *Cause:*   Raised by `clear_cache(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not clear and remove the `.cache/` folder.
     - *Remedy:*  Ensure that no other software uses the temporary Rasters stored in `SHArC/.cache/`, and if necessary, delete the folder manually after quitting the module.
+    
+ - **`WARNING: ### is not a number.`**
+    - *Cause:*   Functions raise this warning message when a `float`-number type was expected, but another, non-convertible format was provided.
+    - *Remedy:*  Verify if the results are consistent. If problems occur, make sure that the provided input data contain numbers or valid `nan` formats (`NoData` for Rasters and empty cells for workbooks) only.
 
 
  - **`WARNING: Bad value ( ... ).`**
@@ -817,6 +845,10 @@ Warning messages
  - **`WARNING: Could not get minimum flow depth [...]. Setting h min [...]`**
     - *Cause:*   The `crop_input_Raster(self, ...)` function (`SHArC/cHSI.py`) prints this warning message when it could not read the minimum flow depth from `Fish.xlsx`. A default value of 0.1 (ft or m) is used to delineate relevant flow regions.
     - *Remedy:*  Make sure that the defined Fish species / lifestage is assigned a cover value and at least one flow depth value in `Fish.xlsx` according to the definitions in [CoverHSI](SHArC#hemakecovhsi).
+    
+ - **`WARNING: Could not identify maximum flow in flow duration curve.`**
+    - *Cause:*   The `get_flow_duration_data(self, ...)` function (`riverpy/cFlows.py`) prints this warning message when it could not identify a maximium flow for interpolating flow exceedance probabilities.
+    - *Remedy:*  Open `00_Flows/CONDITION/flow_duration_fili` and verify that the discharges in the first spreadsheet are correct.
 
  - **`WARNING:  Could not load /01_Conditions/CONDITION/back.tif - ...`**
     - *Cause:*   The `sect_extent()` function (`LifespanDesign/cLifespanDesignAnalysis.py`) prints this warning message when it could not load the `back.tif` Raster in the `CONDITION` folder. This warning message can only occur when the checkbox `Limit computation extent to background (back.tif) Raster` is activated.
