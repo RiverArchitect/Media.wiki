@@ -928,9 +928,15 @@ Warning messages
     - *Remedy:*  This warning message only occurs if the GUI application was changed or when the [*ModifyTerrain*][5] module is externally called with bad argument order. Review the argument order/assignments in the external call`var = mt.ModifyTerrain(condition=..., unit_system=..., ...)`.
 
 	
+ - **`WARNING: Non-numeric values in data.`**
+    - *Cause:*   Raised by the interpolation functions of the `Interpolator` class (`.site_packages/riverpy/cInterpolator.py`) when the x data points that should get an interpolated y-value are not numeric.
+    - *Remedy:*  Check the condition flow duration and / or time duration curve and remove any non-numeric value from the discharge columns.
+    
+
  - **`WARNING: Old logfile is locked [...].`**
     - *Cause:*   Raised by the `logging_start(logfile_name)` function (multiple classes) when the logfiles are locked by another process. The parenthesis `[...]` indicate the concerned run task.
     - *Remedy:*  Ensure that the logfiles of the concerned module are not opened in any other process/program.
+
 
  - **`WARNING: The provided path to Rasters for mapping is invalid. Using templates instead.`**
     - *Cause:*   Raised by the `Mapper()` class in `.site_packages/riverpy/cMapper.py` when it could not process the provided input Raster path.
