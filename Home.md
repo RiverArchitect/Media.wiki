@@ -15,35 +15,37 @@ Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchite
    - [Prepare input Rasters](Signposts#inputs)
    - [River **Reach** definitions](Signposts#introsetreaches)
 1. Modules
-   - Lifespan mapping with the [`LifespanDesign` module][3]
-     * [Parameter hypothesis](LifespanDesign-parameters)
-     * [River design and restoration **features**](River-design-features)
-     * [Input definition files](LifespanDesign-input-files)
-     * [Code extension and modification](LifespanDesign-code)
-   - Identification of best-performing design features with the [`MaxLifespan` module][4]
-     * [Quick GUIde](MaxLifespan#actgui)
-     * [Working principles](MaxLifespan#actprin)
-     * [Code extension and modification](MaxLifespan#actcode)
-   - Modify terrain and quantify terraforming with the [`ModifyTerrain` module][5]
-     * [Quick GUIde](ModifyTerrain#mtgui)
-     * [**Reach definitions**](ModifyTerrain#mtsetreaches)
-     * [Working principles](ModifyTerrain#mtprin)
-     * [Code extension and modification](ModifyTerrain#mtcode)
-   - Assess habitat with the [`HabitatEvaluation` module][6]
-     * [Quick GUIde](HabitatEvaluation#hegui)
-     * [Working principles](Habitat-working-principles#heprin)
-     * [Predefined **Fish** species](HabitatEvaluation#hefish)
-     * [Edit Fish template](Fish-modification#hecode)
-   - Make eco-morphological assessments of river conditions with the [`EcoMorphology` module][60]
-     * Implementation pending.
-   - Make shovel-ready project plans and tables with the [`ProjektMaker` module][7]
+   - Lifespans
+       * Map lifespan and design parameters with the [`LifespanDesign` module][3]
+         + [Parameter hypothesis](LifespanDesign-parameters)
+         + [River design and restoration **features**](River-design-features)
+         + [Input definition files](LifespanDesign-input-files)
+         + [Code extension and modification](LifespanDesign-code)
+       * Identification of best-performing design features with the [`MaxLifespan` module][4]
+         + [Quick GUIde](MaxLifespan#actgui)
+         + [Working principles](MaxLifespan#actprin)
+         + [Code extension and modification](MaxLifespan#actcode)
+   - Morphology
+       * Modify terrain and quantify terraforming with the [`ModifyTerrain` module][5]
+         + [Quick GUIde](ModifyTerrain#mtgui)
+         + [**Reach definitions**](ModifyTerrain#mtsetreaches)
+         + [Working principles](ModifyTerrain#mtprin)
+         + [Code extension and modification](ModifyTerrain#mtcode)
+   - Ecohydraulics
+       * Assess habitat with the [`SHArC` module][6]
+         + [Quick GUIde](HabitatEvaluation#hegui)
+         + [Working principles](Habitat-working-principles#heprin)
+         + [Predefined **Fish** species](HabitatEvaluation#hefish)
+         + [Edit Fish template](Fish-modification#hecode)
+       * Floodplain connectivity
+         + Implementation pending.
+       * Make eco-morphological assessments of river conditions with the [`EcoMorphology` module][60]
+         + Implementation pending.
+   - [`ProjektMaker`][7] generates cost-benefit plans and tables of river designs
      * [Quick GUIde](ProjectMaker#pmquick)
      * [**Cost** quantity assessment](ProjectMaker#pmcq)
      * [Ecological benefit assessment (Calculate **AUA**)](ProjectMaker#pmaua)
-   - [`Tools`][8] prepare input files
-     * [Morphological Unit raster preparation](Tools#make-morphological-unit-rasters)
-     * [Depth to Groundwater raster preparation](Tools#make-depth-to-groundwater-rasters)
-     * [Detrended DEM preparation](Tools#make-detrended-dem-rasters)
+   - [`Tools`][8] contain beta-version routines (under development)
 1. [FAQ][9]
 1. [Troubleshooting and Error message handling][10]
      * [How to troubleshoot](Troubleshooting#howto)
