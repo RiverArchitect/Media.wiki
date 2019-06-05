@@ -909,6 +909,13 @@ Warning messages
  - **`WARNING: Identification failed (FEAT).`**
     - *Cause:*   Raised by `identify_best_features(self)` in `MaxLifespan/cActionAssessment.py` when the analyzed feature cannot matched with the internal best lifespan Raster.
     - *Remedy:*  Features with very low lifespan may result in empty Rasters. Consider other terrain modifications or maintenance features to increase the features lifespans and start over planning the feature (set).
+    
+
+ - **`WARNING: Invalid curve data (Fish.xlsx): PAR= ... , HSI= ... .`**
+    - *Cause:*   Raised by `HHSI().nested_con_raster_calc(self, ...)` in `SHArC/cHSI.py` when the *HSI* curve data provided  in `.site_packages/templates/Fish.xlsx` are non-numeric or otherwise invalid.
+    - *Remedy:* 
+        + Ensure that *Aquatic Ambiances* in `Fish.xlsx` are correctly defined according to the [definitions](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#hefish).
+        + Ensure that the curve data in `Fish.xlsx` are suitable numeric values for linear interpolation.
 
 	
  - **`WARNING: Invalid feature names for column headers.`**
