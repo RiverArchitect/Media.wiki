@@ -1,4 +1,4 @@
-Habitat Evaluation
+Seasonal Habitat Area Calculator (SHArC)
 ==================
 
 - [Introduction to Habitat Suitability evaluation](#introduction-to-habitat-suitability-evaluation)
