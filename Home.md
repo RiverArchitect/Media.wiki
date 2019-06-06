@@ -37,7 +37,7 @@ Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchite
          + [Working principles](Habitat-working-principles#heprin)
          + [Predefined **Fish** species](HabitatEvaluation#hefish)
          + [Edit Fish template](Fish-modification#hecode)
-       * Floodplain connectivity
+       * Floodplain [[Connectivity]]
          + Implementation pending.
        * Make eco-morphological assessments of river conditions with the [`EcoMorphology` module][60]
          + Implementation pending.
