@@ -9,8 +9,9 @@
 
 </p></details>
 
-<details><summary>Get Started and [[Signposts]]</summary><p>
+<details><summary>Get Started</summary><p>
 
+   - [[Signposts]]
    - [Get Started (create **Conditions**)](Signposts#getstarted)
    - [Manage *Conditions* and folders](Signposts#conditions)
    - [Geofile name conventions](Signposts#terms)
@@ -28,46 +29,45 @@
 
 </p></details>
 
-<details><summary>[[EcoMorphology]]</summary><p>
 
-   - [Quick GUIde](EcoMorphology#gui)
-   - [Input definition files](EcoMorphology#input)
+<details><summary>Lifespans</summary><p>
 
-</p></details>
-
-<details><summary>[[LifespanDesign]]</summary><p>
-
-   - [Quick GUIde](LifespanDesign#lfgui)
-   - [Parameter hypothesis](LifespanDesign-parameters)
-   - [River design and restoration **features**](River-design-features)
-   - [Input definition files](LifespanDesign-input-files)
-   - [Code extension and modification](LifespanDesign-code)
-
-</p></details>
-
-<details><summary>[[MaxLifespan]]</summary><p>
-
-   - [Quick GUIde](MaxLifespan#actgui)
-   - [Working principles](MaxLifespan#actprin)
-   - [Code extension and modification](MaxLifespan#actcode)
+   - [[LifespanDesign]]
+       + [Quick GUIde](LifespanDesign#lfgui)
+       + [Parameter hypothesis](LifespanDesign-parameters)
+       + [River design and restoration **features**](River-design-features)
+       + [Input definition files](LifespanDesign-input-files)
+       + [Code extension and modification](LifespanDesign-code)
+   - [[MaxLifespan]]
+       + [Quick GUIde](MaxLifespan#actgui)
+       + [Working principles](MaxLifespan#actprin)
+       + [Code extension and modification](MaxLifespan#actcode)
 
 </p></details>
 
-<details><summary>[[ModifyTerrain]]</summary><p>
 
-   - [Quick GUIde](ModifyTerrain#mtgui)
-   - [**Reach definitions**](ModifyTerrain#mtsetreaches)
-   - [Working principles](ModifyTerrain#mtprin)
-   - [Code extension and modification](ModifyTerrain#mtcode)
+<details><summary>Morphology</summary><p>
+
+   - [[ModifyTerrain]]
+       + [Quick GUIde](ModifyTerrain#mtgui)
+       + [**Reach definitions**](ModifyTerrain#mtsetreaches)
+       + [Working principles](ModifyTerrain#mtprin)
+       + [Code extension and modification](ModifyTerrain#mtcode)
+   - [[EcoMorphology]]
+       + [Quick GUIde](EcoMorphology#gui)
+       + [Input definition files](EcoMorphology#input)
 
 </p></details>
 
-<details><summary>[[HabitatEvaluation]]</summary><p>
 
-   - [Quick GUIde](HabitatEvaluation#hegui)
-   - [Working principles](Habitat-working-principles#heprin)
-   - [Predefined **Fish** species](HabitatEvaluation#hefish)
-   - [Edit Fish template](Fish-modification#hecode)
+<details><summary>Ecohydraulics</summary><p>
+
+   - [Seasonal Habitat Area Calculator (SHArC)][6]
+       + [Quick GUIde](SHArC#hegui)
+       + [Working principles](Habitat-working-principles#heprin)
+       + [Predefined **Fish** species](SHArC#hefish)
+       + [Edit Fish template](Fish-modification#hecode)
+   - [Floodplain Connectivity][61]
 
 </p></details>
 
@@ -82,10 +82,7 @@
 
 <details><summary>[[Tools]]</summary><p>
 
-   - [Morphological Unit raster preparation](Tools#make-morphological-unit-rasters)
-   - [Depth to Groundwater raster preparation](Tools#make-depth-to-groundwater-rasters)
-   - [Detrended DEM preparation](Tools#make-detrended-dem-rasters)
-
+   - [Scripts](Tools#scripts)
 </p></details>
 
 <details><summary>[[FAQ]]</summary><p>
@@ -105,9 +102,9 @@
 
   - [Conditions](Signposts#conditions)
   - [Features](River-design-features)
-  - [Fish](HabitatEvaluation#hefish)
-  - [**c**ombined **H**abitat **S**uitability **I**ndey (*cHSI*)](HabitatEvaluation#hecombine)
-  - [**A**nnually **U**sable habitat **A**rea (AUA)](HabitatEvaluation#herunaua)
+  - [Aquatic Ambiance and Fish](SHArC#hefish)
+  - [**c**ombined **H**abitat **S**uitability **I**ndey (*cHSI*)](SHArC#hecombine)
+  - [**S**easonal **H**abitat **Area** (SHArea)](SHArC#herunaua)
 
 </p></details>
 
@@ -117,3 +114,4 @@
   - [Acknowledgment and funding](Acknowledgment)
 
 </p></details>
+
