@@ -62,12 +62,12 @@
 
 <details><summary>Ecohydraulics</summary><p>
 
-   - [Seasonal Habitat Area Calculator (SHArC)][6]
+   - Seasonal Habitat Area Calculator [[SHArC]]
        + [Quick GUIde](SHArC#hegui)
        + [Working principles](Habitat-working-principles#heprin)
        + [Predefined **Fish** species](SHArC#hefish)
        + [Edit Fish template](Fish-modification#hecode)
-   - [Floodplain Connectivity][61]
+   - Floodplain [[Connectivity]]
 
 </p></details>
 
@@ -76,13 +76,14 @@
 
    - [Quick GUIde](ProjectMaker#pmquick)
    - [**Cost** quantity assessment](ProjectMaker#pmcq)
-   - [Ecological benefit assessment (Calculate **AUA**)](ProjectMaker#pmaua)
+   - [Ecological benefit assessment (Calculate **SHArea**)](ProjectMaker#pmaua)
 
 </p></details>
 
 <details><summary>[[Tools]]</summary><p>
 
    - [Scripts](Tools#scripts)
+
 </p></details>
 
 <details><summary>[[FAQ]]</summary><p>
