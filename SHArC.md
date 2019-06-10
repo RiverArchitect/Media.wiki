@@ -74,7 +74,7 @@ All definitions made in this workbook need to respect the default workbook struc
 
 - Cover (vegetative) in row 84 to 85. `Rad.` defines the radius around single `Plants` or `Wood` placements, where habitat improves by an HSI value.
 
-- Fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The lifestage names are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. *Note that this dictionary defines the relative column numbers that is added to the column where a fish name is defined.*
+- Fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The lifestage names are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. Note that this dictionary defines the relative column numbers that are added to the column where the fish name is defined (e.g., for name=*Chinook Salmon*, the start column is "C" and the *spawning*-column is "C+1"="D", while the "fry"-column is "C+3"="F" and so on).
 
 The `Season start` and `Season end` dates are important in the flow duration generation for *HHSI* curves. For the consideration of entire hydrological years (or [water years](https://en.wikipedia.org/wiki/Water_year)), define `Season start` as `1-Oct` and `Season end` as `30-Sep` (in the United States and Switzerland, in Germany from `1-Nov` to `31-Oct` according to the definition of an *Abflussjahr* in the [DIN 4049](https://www.din.de/en/getting-involved/standards-committees/naw/standards/wdc-beuth:din21:1987523)). Hydrological / water years are defined based on the assumption that water resources are smallest in fall. Fish seasons are relevant for habitat assessment because fish grows and a lifestage (e.g., juvenile) may not be relevant for the entire year (that means: possibly not use the entire year).
 
@@ -171,6 +171,7 @@ Launch the *SHArea* calculation by clicking on `Run Seasonal Habitat Area Calucl
 ## Q - Area Analysis<a name="heqa"></a>
 The time evolution or (interpolated) habitat area associated with a discharge provide insights in the ecological efficiency of a habitat enhancement measures. The *SHArC* module can generate interpolated discharge-usable habitat area curves even for discharges that were not numerically modeled with a 2D hydrodynamic simulation. A click on the `Discharge - Aquatic Ambiance Area Curve` or `Time series - Aquatic Ambiance Area` button generates habitat area graphs as a function of all discharges of a flow duration curve or a discharge time series, respectively.\
 For flow duration curves, by default, *SHArC* uses the discharge duration workbook `flow_duration_FILI.xlsx` associated with the habitat *CONDITION* in `RiverArchitect/00_Flows/CONDITION/`. This behavior can be changed by checking the *Use other flow duration curve* box. The resulting *Discharge - Aquatic Ambiance Area Curve* will be produced in `SHArC/SHArea/CONDITION_QvsA_FILI_stats.xlsx` that contains the following diagram:
+
 ![hefish](https://github.com/sschwindt/RiverArchitect/raw/master/images/RA_QvsA_stats.png)
 
 The flow time series calculation will ask for a workbook with mean daily discharges, similar to the [Get Started][2] module. The time series workbook must be organized as follows:
@@ -183,7 +184,9 @@ The flow time series calculation will ask for a workbook with mean daily dischar
 	+ row `1` is the header (i.e., `B1 = "Mean daily"`), 
 	+ row `2` indicates the date units (i.e., `B2 = "(CFS)"` or `B2 = "(CMS)"), and 
 	+ mean daily flows must be entered from row `3` onward (i.e., dates in the format `B3 = 59.3` or `B4 = 79`).
+
 The resulting *Time series - Aquatic Ambiance Area* will be produced in `SHArC/SHArea/CONDITION_QvsA_FILI_time.xlsx` that contains the following diagram:
+
 ![hefish](https://github.com/sschwindt/RiverArchitect/raw/master/images/RA_QvsA_time.png)
 
 
