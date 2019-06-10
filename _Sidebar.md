@@ -20,15 +20,6 @@
 
 </p></details>
 
-<details><summary>[[Mapping]]</summary><p>
-
-   - [Layouts](Mapping#lyts)
-   - [Modify symbology](Mapping#symbology)
-   - [Extents](Mapping#extent)
-   - [Code information](Mapping#code)
-
-</p></details>
-
 
 <details><summary>Lifespans</summary><p>
 
@@ -80,6 +71,17 @@
 
 </p></details>
 
+
+<details><summary>[[Mapping]]</summary><p>
+
+   - [Layouts](Mapping#lyts)
+   - [Modify symbology](Mapping#symbology)
+   - [Extents](Mapping#extent)
+   - [Code information](Mapping#code)
+
+</p></details>
+
+
 <details><summary>[[Tools]]</summary><p>
 
    - [Scripts](Tools#scripts)
@@ -104,7 +106,7 @@
   - [Conditions](Signposts#conditions)
   - [Features](River-design-features)
   - [Aquatic Ambiance and Fish](SHArC#hefish)
-  - [**c**ombined **H**abitat **S**uitability **I**ndey (*cHSI*)](SHArC#hecombine)
+  - [**c**ombined **H**abitat **S**uitability **I**ndex (*cHSI*)](SHArC#hecombine)
   - [**S**easonal **H**abitat **Area** (SHArea)](SHArC#herunaua)
 
 </p></details>
