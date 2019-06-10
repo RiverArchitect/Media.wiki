@@ -1,7 +1,14 @@
 Error messages and Troubleshooting
 ==================================
 
-# How to use this Wiki<a name="howto"></a>
+# Known issues<a name="issues"></a>
+We do our very best to program *River Architect* as robust and flexible as possible. *River Architect*'s stepwise development nevertheless led to a few restrictions in its freedom of use, which are caused by a couple of hard-code sequences. The following limitations because of hard-coding are known and will be fixed in future versions:
+
+ - [Get Started][2]: The Morphological Unit delineation is hard-coded in the `MU` class (`RiverArchitect/.site_packages/riverpy/cMorphUnity.py`) function def calculate_mu_baseflow(...)`. The defined values refer to [Wyrick and Pasternack 2014](https://www.sciencedirect.com/science/article/pii/S0169555X14000099) and are in US customary units.
+
+ - [[SHArC]]: Aquatic ambiances / fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The [lifestage names](SHArC#hefish) are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. *Note that this dictionary defines the relative column numbers that is added to the column where a fish name is defined.*
+
+# How to trace Error and Warning messages<a name="howto"></a>
 If *River Architect* encounters problems, the code writes *WARNING* and *ERROR* messages to the *Python* command line and to the same logfile where all other computation progress information is logged. The *WARNING* and *ERROR* messages provide information on the error cause and this Wiki contains all possible *WARNING* and *ERROR* messages of *River Architect*.
 
 Thus, for troubleshooting, press the `CTRL` + `F` key, enter (part of) the *WARNING* or *ERROR* message that occurred, and press enter. *Causes* and *Remedies* are provided for every *WARNING* and *ERROR* message. Do not include specific parameters, file names, or expressions in parentheses or brackets.
@@ -965,3 +972,4 @@ Warning messages
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
 [10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
 [sourcecode]: https://github.com/sschwindt/RiverArchitect_development/archive/master.zip
+[wyrick14]: https://www.sciencedirect.com/science/article/pii/S0169555X14000099
