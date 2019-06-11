@@ -19,7 +19,6 @@
     + [Side cavities](#sidecav)
     + [Side channels / anabranches](#sidechnl)
   * [Instructions for defining new and modifying existing features](#modfeat)
-- [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](LifespanDesign-code)
 
 ***
