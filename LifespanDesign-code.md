@@ -2,13 +2,12 @@
 [Feature lifespan and design assessment module][3]
 ======================================
 
-- [Quick GUIde to lifespan and design maps][3]
+- [Quick GUIde to lifespan and design mapping][3]
 - [Parameter hypotheses](LifespanDesign-parameters)
 - [River design and restoration features](River-design-features)
-- [Input definition files](LifespanDesign-input-files)
 - **Code extension and modification**
   * [Conventions](#conventions)
-  * [Order of analysis and temp (.cache) raster names](#order)
+  * [Order of analysis and temp (.cache) Raster names](#order)
   * [Add parameters](#addpar)
   * [Add analysis](#addana)
   * [Extend features](#addfeat)
@@ -21,50 +20,50 @@ The code can be extended with new parameters (e.g., direct shear stress output f
 
 ## Conventions
 
-The rasters creation results from and functions that are stored in `cLifespanDesignAnalysis.py`. functions create rasters with lifespan data (0 to 20 years in the sample case) and functions create rasters with design parameters such as the required stables grain size of angular boulders (rocks).\
+The Rasters creation results from and functions that are stored in `cLifespanDesignAnalysis.py`. functions create Rasters with lifespan data (0 to 20 years in the sample case) and functions create Rasters with design parameters such as the required stables grain size of angular boulders (rocks).\
 Class names start with an upper case letter and do not contain any special characters, also excluding dash or underscore signs. Instantiations of classes are all lower case letters. Features, Parameters and Analysis classes are stored in separate files called `cFeatureLifespan.py`, `cParameters.py` and `cLifespanDesignAnalysis.py`, respectively. In addition, Feature classes may inherit subfeature classes from files names `cSubfeature.py`, for example `cPlants.py`.\
 Function names consist of lower case letters only and the underscore sign "\_" separates words.\
-All class names, variable names and function names are in alphabetic order (a = up, z = down), except the s, which determine the [parameter run hierarchy](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-parameters#parameter-hypotheses).
+All class names, variable names and function names are in alphabetic order (a = up, z = down), except the s, which determine the [parameter run hierarchy](LifespanDesign-parameters#parameter-hypotheses).
 
-## Order of analysis and temp (.cache) raster names<a name="order"></a>
+## Order of analysis and temp (.cache) Raster names<a name="order"></a>
 
-The best position of restoration features and their lifespans depend on multiple parameters in most cases. The output rasters (lifespan maps) are computed in by batch-processing every parameter (i.e., one parameter map is processed after another). This batch processing strictly follows the below-listed hierarchy:
+The best position of restoration features and their lifespans depend on multiple parameters in most cases. The output Rasters (lifespan maps) are computed in by batch-processing every parameter (i.e., one parameter map is processed after another). This batch processing strictly follows the below-listed hierarchy:
 
-1.  Flow depth rasters (dimensional) starting with the lowest discharge to the highest discharge\
-    Internal raster name: `ras_hXXXk`
+1.  Flow depth Rasters (dimensional) starting with the lowest discharge to the highest discharge\
+    Internal Raster name: `ras_hQQQQQQ`
 
-2.  Flow velocity rasters (dimensional) starting with the lowest discharge to the highest discharge\
-    Internal raster name: `ras_uXXXk`
+2.  Flow velocity Rasters (dimensional) starting with the lowest discharge to the highest discharge\
+    Internal Raster name: `ras_uQQQQQQ`
 
-3.  Hydraulic rasters (dimensionless)\
-    Internal raster name: `ras_taux` (dimensionless bed shear stress) or `ras_Fr` (Froude number); if needed: the hierarchy among the dimensionless hydraulic numbers is not important
+3.  Hydraulic Rasters (dimensionless)\
+    Internal Raster name: `ras_taux` (dimensionless bed shear stress) or `ras_Fr` (Froude number); if needed: the hierarchy among the dimensionless hydraulic numbers is not important
 
-4.  Mobile bed, fine sediment and stable grain size raster analysis\
-    Internal raster name: `ras_Dcr` (mobile or stable grain size)
+4.  Mobile bed, fine sediment and stable grain size Raster analysis\
+    Internal Raster name: `ras_Dcr` (mobile or stable grain size)
 
-5.  Topographic change rasters\
-    Internal raster names: `ras_fill` (fill raster only), `ras_scour` (scour only) or `ras_tcd` (combined fill and scour)
+5.  Topographic change Rasters\
+    Internal Raster names: `ras_fill` (fill Raster only), `ras_scour` (scour only) or `ras_tcd` (combined fill and scour)
 
-6.  Detrended DEM raster analysis\
-    Internal raster name: `ras_det` (relevant, e.g., for berm setback)
+6.  Detrended DEM Raster analysis\
+    Internal Raster name: `ras_det` (relevant, e.g., for berm setback)
 
-7.  Morphological Unit rasters\
-    Internal raster name: `ras_mu`
+7.  Morphological Unit Rasters\
+    Internal Raster name: `ras_mu`
 
 8.  Side channel delineation\
-    Internal raster name: `ras_sch`
+    Internal Raster name: `ras_sch`
 
 9.  Depth to water table\
-    Internal raster name: `ras_d2w` (relevant, e.g., for plantings and terrain grading)
+    Internal Raster name: `ras_d2w` (relevant, e.g., for plantings and terrain grading)
 
 The dimensional hydraulic maps need to be invoked before any other analysis is performed because the *u* and *h* maps are the only ones that entirely cover the area of interest, without "`noData`" pixels.\
-Every `feature` has a `feature.parameter_list` attribute containing a list of parameters that determine the feature lifespan and applicability space. The parameters are ordered in the `feature.parameter_list` according to the hierarchy. Once the last element of `feature.parameter_list` is processed and stored in the cache folder, the code exits the loop and copies the last `ras_parameter` to the `Output/Rasters/condition/` folder. This copy is renamed `lf_shortname`, where the usage of [shortnames](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#introduction-and-feature-groups) is necessary because `arcpy` cannot save or copy raster with names exceeding 13 characters when GRID rasters are used (even though the primary raster type if *GeoTIFF*).
+Every `feature` has a `feature.parameter_list` attribute containing a list of parameters that determine the feature lifespan and applicability space. The parameters are ordered in the `feature.parameter_list` according to the hierarchy. Once the last element of `feature.parameter_list` is processed and stored in the cache folder, the code exits the loop and copies the last `ras_parameter` to the `Output/Rasters/condition/` folder. This copy is renamed `lf_shortname`, where the usage of [shortnames](River-design-features#introduction-and-feature-groups) is necessary because `arcpy` cannot save or copy Raster with names exceeding 13 characters when GRID Rasters are used (even though the primary Raster type if *GeoTIFF*).
 
 ## Add parameters<a name="addpar"></a>
 
-The currently implemented parameters are listed in the [parameters section](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-parameters). New parameters may require new input rasters in addition to the [default rasters](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#input-file-preparation). The rasters need to be saved in the folder `01_Conditions/CONDITION/` using the *GeoTIFF* (or *Esri GRID*) format. Other raster formats will result in errors when the code attempts to save the final rasters. The template for creating a new parameter class is shown in the box. Use the following workflow to implement a new parameter in the code:
+The currently implemented parameters are listed in the [parameters section](LifespanDesign-parameters). New parameters may require new input Rasters in addition to the [default Rasters](Signposts#inpfile). The Rasters need to be saved in the folder `01_Conditions/CONDITION/` using the *GeoTIFF* (or *Esri GRID*) format. Other Raster formats will result in errors when the code attempts to save the final Rasters. The template for creating a new parameter class is shown in the box. Use the following workflow to implement a new parameter in the code:
 
-1.  Create *GeoTIFF* parameter rasters in the folder `01_Conditions/condition/`.
+1.  Create *GeoTIFF* parameter Rasters in the folder `01_Conditions/CONDITION/`.
 
 2.  Add a new parameter class in the file `cParameters.py` (see below explanations).
 
@@ -93,14 +92,14 @@ class PARAMETERNAME():
 ## Add analysis<a name="addana"></a>
 
 The analysis routines are differentiated between and -functions, which are contained in the file `cLifespanDesignAnalysis.py`.\
-`analyse_`-functions return rasters containing estimated survival times (in years) or on/off values (1/0). An `analyse_`-function will always try to find existing rasters produced from previous analysis functions according to the
-[analysis hierarchy](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-parameters), unless a dimensional hydraulic analysis (`u`, `h` or their combination) is performed. For this reason, `analyse_`-functions use the `verify_raster_info`-function to look up for previous analyses that are stored in `raster_dict_lf`. At the end of an `analyse_`-function,  `raster_dict_lf` is updated using `raster_dict_lf.update("ras_current")`. This serial raster analysis produces lifespan rasters, which can be regardlessly converted to design rasters by the `save_manager`-function when the feature properties are set to `self.ds = True` while `self.lf = False` (read more about [adding features](#addfeat)).\
-`design_`-functions produce rasters containing specific parameter values, such as the critical grain size in inches. A `design_`-function will update the `raster_dict_ds`-dictionary which is passed to the `save_manager`-function when the feature variable `self.ds = True`.\
-The major difference between the `raster_dict_lf` and `raster_dict_ds`-dictionaries is that the `save_manager()` saves only the last hierarchy-based entry of to produced lifespan rasters but all entries of `raster_dict_ds` to produced design rasters. The combination of multiple parameters into one design raster can be achieved anyway by setting `self.ds = True` while `self.lf = False` (see [add features](#addfeat) section). The latter settings convert lifespan rasters to design
-rasters.\
+`analyse_`-functions return Rasters containing estimated survival times (in years) or on/off values (1/0). An `analyse_`-function will always try to find existing Rasters produced from previous analysis functions according to the
+[analysis hierarchy](LifespanDesign-parameters), unless a dimensional hydraulic analysis (`u`, `h` or their combination) is performed. For this reason, `analyse_`-functions use the `verify_raster_info`-function to look up for previous analyses that are stored in `raster_dict_lf`. At the end of an `analyse_`-function,  `raster_dict_lf` is updated using `raster_dict_lf.update("ras_current")`. This serial Raster analysis produces lifespan Rasters, which can be regardlessly converted to design Rasters by the `save_manager`-function when the feature properties are set to `self.ds = True` while `self.lf = False` (read more about [adding features](#addfeat)).\
+`design_`-functions produce Rasters containing specific parameter values, such as the critical grain size in inches. A `design_`-function will update the `raster_dict_ds`-dictionary which is passed to the `save_manager`-function when the feature variable `self.ds = True`.\
+The major difference between the `raster_dict_lf` and `raster_dict_ds`-dictionaries is that the `save_manager()` saves only the last hierarchy-based entry of to produced lifespan Rasters but all entries of `raster_dict_ds` to produced design Rasters. The combination of multiple parameters into one design Raster can be achieved anyway by setting `self.ds = True` while `self.lf = False` (see [add features](#addfeat) section). The latter settings convert lifespan Rasters to design
+Rasters.\
 Use the following workflow to implement a new parameter in the code:
 
-1.  Ensure that all required parameters are available (see the [parameter list](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-parameters) and [Add parameters section](#addpar)).
+1.  Ensure that all required parameters are available (see the [parameter list](LifespanDesign-parameters) and [Add parameters section](#addpar)).
 
 2.  Create an identifier string of 2 to 3 characters; the following explanations refer to a dummy identifier named `NEW` (replace with lowercase letters).
 
@@ -206,7 +205,7 @@ The template for a new -function in the file `cLifespanDesignAnalysis.py` is as 
 
 The currently implemented features are listed in the [Features](River-design-features) page. New features can be implemented in the `cFeatureLifespan.py` file using the following workflow:
 
-1.  Ensure that all required parameters are available (see the [parameter list](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-parameters) and [Add parameters section](#addpar)).
+1.  Ensure that all required parameters are available (see the [parameter list](LifespanDesign-parameters) and [Add parameters section](#addpar)).
 
 2.  Ensure that all required analysis and / or design functions are available (see [Add analyses](#addana)).
 
@@ -228,7 +227,7 @@ The currently implemented features are listed in the [Features](River-design-fea
 
     -   A feature may have subfeatures (as for example `class Plantings`). In this case, replace `and not(sub_feature)` with `and sub_feature` and set `self.sub = True`.
 
-    Add a new class to `cFeatureLifespan.py` according to the example below, considering the required hierarchically ordered `self.parameter_list`, `self.threshold_` and lifespan `(self.lf=True/False)` / design `(self.ds=True/False)` raster analysis properties.
+    Add a new class to `cFeatureLifespan.py` according to the example below, considering the required hierarchically ordered `self.parameter_list`, `self.threshold_` and lifespan `(self.lf=True/False)` / design `(self.ds=True/False)` Raster analysis properties.
 
 5.  Add new column in `LifespanDesign/.templates/threshold_values.xlsx` and add the feature name as well as relevant threshold values.
 
@@ -267,7 +266,7 @@ class Newfeature():
       pass
 ```  
 
-Valid `ID_i` strings are either string of: `"mu bad", "mu good", "mu method","D", "d2w low", "d2w up", "det low", "det up", "fill", "Fr", "freq", "h", "inverse_tcd ", "scour", "sf", "taux", "u"`. The `get_thresh_value("ID_i")` -function is a routine of the `ThresholdDirector` class which is stored in `LifespanDesign/cThresholdDirector.py`. Modifications of the `ThresholdDirector` class are deprecated and threshold values should be modified in the spreadsheet [`LifespanDesign/.templates/thresholdvalues.xlsx`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign#modthresh).
+Valid `ID_i` strings are either string of: `"mu bad", "mu good", "mu method","D", "d2w low", "d2w up", "det low", "det up", "fill", "Fr", "freq", "h", "inverse_tcd ", "scour", "sf", "taux", "u"`. The `get_thresh_value("ID_i")` -function is a routine of the `ThresholdDirector` class which is stored in `LifespanDesign/cThresholdDirector.py`. Modifications of the `ThresholdDirector` class are deprecated and threshold values should be modified in the spreadsheet [`LifespanDesign/.templates/threshold_values.xlsx`](LifespanDesign#modthresh).
 
  
 If the new feature has subfeatures, the following template applies:
@@ -320,7 +319,7 @@ class NewSubFeature_i():
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
