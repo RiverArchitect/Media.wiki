@@ -12,7 +12,6 @@ Feature lifespan and design assessment
   * [Output](#output)
 - [Parameter hypotheses](LifespanDesign-parameters)
 - [River design and restoration features](River-design-features)
-- [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](LifespaDesign-code)
 
 ***
@@ -46,7 +45,7 @@ To begin with lifespan/design mapping, click on the drop-down menu "Add Features
 ## Input: Condition and preparation of Rasters<a name="inpras"></a>
 The names of input Raster files are defined in a proper file format (*.inp*), which can be changed directly from the GUI button "Modify Raster input". The *.inp* files indicates after the `#` if it requires a single Raster name only (`STRING`) or a list of Rasters (min. two Rasters, `LIST`). _The extension **.tif** is not required for in the Raster names._\
 The maximum number of hydraulic Rasters is unlimited. The lifespans related to the hydraulic Rasters are also defined in the [separate *.inp* file](Signposts#inpfile). The [Get Started](Signposts#inpfile) module provides routines for setting up input files that must be stored as `RiverArchitect/01_Conditions/CONDITION/input_definitions.inp` for every *Condition*.\
-Modifications of [map extents](LifespanDesign-input-files#inpmaps) can be made by clicking on the "Modify map extent" button or (un-)check the `Limit computation extent to background (back.tif) Raster` box.
+Modifications of [map extents](Signposts#inpmaps) can be made by clicking on the "Modify map extent" button or (un-)check the `Limit computation extent to background (back.tif) Raster` box.
 
 
 ## Input: Modify threshold values<a name="modthresh"></a>
@@ -77,7 +76,7 @@ The "Run" drop-down menu provides the following functions:
 
 -   `Map Maker` prepares project maps and *PDF* assemblies in the directory `RiverArchitect/02_Maps/CONDITION/`;\
 	Before running `Map Maker`, ensure that the correct background image (`01_Conditions/CONDITION/back.tif`) is linked in the project template file `RiverArchitect/02_Maps/templates/river_template.aprx`.\
-	 	The mapping extents can be modified using the [`mapping.inp` input file](LifespanDesign-input-files#mapping) and the [[Mapping]] Wiki explains how the symbology, layouts and other extent settings may be modified.
+	 	The mapping extents can be modified using the [`mapping.inp` input file](Signposts#inpmap) and the [[Mapping]] Wiki explains how the symbology, layouts and other extent settings may be modified.
 
 Either "Run" option causes a run confirmation window popping up and clicking "OK" calls the analysis, which will run in the background Python window and it freezes the GUI windows. Running the `Raster Maker` may take 0.1 to 10 hours, depending on the input Raster size, feature set and habitat matching options.\
 After the analysis, the GUI unfreezes and a new button invites to read the logfiles with run information, as well as error and warning messages that may have occurred during the analysis.\
@@ -174,7 +173,7 @@ The output Rasters are either of the types lifespan (`lf_shortname`) or design (
 
 ### Mapping<a name="outmaps"></a>
 
-The module produces an *ArcPro* project file (`.aprx`) and `.pdf`s in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. The map extents can be modified in the [`mapping.inp` input file](LifespanDesign-input-files). For map modifications, read the [above](#lfrungui) descriptions or the [[Mapping]] Wiki.
+The module produces an *ArcPro* project file (`.aprx`) and `.pdf`s in `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. The map extents can be modified in the [`mapping.inp` input file](Signposts#inpmaps). For map modifications, read the [above](#lfrungui) descriptions or the [[Mapping]] Wiki.
 
 
 ### Interpretation
