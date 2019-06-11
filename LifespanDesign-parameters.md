@@ -6,7 +6,6 @@ Feature lifespan and design assessment
 - [Quick GUIde to lifespan and design maps][3]
 - **Parameter hypotheses**
 - [River design and restoration features](River-design-features)
-- [Input definition files](LifespanDesign-input-files)
 - [Code extension and modification](LifespanDesign-code)
 
 ***
