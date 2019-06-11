@@ -8,7 +8,7 @@
 
 ***
 
-# Install and Get Started<a name="started"></a>
+# Install and Launch<a name="started"></a>
 
 *River Architect* applies on *ArcPro*'s `arcpy` package and needs to be executed with *ArcPro*s conda environment (`C:\Program Files\ArcGIS\Pro\bin\Python\scripts\propy.bat`). The [requirements](#req) section provides more details and installation hints for external packages.\
 *River Architect* is designed as an external application rather than a python package, but its modules can be imported as packages for external use (see the *Alternative Run* sections in the module Wikis).\
