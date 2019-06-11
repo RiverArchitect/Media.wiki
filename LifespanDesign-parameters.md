@@ -31,7 +31,7 @@ the [Signposts][2]).
 
 -   `mu` are the morphological units (strings; see also [Wyrick and Pasternack 2014][wyrick14])
 
--   `Se` is the energy slope (dimensionless hydraulic variable; cf. [angular boulders](#rocks) and [side channels](River-design-features))
+-   `Se` is the energy slope (dimensionless hydraulic variable; cf. [angular boulders](#rocks) and [side channels](River-design-features) sections)
 
 -   `scour` corresponds to annual erosion rates (length units, see also[Wyrick and Pasternack 2016][wyrick16])
 
@@ -47,31 +47,31 @@ the [Signposts][2]).
 
 The code uses the `mu` raster to identify feature-adequate morphological units that are stored a `feature.mu_good` list and feature-inadequate units that are stored in a `feature.mu_bad` list. Thus, two approaches are possible: an inclusive approach that limits relevant areas using the `feature.mu_good` list and an exclusive approach that excludes non-relevant areas using the `feature.mu_bad` list. The following morphological units are considered [Wyrick and Pasternack (2014)][wyrick14]:
 
-|Morphological Units |  |
-|:-------------------|:-|
-|agriplain|bank|
-|bedrock|chute|
-|cutbank|fast glide|
-|flood runner|floodplain|
-|high floodplain|hillside|
-|island high floodplain|island-floodplain|
-|lateral bar|levee|
-|medial bar|mining pit|
-|point bar|pond|
-|pool|riffle|
-|riffle transition|run|
-|slackwater|slow glide|
-|spur dike|swale|
-|tailings|terrace|
-|tributary channel|tributary delta|
-|in-channel bar (all within-bankfull bars)	||
+| Morphological Units                       |                   |
+| :---------------------------------------- | :---------------- |
+| agriplain                                 | bank              |
+| bedrock                                   | chute             |
+| cutbank                                   | fast glide        |
+| flood runner                              | floodplain        |
+| high floodplain                           | hillside          |
+| island high floodplain                    | island-floodplain |
+| lateral bar                               | levee             |
+| medial bar                                | mining pit        |
+| point bar                                 | pond              |
+| pool                                      | riffle            |
+| riffle transition                         | run               |
+| slackwater                                | slow glide        |
+| spur dike                                 | swale             |
+| tailings                                  | terrace           |
+| tributary channel                         | tributary delta   |
+| in-channel bar (all within-bankfull bars) |                   |
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
 [2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
@@ -100,4 +100,3 @@ The code uses the `mu` raster to identify feature-adequate morphological units t
 [wilcox13]: http://dx.doi.org/10.1002/wrcr.20256
 [wyrick14]: https://www.sciencedirect.com/science/article/pii/S0169555X14000099
 [wyrick16]: https://onlinelibrary.wiley.com/doi/full/10.1002/esp.3854
-
