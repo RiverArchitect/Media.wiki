@@ -192,7 +192,7 @@ The GUI can be closed via the `Close` dropdown menu if no background processes a
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
