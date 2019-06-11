@@ -25,7 +25,7 @@
 ***
 # Introduction and Feature Groups<a name="featoverview"></a>
 
-The *River Architect* differentiates between feature layers that actively modify the terrain (terraforming features), vegetation plantings features as well as (soil-) bioengineering features that provide direct aid for habitat enhancement or stabilize terrain modifications, and features that maintain artificially created, habitat enhancing morphological units (maintenance features). The features can be modified in the thresholds workbook (`.../RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`), which can also be open from the GUI:
+The *River Architect* differentiates between feature layers that actively modify the terrain (terraforming features), vegetation plantings features as well as (soil-) bioengineering features that provide direct aid for habitat enhancement or stabilize terrain modifications, and features that maintain artificially created habitat or support longitudinal connectivity. Feature attributes can be modified in the thresholds workbook (`RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`), which can also be open from the GUI:
 
 ![thresholds](https://github.com/sschwindt/RiverArchitect/raw/master/images/threshold_values_illu.png)
 
@@ -52,10 +52,10 @@ Changes in this workbook should limit to cells with `INPUT`-type formatting and 
     -   Sediment Replenishment for restoring sediment continuity (instream, *shortname: gravin*)
     -   Stockpiles of gravel or Gravel Augmentation  for restoring sediment continuity(on banks or floodplain, *shortname: gravou*)
     -   Incorporation of Fine Sediment in soils to increase the survivorship of plantings (*shortname: fines*)   
-    -   Flow controls are only indirectly considered in the [*HabitatEvaluation*][6] module, where discharges drive habitat suitability
+    -   Flow controls are only indirectly considered in the [*SHArC*][6] module, where discharges drive habitat suitability
     -   Dam removal and the removal of other lateral barriers (e.g., ground sills) are currently not considered in *River Architect*
 
-In addition, the *River Architect* provides the option of limiting restoration feature maps to zones of low habitat suitability (see details in the descriptions of the [*HabitatEvaluation*][6] module).
+In addition, the *River Architect* provides the option of limiting restoration feature maps to zones of low habitat suitability (see details in the descriptions of the [*SHArC*][6] module).
 
 
 
@@ -117,11 +117,11 @@ Areas with a 1.0-year lifespan require bioengineering features that are independ
 In the context of river engineering, soil-bioengineering applies living materials (plants) to stabilize terrain and enhance habitat. Alas, dry conditions in arid and semi-arid (Mediterranean) climate zones limits the possibilities of application. The *LifespanDesign* module maps potential bioengineering areas, as a function of:
 
 -   `d2w` the maximum depth to groundwater distance indicates where [vegetation plantings](#plants)-based bioengineering applies.
--   `dem` is used to compute the percent-wise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`, see [threshold modification](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign#input-modify-threshold-values))
+-   `dem` is used to compute the percent-wise terrain slope `S0`, where modified terrain with slopes of more than a certain percentage is considered to require reinforcement (set `S0` threshold in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`, see [threshold modification](LifespanDesign#input-modify-threshold-values))
 
 The **lifespan maps** of bioengineering features can take three values:
 
--   `20.0` years (or maximum value as defined in the [input definitions file](LifespanDesign-input-files), if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is lower than defined in the [thresholds workbook][3]
+-   `20.0` years (or maximum value as defined in the [input definitions file](Signposts#inpfile), if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is lower than defined in the [thresholds workbook](LifespanDesign#input-modify-threshold-values)
 -   `1.0` year, if the terrain slope is greater than defined in the thresholds workbook and the depth to groundwater is greater than defined in the thresholds workbook
 -   `NoData`, if the terrain slope is lower than defined in the thresholds workbook.
 
@@ -188,7 +188,7 @@ Grading aims at the reconnection of high floodplains and isolated islands by mea
 Further aspects may be considered in addition to the implemented parameters:
 
 -   Depth to groundwater\
- 	Enable new [Vegetation Plantings](#plants) in Mediterranean climates to achieve depths to groundwater between 2.1 m (7 ft) and 3.0 m (10 ft).
+	 	Enable new [Vegetation Plantings](#plants) in Mediterranean climates to achieve depths to groundwater between 2.1 m (7 ft) and 3.0 m (10 ft).
 -   Morphological Units\
     *Not applied in the sample case, but can be optionally enabled.*
 
@@ -202,10 +202,10 @@ The survival analysis of plantings assumes a general cutting length of min. 2.1 
 	+  `tcd` is *none* because Box Elder is reported to survive burial ([Kui and Stella 2016][kui16a])
 	+  `d2w`  with lower and upper thresholds of 0.6 m (2 ft) to 2.0 m (6 ft), respectively.\
 	   *Full source ranges: 0.6 m to 4.6 m ([Stella et al. 2003][stella03])*   
-   	+  *Note:* the maximum submergence duration supported by Box Elder cuttings is 85 days per year. Therefore, the *LifespanDesign* module uses the discharge that is exceeded during 85 days per year (*Q<sub>sub</sub>*) to limit Box Elder plantings to regions that are not inundated at that discharge 85-days submergence criterion.
+      	+  *Note:* the maximum submergence duration supported by Box Elder cuttings is 85 days per year. Therefore, the *LifespanDesign* module uses the discharge that is exceeded during 85 days per year (*Q<sub>sub</sub>*) to limit Box Elder plantings to regions that are not inundated at that discharge 85-days submergence criterion.
 
 -   Cottonwood (*Populus Fremontii*)
-	+  `hyd` with `h` >= 0.5 *times stem height* ([Stromberg et al. 1993]) and `u` >= 0.9-1.2 m/s (3.0-4.0 fps) ([Stromberg et al. 1993][stromberg93], [Wilcox and Shafroth 2013][wilcox13], [Bywater-Reyes 2015][bywater15])
+	+  `hyd` with `h` >= 0.5 · *stem height* and `u` >= 0.9-1.2 m/s (3.0-4.0 fps) ([Stromberg et al. 1993][stromberg93], [Wilcox and Shafroth 2013][wilcox13], [Bywater-Reyes 2015][bywater15])
 	+  `tcd` with 
 	   * `scour` >= 0.1 *times root depth* ([Polzin and Rood 2006][polzin06]), or >= 0.2 *times root depth* ([Kui and Stella 2016][kui16a]), or >= 0.5 *times root depth* ([Bywater-Reyes 2015][bywater15])
 	   * `fill` >= 0.8 *times seedling length* ([Kui and Stella 2016][kui16a], [Polzin and Rood 2006][polzin06])
@@ -241,38 +241,38 @@ Some of the above-listed studies on plant stability refer to sand-bed rivers, wh
 More information on depth to groundwater `d2w` requirements can be derived from [The Nature Conservancy's website][ncw19] ([Plant Rooting Depth Database](https://groundwaterresourcehub.org/public/uploads/pdfs/Plant_Rooting_Depth_Database_20180419.xlsx)).
 Indigenous plant species can be found on regional / country-specific websites listed in the following table (source: [Schwindt et al. 2019][schwindt19], supplemental material).
 
-|Country / Region | Platform |
-|-----------------|----------|
-| Canada (Arctic)  | [Flora of the Canadian Arctic Archipelago][floracanada11]|
-| China  | [Flora of China][florachina08]|
-| Croatia  | [Flora Croatica][florafcd18]|
-| Cyprus  | [Flora of Cyprus][floracyprus16]|
-| Czechia  | [Florabase][florabase18]|
-| England  | [Online Atlas of the British and Irish Flora][brc18]|
-| Finland  | [Nature Gate][naturegate18]|
-| France  | [Centre de ressources national sur la flore de France][fcbn18]|
-| Germany  | [Flora Web][floraweb18]|
-| Great Britain  | [Online Atlas of the British and Irish Flora][brc18]|
-| Greece (Ionic islands) | [Flora Ionica][floraionica18]|
-| Ireland  | [Online Atlas of the British and Irish Flora][brc18]|
-| Israel | [Wildflowers of Israel][israflora18]|
-| Italy  | [Acta plantarum (IFPI)][actaplantarum18]|
-| Malta  | [Malta Wild Plants][maltaflora14]|
-| Netherlands  | [NDFF Verspreidingsatlas][ndff18]|
-| New Zealand  | [New Zealand Department of Conservation (Lange et al.)][delange99]|
-| Norway  | [The Flora of Svalbard][svalbardflora18]|
-| Pakistan  | [Flora of Pakistan][florapakistan18]|
-| Portugal  | [Sociedade Portuguesa de Botânica][floraon18]|
-| Russia  | [Plantarium (Plantarium Project)][florarussia18]|
-| Slovakia | [Bibdigital (CSIC)][bibdigital18]|
-| Spain  | [Flora Iberica][floraiberica18]|
-| Switzerland  | [Info Flora][infoflora18]|
-| Turkey | [Plants of Turkey (TAS)][floraturkey18]|
-| United Kingdom  | [Online Atlas of the British and Irish Flora][brc18]|
-| USA, California  | [Calflora][calflora17]|
-| USA, general  | [Flora of Northamerica][floranorthamerica08]|
-| Worldwide (1)  | [Free and open access to biodiversity data][gbif18]|
-| Worldwide (2) | [The Plant List][plantlist13]|
+| Country / Region       | Platform                                                     |
+| ---------------------- | ------------------------------------------------------------ |
+| Canada (Arctic)        | [Flora of the Canadian Arctic Archipelago][floracanada11]    |
+| China                  | [Flora of China][florachina08]                               |
+| Croatia                | [Flora Croatica][florafcd18]                                 |
+| Cyprus                 | [Flora of Cyprus][floracyprus16]                             |
+| Czechia                | [Florabase][florabase18]                                     |
+| England                | [Online Atlas of the British and Irish Flora][brc18]         |
+| Finland                | [Nature Gate][naturegate18]                                  |
+| France                 | [Centre de ressources national sur la flore de France][fcbn18] |
+| Germany                | [Flora Web][floraweb18]                                      |
+| Great Britain          | [Online Atlas of the British and Irish Flora][brc18]         |
+| Greece (Ionic islands) | [Flora Ionica][floraionica18]                                |
+| Ireland                | [Online Atlas of the British and Irish Flora][brc18]         |
+| Israel                 | [Wildflowers of Israel][israflora18]                         |
+| Italy                  | [Acta plantarum (IFPI)][actaplantarum18]                     |
+| Malta                  | [Malta Wild Plants][maltaflora14]                            |
+| Netherlands            | [NDFF Verspreidingsatlas][ndff18]                            |
+| New Zealand            | [New Zealand Department of Conservation (Lange et al.)][delange99] |
+| Norway                 | [The Flora of Svalbard][svalbardflora18]                     |
+| Pakistan               | [Flora of Pakistan][florapakistan18]                         |
+| Portugal               | [Sociedade Portuguesa de Botânica][floraon18]                |
+| Russia                 | [Plantarium (Plantarium Project)][florarussia18]             |
+| Slovakia               | [Bibdigital (CSIC)][bibdigital18]                            |
+| Spain                  | [Flora Iberica][floraiberica18]                              |
+| Switzerland            | [Info Flora][infoflora18]                                    |
+| Turkey                 | [Plants of Turkey (TAS)][floraturkey18]                      |
+| United Kingdom         | [Online Atlas of the British and Irish Flora][brc18]         |
+| USA, California        | [Calflora][calflora17]                                       |
+| USA, general           | [Flora of Northamerica][floranorthamerica08]                 |
+| Worldwide (1)          | [Free and open access to biodiversity data][gbif18]          |
+| Worldwide (2)          | [The Plant List][plantlist13]                                |
 
 
 ## Sediment replenishment / gravel augmentation<a name="gravel"></a>
@@ -317,7 +317,7 @@ From a parametric point of view, side cavities make sense at channel banks to cr
 	+ `scour` threshold of 30.5 m (100 ft) marks an arbitrarily chosen values that leads to the exclusion of all fill-prone sites, where side cavities may be easily buried.
 -   `mu` using the inclusive method with `mu_good = ["bank", "cutbank", "lateral bar", "spur dike", "tailings"]`.
 
- 
+
 ## Side channels / anabranches<a name="sidechnl"></a>
 
 Any discrete parameters exist for assessing design or lifespan maps for side channels, anabranches, anastomosed or multithread channels. The identification of splays and bank rigidity requires manual and visual proof.\
@@ -372,8 +372,8 @@ The workbook enables changing vegetation plantings species in columns `J` to `M`
 -   Other Bioengineering features: Columns `"N"`, `"O"`, `"P"`.
 -   Maintenance features: Columns `"Q"`, `"R"`, `"S"`.
 
-Detailed instructions for the usage of `threshold_values.xlsx` is provided in the [*LifespanDesign*][3] module, where also more information on threshold values is provided. If the spreadsheet is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
-`/RiverArchitect/LifespanDesign/.templates/thresholdvalues - Copy.xlsx`
+Detailed instructions for the usage of `threshold_values.xlsx` is provided in the [*LifespanDesign*](LifespanDesign#interface-and-choice-of-features) module, where also more information on threshold values is provided. If the spreadsheet is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
+`RiverArchitect/LifespanDesign/.templates/threshold_values - Copy.xlsx`
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
@@ -381,7 +381,7 @@ Detailed instructions for the usage of `threshold_values.xlsx` is provided in th
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
@@ -395,7 +395,7 @@ Detailed instructions for the usage of `threshold_values.xlsx` is provided in th
 [gaeuman08]: http://odp.trrp.net/DataPort/doc.php?id=346
 [glenn15]: https://doi.org/10.1201/b18359
 [horton01a]: https://doi.org/10.1046/j.1365-3040.2001.00681.x
-[horton01b]: https://doi.org/10.1890/1051-0761(2001)011[1046:PRTGDV]2.0.CO;2
+[horton01b]: https://doi.org/10.1890/1051-0761(2001)0111046:PRTGDV2.0.CO;2
 [jablkowski17]: http://www.sciencedirect.com/science/article/pii/S0169555X1730274X
 [kui16a]: http://www.sciencedirect.com/science/article/pii/S0378112716300123
 [lange05]: https://www.ethz.ch/content/dam/ethz/special-interest/baug/vaw/vaw-dam/documents/das-institut/mitteilungen/2000-2009/188.pdf
@@ -457,4 +457,3 @@ Detailed instructions for the usage of `threshold_values.xlsx` is provided in th
 [floranorthamerica08]: http://floranorthamerica.org/
 [gbif18]: https://www.gbif.org/
 [plantlist13]: http://www.theplantlist.org/
-
