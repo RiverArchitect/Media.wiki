@@ -1,6 +1,11 @@
 ***
 
 - [Get Started and Create Conditions](#getstarted)
+  +  [Create New Condition](#new-condition)
+  +  [Populate New Condition](#pop-condition)
+  +  [Analyze Flow](#ana-flows)
+  +  [Make a Subset Condition](#sub-condition)
+  +  [Make Input Files (.inp)](#inpfile)
 - [Geofile name conventions](Signposts#terms)
 - [Input file preparation](Signposts#inputs)
 - [Define River Reaches](Signposts#introsetreaches)
@@ -8,13 +13,14 @@
 ***
 # Get Started<a name="getstarted"></a><a name="conditions"></a>
 
+
 *River Architect*'s  first tab invites the user for the creation of *Conditions*.
 
 ![ragui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start.PNG)
 
 Basically, a *Condition* is a folder filled with Rasters that represent a temporal snapshot (situation) of a river. *Conditions* are stored in `RiverArchitect/01_Conditions/`. For example, if the goal is to assess feature lifespans based on the situation in the year 2008, the condition folder name may be `2008` and the Raster input folder is `RiverArchitect/01_Conditions/2008/`.
 The *Condition* name may NOT include any SPACE character and good practice is that the first 4 characters are a 4-digit year.
-All other modules build on the data provided in `RiverArchitect/01_Conditions/` and the modules create output folders beginning with the defined *Condition* name and ending with specifiers such as [feature layer](River-design-features), [reach](ModifyTerrain#mtsetreaches), or fish ([see bottom of HHSI output descriptions](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#hemakehsi)) information.
+All other modules build on the data provided in `RiverArchitect/01_Conditions/` and the modules create output folders beginning with the defined *Condition* name and ending with specifiers such as [feature layer](River-design-features), [reach](ModifyTerrain#mtsetreaches), or fish ([see bottom of HHSI output descriptions](https://github.com/sschwindt/RiverArchitect/wiki/SHArC#hemakehsi)) information.
 
 The *Get Started*-tab buttons invite the user to create conditions from scratch, populate (new) conditions, and make spatial subsets. Every button opens up a new window with the following options:
 
@@ -22,7 +28,7 @@ The *Get Started*-tab buttons invite the user to create conditions from scratch,
 - Populate *Condition*: Add Morphological Unit, Depth to Groundwater, and Detrended DEM Rasters to an existing (or newly created) *Condition*
 - Create a spatial subset of a *Condition*: Define a boundary Raster that delineates a spatial frame for creating a subset of an existing *Condition* (useful for comparing project alternatives at different sites).
 
-## Create New Condition
+## Create New Condition<a name="new-condition"></a>
 The creation of a new *Condition* requires that a 2D hydrodynamic model was previously run to obtain spatially explicit flow depth and velocity data. Moreover, grain size data (spatially explicit )and a digital terrain elevation model need to be available.
 A new popup window inquires following inputs for generating a new *Condition* from scratch:
 
@@ -41,22 +47,22 @@ Once the input is defined, clicking on the `CREATE CONDITION` button will create
 
 - `back.tif` is a background Raster that may be used for limiting lifespan analyses ([[LifespanDesign]]) extents and all subsequent analyses. Moreover, the background Raster enables consistent mapping.
 
-- `dem.tif` is a DEM Raster indirectly required by the [[lifespanDesign]], [[ModifyTerrain]], [[EcoMorphology]], [[ProjectMaker]] and [[MaxLifespan]] modules.
+- `dem.tif` is a DEM Raster indirectly required by the [[LifespanDesign]], [[ModifyTerrain]], [[EcoMorphology]], [[ProjectMaker]] and [[MaxLifespan]] modules.
 
-- `dmean.tif` is a grain size Raster indirectly required by the [[lifespanDesign]], [[HabitatEvaluation]], [[EcoMorphology]], [[ProjectMaker]] and [[MaxLifespan]] modules.
+- `dmean.tif` is a grain size Raster indirectly required by the [[LifespanDesign]], [[SHArC]], [[EcoMorphology]], [[ProjectMaker]] and [[MaxLifespan]] modules.
 
-- `fill.tif` is topographic change Raster indicating annual sediment deposition rates, which are required by the [[lifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
+- `fill.tif` is topographic change Raster indicating annual sediment deposition rates, which are required by the [[LifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
 
-- `hQQQQQQ.tif` are flow depth rasters required by the [[lifespanDesign]], [[HabitatEvaluation]], [[EcoMorphology]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
+- `hQQQQQQ.tif` are flow depth rasters required by the [[LifespanDesign]], [[SHArC]], [[EcoMorphology]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
 
-- `uQQQQQQ.tif` are flow velocity rasters required by the [[lifespanDesign]], [[HabitatEvaluation]], [[EcoMorphology]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
+- `uQQQQQQ.tif` are flow velocity rasters required by the [[lifespanDesign]], [[SHArC]], [[EcoMorphology]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
 
 - `scour.tif` is topographic change Raster indicating annual terrain erosion rates, which are required by the [[lifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
 
 
 The flow depth and velocity Rasters may require manual renaming to adapt to the [Raster name conventions](#terms). Subsequently, populating the created *Condition* is strongly recommended
 
-## Populate Condition
+## Populate Condition<a name="pop-condition"></a>
 
 *Condition* - wise Morphological Unit, Depth to Groundwater, and Detrended DEM Rasters add consistence to the analyses of all modules. The `Populate Condition` popup window invites the user to define a *Condition* to be populated, and subsequently to created the following Rasters:
 
@@ -71,7 +77,7 @@ Instream morphological unit Rasters according to [Wyrick and Pasternack (2014)][
 
  -  A flow velocity raster corresponding to [baseflow](https://en.wikipedia.org/wiki/Baseflow) conditions;
  -  A flow depth raster corresponding to [baseflow](https://en.wikipedia.org/wiki/Baseflow) conditions.
- 
+
 *Note: The current code uses U.S. customary units for MU delineation according to [Wyrick and Pasternack (2014)](https://www.sciencedirect.com/science/article/pii/S0169555X14000099). If required, manual changes of the delineation functions can be made in `GetStarted/cMorphUnits.py` (`calculate_mu_baseflow` function approximately from line 75 onward). We are working on improving the Morphological Unit generator.
 
 
@@ -88,17 +94,72 @@ Automation of [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-d
  -  A terrain DEM (or DTM) is automatically assigned from the selected *Condition* folder.
  -  A flow depth Raster (in arid regions) marks the level for relative elevations. Designers may have different reasons for choosing the relevant flow depth Raster (low flows for habitat enhancement or high flows for flood protection), and therefore, no recommendation is made here.
 
+## Analyze Flows<a name="ana-flows"></a>
+The sustainabilty (lifespan) and ecohydraulic analyses require hydraulic data related to discharges (flows) and the return period. The *Analyze Discharge* pop-up window guides through the creation of flow-metadata files that link hydraulic Raster names with flows and return periods for a *Condition*. *Analyze Discharge* looks for flow depth and velocity Rasters in a selected *Condition*, extracts the flow quantity, and creates a template workbook in the *Condition* folder. For this purpose, hydraulic (flow depth and velocity) Rasters must be named according to the [Geofile name convetions](#terms) (i.e., flow depth Rasters = "hQQQQQQ.tif" and flow velocity Rasters = "uQQQQQQ.tif").
 
-## Create a spatial subset of a Condition
+![raq](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_flows.PNG)
 
-An Integer boundary Raster with On-values (Integer 1) and Off-values (Integer 0) values can be used to create a subset of an existing condition. This function is particularly interesting for comparing different project sites for analyses with [[ProjectMaker]]. Instructions for the creation of a boundary Raster can be found in the [Project Area Polygon preparation](ProjectMaker#pminp2) descriptions, or within the [[HabitatEvaluation]] pages.
+Start with selecting a *Condition* from the upper listbox and click the `Analyze` button. This creates a workbook called `RiverArchitect/01_Conditions/flow_definitions.xlsx`, which automatically opens up and asks for the definitions of flow return periods in years. Frequent flows with a return period of one year or less should be assigned `1.0` (column `C`).
+
+![raq](https://github.com/sschwindt/RiverArchitect/raw/master/images/def_return_periods.PNG)
+
+Flow duration curves are required for ecohydraulic analyses and can be generated for specific [aquatic ambiances preferred by target fish species-lifestages](SHArC#hefish).
+Select at least one *Fish Species - Lifestage* from the lower listbox and use the `Add` button (to add multiple *Fish Species - Lifestage*s, select-add one-by-one). A click on the `Modify Source` button opens the `Fish.xlsx` workbook that contains *Fish Species - Lifestage* definitions. At this point, on particular fish names and seasons start / end dates may be modified. Modifications of *Lifestages* should be avoided. For more details, refer to the [SHArC Wiki pages](SHArC#hefish).
+Before a *Fish Species - Lifestage* flow duration curve can be generated, ensure to `Select input Flow Series` (workbook) with the following characteristics:
+
+- The file ending must be `.xlsx`
+- Column `A` must contain dates, where 
+	+ row `1` is the header (i.e., `A1 = "Date"`), 
+	+ row `2` indicates the date units (i.e., `A2 = "(DD-MM-YY)"`), and 
+	+ date series must be entered from row `3` onward (i.e., dates in the format `A3 = 5-Sep-03` or `A4 = 9/5/2003`).
+- Column `B` must contain mean daily flows, where 
+	+ row `1` is the header (i.e., `B1 = "Mean daily"`), 
+	+ row `2` indicates the date units (i.e., `B2 = "(CFS)"` or `B2 = "(CMS)"), and 
+	+ mean daily flows must be entered from row `3` onward (i.e., dates in the format `B3 = 59.3` or `B4 = 79`).
+- For later application, store the flow series workbook in `RiverArchitect/00_Flows/InputFlowSeries/` (default folder where *River Architect* looks for flow series).
+
+An example workbook is provided with `RiverArchitect/00_Flows/InputFlowSeries/flow_series_example_data.xlsx`. 
+
+Click on `Make flow duration curve(s)` (plural applies if multiple *Fish Species - Lifestage*s are selected) to generate an aquatic ambiance workbook for target *Fish Species - Lifestage*s. The workbook containing the last *Fish Species - Lifestage* flow duration curve in the selected list will open up automatically when the flow duration curve generation finishes without error messages. All generated workbooks will be saved as `RiverArchitect/00_Flows/CONDITION/flow_duration_FILI.xlsx`, where `FILI` denotes the first two letters of the selected fish species and lifestage. The workbooks contain two tabs that link all observed mean daily flows from the target *Fish Species - Lifestage*'s season (tab 1) with the available 2D model data (tab 2). The result is a flow duration curve that provides a measure of how well the 2D model data may represent the relevant discharges for a *Fish Species - Lifestage*.
+
+![raq](https://github.com/sschwindt/RiverArchitect/raw/master/images/RA_flow_dur.PNG)
+
+
+## Create a spatial subset of a Condition<a name="sub-condition"></a>
+
+An Integer boundary Raster with On-values (Integer 1) and Off-values (Integer 0) values can be used to create a subset of an existing condition. This function is particularly interesting for comparing different project sites for analyses with [[ProjectMaker]]. Instructions for the creation of a boundary Raster can be found in the [Project Area Polygon preparation](ProjectMaker#pminp2) descriptions, or within the [[SHArC]] pages.
+
+## Generate Input File(s) (.inp) <a name="inpfile"></a>
+Lifespan mapping uses input files (.inp) to identify relevant Rasters and (flood) return periods. Given that `Analyze Flow` was previously executed for a *Condition*, an input file can be generated with the `Make Input File` tool.
+
+The resulting `input_definitions.inp` is stored on the directory `RiverArchitect/01_Conditions/CONDITION/`. `input_definitions.inp` contains information about lifespan duration and Raster names, which link to Rasters containing spatial information as described on the [Parameters](LifespanDesign-parameters) Wiki page. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). Verify that every `input_definitions.inp` created contains the following definitions (line by line):
+
+|Line No.| [Par.](LifespanDesign-parameters) | Description|
+|:-------|:-------------|:-----------|
+| Lines 1-3 | None |Do not change|
+| Line  4 | Return periods | Comma-separated list of flood discharge return periods corresponding to the hydraulic rasters; i.e., the first entry after ``='' corresponds to the return period of the first velocity and flow depth raster (Lines 11 and 12, respectively)|
+| Lines 5-7 | None |Do not change|
+| Line  8 | *CHSI* | One raster name of spatial composite Habitat Suitability Indexes |
+| Line  9 | *DoD*  | Comma-separated list of two (first = scour, second = fill) DEM of Differences rasters; if one raster is missing, replace it by double quotation marks, for example scour is missing: `... = "", fill # ...`|
+| Line 10 | `det`  | One raster name defining the detrended DEM raster|
+| Line 11 | `u`	| Comma-separated list defining flow velocity rasters corresponding to discharge return periods (Line4); replace missing rasters by double quotation marks, for example, when `u` rasters of a return period list of five entries are not available for entries 2 and 4, `... = u001000, "", u003000, "", u005000 # ...`. However, ensure that at least two `u` rasters are defined. The `00Q000` identifier relates to the underlying discharge in thousand cfs or m<sup>3</sup>/s (see [Geofile name conventions](#terms)).|
+| Line 12 | `h`	| Comma-separated list defining flow depth rasters corresponding to discharge return periods (Line 4); replace missing rasters by double quotation marks, for example, when `h` rasters of a return period list of six entries are not available for entries 2, 3 and 5, type `... = h001000, "", "", h004000, "", h006000 # ...`. Ensure that at least two `h` rasters are defined. The `00Q000` identifier relates to the underlying discharge in thousand cfs or m<sup>3</sup>/s (see [Geofile name conventions](#terms)).|
+| Line 13 | Grain ssize| One raster name defining the raster containing mean grain diameters (typically `dmean`; pay attention on raster units: use feet for U.S. customary and m for S.I.)|
+| Line 14 | `mu`  | One raster name delineating morphological units according to the definitions in Sec. \ref{sec:par}|
+| Line 15 | `d2w` | One raster name defining the depth to groundwater table|
+| Line 16 | `dem` | One raster name defining the digital elevation model|
+| Line 17 | `sidech` | One raster name delineating appropriate sites for side channels|
+| Line 18 | `wild` | One raster name for the spatial confinement of the feature analysis of 0/nodata (= off) and 1 (= on) values for any purpose (wildcard raster)|
+
+The [[LifespanDesign]] module produces results based on the available information only, where any raster name can be substituted with double quotation marks. However, this lack of information reduces the accuracy of final lifespan and design maps. No results are produced for a feature where the information is insufficient for the analysis. The required information for every feature corresponds to the definitions in the input file.
+
 
 
 # Geofile (Raster) conventions<a name="terms"></a>
 The input Rasters need to be in **GeoTIFF** (*.tif*) format, notably, a `raster_name.tif` file. _Note that River Architect is designed to also handle Esri's GRID format, but the primary raster file type should be GeoTIFF_. Depth Raster names must start with `h` and velocity Raster names must start with `u`, followed by a six digit discharge `QQQQQQ`, which is independent of the unit system. For example, a flow depth Raster associated with a discharge of 55 m³/s needs to be called `h000055.tif` and a velocity Raster associated with a discharge of 11000 m³/s needs to be called `u011000.tif`. Likewise, a flow depth Raster associated with a discharge of 55 cfs needs to be called `h000055.tif`. The Raster names ignore discharge value digits after the decimal point. Moreover, every flow depth Raster requires a matching velocity Raster and vice verse (e.g., `h000055.tif` requires a Raster called `u000055.tif`).\
 **Note the importance of `back.tif` for calculation extents.**
 
-# Input file preparation<a name="inputs"></a>
+# Manual input data preparation<a name="inputs"></a>
 The package does not consider pixels with `noData` values and *River Architect* has its own routines to handle `noData` during the calculation. To ensure computation stability and pertinence, the hydraulic input Rasters (flow depth and flow velocity) need to be fitted manually to assign zero values to `noData` pixels, even in the absence of water. This can be achieved with the following formula either in python using the `arcpy.sa` package or in *ArcPro* using the `Raster Calculator`:\
 
 ```python
@@ -106,33 +167,46 @@ Con((IsNull(”hQQQQQQ.tif”)== 1), (IsNull(”hQQQQQQ.tif”)∗ 0), Float(”
 ```
 
 The `QQQQQQ` strings indicate that the formulae need to be applied to all `h` and `u` Rasters.\
-Relevant Raster names for calculation are defined in an input file ([`.inp`](LifespanDesign-input-files)) of the [*LifespanDesign*][3] module (input section see for details and definitions). More Rasters indicating morphological units (e.g., [Wyrick and Pasternack 2014][wyrick14]) or topographic change (e.g., [Carley et al. 2012][carley12]) as well as a detrended digital elevation model (DEM), surface grain size estimate and a depth to groundwater Raster are (optionally) required. The input preparation [*Tools*][8] `maked2w.py`, `makedet.py` and `makemu.py` can be used to generate depth to groundwater, detrended DEM and morpholoical units Rasters, respectively.\
-A sample case is provided with the *River Architect* installation files. The input files of the sample case (defined in the [*.inp* files](LifespanDesign-input-files)) represent a patch of a Californian gravel-cobble bed river in 20XX. The sample case includes a set of Rasters for flood scenarios corresponding to flood return periods of <1.0, 1.0, 1.1, 1.4, 2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, and 50.0 years, as well as a couple of annual discharges for habitat assessments. The below listed Rasters are available in GeoTIFF format in `01_Conditions/20XX_sample/` for the sample case `condition` = `20XX_sample`. *Italic font* indicates *optional* Rasters, which are, however, recommended to use because they significantly increase the pertinence of lifespan maps; Rasters written in **bold font** font are **required** for *River Architect* to work. The Raster names correspond to the above-described naming conventions.
+Relevant Raster names for calculation are defined in an input file ([`.inp`](#inpfile)) of the [*LifespanDesign*][3] module (input section see for details and definitions). More Rasters indicating morphological units (e.g., [Wyrick and Pasternack 2014][wyrick14]) or topographic change (e.g., [Carley et al. 2012][carley12]) as well as a detrended digital elevation model (DEM), surface grain size estimate and a depth to groundwater Raster are (optionally) required.\
+*River Architect* can be downdloaded with example data. The input files of the example case (defined in the [*.inp* files](#inpfile)) represent a patch of a Californian gravel-cobble bed river in 20XX. The sample case includes a set of Rasters for flood scenarios corresponding to flood return periods of <1.0, 1.0, 1.1, 1.4, 2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, and 50.0 years, as well as a couple of annual discharges for habitat assessments. The below listed Rasters are available in GeoTIFF format in `01_Conditions/20XX_sample/` for the sample case `condition` = `20XX_sample`. *Italic font* indicates *optional* Rasters, which are, however, recommended to use because they significantly increase the pertinence of lifespan maps; Rasters written in **bold font** font are **required** for *River Architect* to work. The Raster names correspond to the above-described naming conventions.
 
-| **Flow velocity** (in fps or m/s):  |           |                                             | **Flow depth** (in ft or m):       |               |                                                                          |
-|---------------------------------|-----------|---------------------------------------------|--------------------------------|---------------|--------------------------------------------------------------------------|
-| -                               |  u000530     | for habitat evaluation                      | -                              |  h000530         | for habitat evaluation                                                   |
-| -                               |  u000622     | for habitat evaluation                      | -                              |  h000620         | for habitat evaluation                                                   |
-| -                               |  u......     | ...                      | -                              |  h......          | ...                                                   |
-| -                               |  u166954    | highest | -                              |  h166954        | highest                            |
-| *Topographic change* (in ft):     |           |                                             | **Depth two water table** (in ft): |               |                                                                          |
-| -                               |  dodfill  | 6-years deposition heights                  | -                              | d2w           | referring to a baseflow of  15 m³/s (530 cfs)                            |
-| -                               |  dodscour | 6-years scour depths                        |                                |               |                                                                          |
-| **Background:**   |       |       |         |               |                                                                   |
-| -     |  background       | determines [[LifespanDesign]]'s calculation extents   | |   |  |
-| **Morphological Units (string):**   |           |                                             | **D mean** valley (in ft):         |               |                                                                          |
-| -                               |  mu       | generated with make mu.py                   | -                              |  dmean\_ft     | mean valley grain size                                                   |
-| DEM (in ft a.s.l.):             |           |                                             | **DEM detrended** (in ft):         |               |                                                                          |
-| -                               |  dem      | *Digital Elevation Model*                     | -                              |  dem\_detrend  | generated with make det.py                                               |
-| *Side channel*                    |           |                                             | *Wildcard*                       |               |                                                                          |
-| -                               |  sidech   | *Side channel delineation*                    | -                              |  wild         | 0/nodata (= off) and 1 (= on) values for any purpose to confine analyses |
+| **Flow velocity** | (in fps or m/s) |
+| ---------------------------------- | :--------- |
+| u000530    | for habitat evaluation     |
+| u000622    | for habitat evaluation     |
+| u......    | ...                        |
+| u166954    | highest                    |
+| **Flow depth**       | **(in ft or m)** |
+| h000530      | for habitat evaluation   |
+| h000620      | for habitat evaluation   |
+| h......      | ...                      |
+| h166954      | highest                  |
+| *Topographic change* | (in ft or m) |
+| dodfill    |average annual deposition height  |
+| dodscour   |average annual scour depths       |
+| **Depth to groundwater** | **(in ft or m)** |
+| d2w          | referring to a baseflow of 15 m³/s (530 cfs) |
+| **Background**                    | (black and white) |
+| back | here: determines [[LifespanDesign]]'s calculation extents |
+| **Morphological Units **  | **Float / Int** |
+| mu         | generated with `Populate Condition` |
+| **D mean**     | **(in ft or m)** |
+| dmean\_ft | mean valley grain size        |
+| DEM                | (in ft a.s.l.) |
+| dem        | *Digital Elevation Model*      |
+| **DEM detrended**         | **(in ft or m)** |
+| dem\_detrend | generated with `Populate Condition`|
+| *Side channel*                     | (0/nodata (= off) and 1 (= on)) |
+| sidech     | *Side channel delineation*     |
+| *Wildcard*                         | (0/nodata (= off) and 1 (= on)) |
+| wild         | On/ off values for any purpose to confine analyses |
 
 Some parameters, such as the dimensionless bed shear stress or the mobile grain size, can be directly computed from the flow velocity, depth, and present grain size. Additional input Rasters could be used for every parameter to shorten calculation duration, but this approach required large storage capacity on the hard disk and it is less flexible regarding computation methods. Therefore, the *River Architect* uses its own routines for calculating parameters such as the dimensionless bed shear stress or mobile grain sizes.
 
 # <a name="define"></a>River Reach Definitions<a name="introsetreaches">
 
 Particular rivers or reaches for the analysis can be defined from the [*LifespanDesign*][3] and [*ModifyTerrain*][5] GUIs, referring to:\
-`ModifyTerrain/.templates/computationextents.xlsx`\
+`ModifyTerrain/.templates/computation_extents.xlsx`\
 The [*ModifyTerrain*][5] and [*LifespanDesign*][3] modules provide options for reach differentiation and limit calculations to defined particular reaches. These limitations are automatically used by the other modules.
 This subdivision of the computation domain enables the analysis of up to eight reaches per copy of *River Architect*. The below figure illustrates the workbook spreadsheet for reach delineation.
 ![reache](https://github.com/sschwindt/RiverArchitect/raw/master/images/computation_extents_illu.jpg)
@@ -147,7 +221,7 @@ If the workbook is accidentally deleted or irreparable, incorrect modifications 
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
