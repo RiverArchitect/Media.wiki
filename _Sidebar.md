@@ -12,8 +12,11 @@
 <details><summary>Get Started</summary><p>
 
    - [[Signposts]]
-   - [Get Started (create **Conditions**)](Signposts#getstarted)
-   - [Manage *Conditions* and folders](Signposts#conditions)
+   - [Get Started](Signposts#getstarted)
+       + [Create *Condition*s](Signposts#new-condition)
+	   + [Analyze Flows](Signposts#ana-flows)
+	   + [Input definition files](Signposts#inpfile)
+	   + [Map extent definition files](Signposts#inmaps)
    - [Geofile name conventions](Signposts#terms)
    - [Prepare input Rasters](Signposts#inputs)
    - [River **Reach** definitions](Signposts#introsetreaches)
@@ -27,10 +30,10 @@
        + [Quick GUIde](LifespanDesign#lfgui)
        + [Parameter hypothesis](LifespanDesign-parameters)
        + [River design and restoration **features**](River-design-features)
-       + [Input definition files](LifespanDesign-input-files)
        + [Code extension and modification](LifespanDesign-code)
    - [[MaxLifespan]]
        + [Quick GUIde](MaxLifespan#actgui)
+	   + [Output](MaxLifespan#actoutput)
        + [Working principles](MaxLifespan#actprin)
        + [Code extension and modification](MaxLifespan#actcode)
 
