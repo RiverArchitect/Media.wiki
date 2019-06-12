@@ -8,7 +8,6 @@
   +  [Make Input Files (.inp)](#inpfile)
 - [Geofile name conventions](Signposts#terms)
 - [Input file preparation](Signposts#inputs)
-- [Define River Reaches](Signposts#introsetreaches)
 
 ***
 # Get Started<a name="getstarted"></a><a name="conditions"></a>
@@ -211,17 +210,6 @@ Relevant Raster names for calculation are defined in an input file ([`.inp`](#in
 
 Some parameters, such as the dimensionless bed shear stress or the mobile grain size, can be directly computed from the flow velocity, depth, and present grain size. Additional input Rasters could be used for every parameter to shorten calculation duration, but this approach required large storage capacity on the hard disk and it is less flexible regarding computation methods. Therefore, the *River Architect* uses its own routines for calculating parameters such as the dimensionless bed shear stress or mobile grain sizes.
 
-# <a name="define"></a>River Reach Definitions<a name="introsetreaches">
-
-Particular rivers or reaches for the analysis can be defined from the [*LifespanDesign*][3] and [*ModifyTerrain*][5] GUIs, referring to:\
-`ModifyTerrain/.templates/computation_extents.xlsx`\
-The [*ModifyTerrain*][5] and [*LifespanDesign*][3] modules provide options for reach differentiation and limit calculations to defined particular reaches. These limitations are automatically used by the other modules.
-This subdivision of the computation domain enables the analysis of up to eight reaches per copy of *River Architect*. The below figure illustrates the workbook spreadsheet for reach delineation.
-![reache](https://github.com/sschwindt/RiverArchitect/raw/master/images/computation_extents_illu.jpg)
-Changes can be effected by clicking on the `Reaches` dropdown menu and then `DEFINE REACHES`, or directly in the folder `ModifyTerrain/.templates/`.
-
-If the workbook is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
-`ModifyTerrain/.templates/computation_extents - Copy.xlsx`
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
