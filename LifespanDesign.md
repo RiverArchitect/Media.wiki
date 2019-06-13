@@ -18,9 +18,9 @@ Feature lifespan and design assessment
 
 # Introduction to lifespan and design mapping <a name="lfintro"></a>
 
-Survival thresholds applied to a sequence of habitat enhancement features, can be spatially compared with hydraulic and sediment data as a result of 2D numerical modeling. Modeled discharges (flows) can be associated with flood return periods that determine feature lifespans. The resulting lifespan maps indicate the temporal stability of particular [river design features](River-design-features) and techniques. Areas with particularly low or high lifespans help planners optimize the design and positioning of features. Moreover, discharges related to specific flood return periods enable probabilistic estimates of the longevity of particular features. Following these procedures described by [Schwindt et al. (2019)][schwindt19] ([open access factsheet-version](https://www.sciencedirect.com/science/article/pii/S2215016119300913/pdfft?md5=0609592e5beae22d0fc68adb409129f8&pid=1-s2.0-S2215016119300913-main.pdf)), the *LifespanDesign* module creates `Raster`s, projects (`aprx`), and maps (`pdf`) of the following types:
+Survival thresholds applied to a sequence of habitat enhancement features can be spatially compared with hydraulic and sediment data as a result of 2D numerical modeling. Modeled discharges (flows) can be associated with flood return periods that determine feature lifespans. The resulting lifespan maps indicate the temporal stability of particular [river design features](River-design-features) and techniques. Areas with particularly low or high lifespans help planners optimize the design and positioning of features. Moreover, discharges related to specific flood return periods enable probabilistic estimates of the longevity of particular features. Following these procedures described by [Schwindt et al. (2019)][schwindt19] ([open access factsheet-version](https://www.sciencedirect.com/science/article/pii/S2215016119300913/pdfft?md5=0609592e5beae22d0fc68adb409129f8&pid=1-s2.0-S2215016119300913-main.pdf)), the *LifespanDesign* module creates `Raster`s, projects (`aprx`), and maps (`pdf`) of the following types:
 
--   **Lifespan maps** qualitatively indicate areas where features make  sense and the associated feature lifetime estimate in years.
+-   **Lifespan maps** qualitatively indicate areas where features make sense and the associated feature lifetime estimate in years.
 
 -   **Design maps** indicate dimensional requirements for achieving the success of a feature (e.g., the minimum required [log diameter for the stability of wood / LWM](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#elj)).
 
@@ -43,7 +43,7 @@ After successful [Installation][1] and the creation of at least one [*Condition*
 To begin with lifespan/design mapping, click on the drop-down menu "Add Features" and select relevant features. Multiple selection is possible and will extend the "Selected features" list. The *LifespanDesign* module enables the selection of the feature groups of ["terraforming" (framework)](River-design-features#featoverview), ["vegetation plantings"](River-design-features#plants), ["other (soil) bioengineering"](River-design-features#bioeng) and ["connectivity / maintenance"](#featoverview). 
 
 ## Input: Condition and preparation of Rasters<a name="inpras"></a>
-The names of input Raster files are defined in a proper file format (*.inp*), which can be changed directly from the GUI button "Modify Raster input". The *.inp* files indicates after the `#` if it requires a single Raster name only (`STRING`) or a list of Rasters (min. two Rasters, `LIST`). _The extension **.tif** is not required for in the Raster names._\
+The names of input Raster files are defined in a proper file format (*.inp*), which can be changed directly from the GUI button "Modify Raster input". The *.inp* files indicate after the `#` if it requires a single Raster name only (`STRING`) or a list of Rasters (min. two Rasters, `LIST`). _The extension **.tif** is not required for in the Raster names._\
 The maximum number of hydraulic Rasters is unlimited. The lifespans related to the hydraulic Rasters are also defined in the [separate *.inp* file](Signposts#inpfile). The [Get Started](Signposts#inpfile) module provides routines for setting up input files that must be stored as `RiverArchitect/01_Conditions/CONDITION/input_definitions.inp` for every *Condition*.\
 Modifications of [map extents](Signposts#inpmaps) can be made by clicking on the "Modify map extent" button or (un-)check the `Limit computation extent to background (back.tif) Raster` box.
 
@@ -163,13 +163,13 @@ The second alternative run option for the *LifespanDesign* module is to run it a
 
 6.  The program is now running (this takes time) and it will prompt when it finished.
 
-Calling the module as `.py` script may cause in errors because of differences between path interpretation methods and it is limited to the creation of Rasters only. Therefore, the fastest and most consistent way for using the `feature_analysis` module is to import it as above described.
+Calling the module as `.py` script may cause errors because of differences between path interpretation methods and it is limited to the creation of Rasters only. Therefore, the fastest and most consistent way for using the `feature_analysis` module is to import it as above described.
 
 ## Output<a name="output"></a>
 
 ### Rasters
 
-The output Rasters are either of the types lifespan (`lf_shortname`) or design (`ds_shortname`) and they are created in `.../Output/Rasters/CONDITION/`. The usage of `shortname`s (see list on the [Features page](River-design-features#featoverview)) is necessary because `arcpy` cannot handle Rasters with names longer than 13 characters when the GRID format is used (even though the standard Raster type is *GeoTIFF*). The analysis automatically shortens too long Raster names on the basis of shortnames and it creates the condition-output directory if it does not yet exist. Existing files in the `Output/Rasters/CONDITION/` folder are overwritten (the code enforces overwriting and tries to delete any existing content  (i.e., ensure that the output folder does not contain any important files).
+The output Rasters are either of the types lifespan (`lf_shortname`) or design (`ds_shortname`) and they are created in `.../Output/Rasters/CONDITION/`. The usage of `shortname`s (see the list on the [Features page](River-design-features#featoverview)) is necessary because `arcpy` cannot handle Rasters with names longer than 13 characters when the GRID format is used (even though the standard Raster type is *GeoTIFF*). The analysis automatically shortens too long Raster names on the basis of shortnames and it creates the condition-output directory if it does not yet exist. Existing files in the `Output/Rasters/CONDITION/` folder are overwritten (the code enforces overwriting and tries to delete any existing content  (i.e., ensure that the output folder does not contain any important files).
 
 ### Mapping<a name="outmaps"></a>
 
@@ -182,7 +182,7 @@ The success of features corresponds to their ecological sustainability and physi
 
 ### Quit module and logfiles
 
-The GUI can be closed via the `Close` dropdown menu if no background processes are going on (see terminal messages). The GUI flashes and rings a system bell when it completed a run task. If layout creation and/or mapping were successfully applied, the target folder automatically opens. After execution of either run task, the GUI disables functionalities, which would overwrite the results and it changes button functionality to open logfiles and quit the program. Logfiles are stored in the `RiverArchitect/LifespanDesign/` folder with names `logfile.log`. Logfiles from  previous runs are overwritten.
+The GUI can be closed via the `Close` dropdown menu if no background processes are going on (see terminal messages). The GUI flashes and rings a system bell when it completed a run task. If layout creation and/or mapping were successfully applied, the target folder automatically opens. After execution of either run task, the GUI disables functionalities, which would overwrite the results and it changes button functionality to open logfiles and quit the program. Logfiles are stored in the `RiverArchitect/` folder with the name `logfile.log`. Logfiles from previous runs are overwritten.
 
 
 
