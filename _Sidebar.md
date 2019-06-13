@@ -38,7 +38,7 @@
 </p></details>
 
 
-<details><summary>Morphology</summary><p>
+<details><summary>Terraforming</summary><p>
 
    - [River **Reach** definitions](RiverReaches)
    - [[ModifyTerrain]]
@@ -55,14 +55,16 @@
 </p></details>
 
 
-<details><summary>Ecohydraulics</summary><p>
+<details><summary>Eco-Morphology</summary><p>
 
    - [SHArC (Seasonal Habitat Area Calculator)](SHArC)
        + [Quick GUIde](SHArC#hegui)
-       + [Working principles](Habitat-working-principles#heprin)
+	   + [Define Aquatic Ambiances for Fish](SHArC#hefish)
+       + [SHArea calculation](SHArC#herunSHArea)
+       + [Working principles](SHArC-working-principles#heprin)
        + [Predefined **Fish** species](SHArC#hefish)
-       + [Edit Fish template](Fish-modification#hecode)
-   - Floodplain [[Connectivity]]
+       + [Edit Fish template](aqua-modification#hecode)
+   - [Connectivity(Floodplains)](Connectivity)
 
 </p></details>
 
