@@ -19,8 +19,8 @@ To start using *River Architect*:
      - In the `Start_River_Architect.bat`chfile, ensure that the Python path is correctly defined according to the installed version of *ArcGIS*: `call `**EDIT>>`"%PROGRAMFILES%\ArcGIS\Pro\bin\Python\Scripts\propy"`<<**`"%cd%\masetr_gui.py"`. For more information about running standalone Python scripts in *ArcPro*s conda environment, read their [descriptions](https://pro.arcgis.com/en/pro-app/arcpy/get-started/using-conda-with-arcgis-pro.htm).
      - Save and close `Start_River_Architect.bat`.
  1. Double-click on `DRIVE:\path\to\...\RiverArchitect\Start_River_Architect.bat` to start *River Architect*.
- 1. Create a [Condition](Signposts#getstarted) on the Welcome (*Get Started*) tab.
- 1. Analyze and create ecohydraulic paradises for target [(fish) species](HabitatEvaluation#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
+ 1. Create a [*Condition*](Signposts#getstarted) on the Welcome (*[Get Started](Signposts#getstarted)*) tab.
+ 1. Analyze and create ecohydraulic paradises for [aquatic ambiances prefered by target (fish) species](SHArC#hefish) with sustainable [river design features](River-design-features) using [lifespan maps](https://www.sciencedirect.com/science/article/pii/S2215016119300913?via%3Dihub).\
     *Hint: The **Quick GUIde** sections in the module Wikis provide straight-forward application guidance.*
 
 
@@ -52,19 +52,20 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
         -   `fGlobal.py` provides functions that are required in this module and the other modules in several classes.
     -   `templates`\ contains global template files (content will be enriched in future versions)
 
+-   **00\_Flows**\
+    This folder contains templates for [flow (discharge) analyses](Signposts#ana-flows).
+    
 -   **01\_Conditions**\
-    This folder contains `condition` folders with parameter Rasters. The condition name begins with a 4-digit year number (e.g., `2018`), optionally followed by a 3-characters reach ID (e.g., `xyz`) and a feature layer indicator (e.g., `lyr10` for terraforming [features][2]). The syllables are separated by an underscore. The process of defining of reaches is explained in the [Signposts][2] and the [*ModifyTerrain* Wiki][5].
+    This folder contains `Condition` folders with parameter Rasters. The condition name begins with a 4-digit year number (e.g., `2018`), optionally followed by a 3-characters reach ID (e.g., `xyz`) and a feature layer indicator (e.g., `lyr10` for terraforming [features][2]). The syllables are separated by an underscore. The process of defining of reaches is explained in the [Signposts][2] and the [*ModifyTerrain* Wiki][5].
     
 -   **02\_Maps**\
     This folder contains a map `templates` subfolder that is copied by *River Architect*'s modules for processed conditions (e.g., `02_Maps/CONDITION/`) for [[Mapping]] of Rasters and Shapefiles. The following templates and folders may be modified:
     -   `symbology`\ contains a standard symbology layer file (`.lyrx`) for partially logarithmic lifespan classification
     -   `river_template.aprx` is the standard *ArcPro* project file, where developers recommend to adapt background image (layer) connections.
 
--   **Module (folder): [`RiverArchitect/EcoMorphology`][11]**\
-    [Eco-morphological analyses of restoration efforts][11].
-    -   *Not yet available (under construction based on @leogoesger's [FFF-connectors](https://github.com/leogoesger/FFF-connectors))*
-    -   `ecomy_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the **[[EcoMorphology]]* module.
-    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `ecomy_gui.py`.
+-   **Module (folder): [`RiverArchitect/Connectivity`](Connectivity)**\
+    [Connectivity analyses of restoration efforts](Connectivity).
+    -   `connect_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the [[Connectivity]] module.
 
 -   **Module (folder): [`RiverArchitect/GetStarted`](Signposts#getstarted)**\
     Prepare input *Conditions* from scratch or existing conditions.
@@ -91,7 +92,6 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `cThresholdDirector.py` provides the `ThresholdDirector()` class for reading threshold values from the "thresholds.xlsx" workbook.
     -   `feature_analysis.py` coordinates class and function calls.
     -   `lifespan_design_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the [*LifespanDesign*][3] module.
-    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `lifespan_design_gui.py`.
 
 -   **Module (folder): [`RiverArchitect/MaxLifespan`][4]**\
     [Maximum lifespan assessment of feature groups (concurring features)][4] 
@@ -104,20 +104,18 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `cActionAssessment.py` contains the GIS-based functional core that identifies optimum lifespans and associated features by processing lifespan/design `Raster` and `shape` files.
     -   `cFeatureActions.py` contains pointers to [river restoration feature](River-design-features) data in the [*LifespanDesign*][3] module.
     -   `cReadActionInput.py` contains functions for reading `*.inp` files from the `.templates` folder.
-    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `action_plannergui.py`.
 
 -   **Module (folder): [`RiverArchitect/ModifyTerrain`][5]**\
     [Performs half-automated terrain modifications and calculates excavation / fill volumes of terraforming features.][5]
     -   `Input` folder containing optional modified DEMs for volume difference assessment.
-    -   `Output` folder with sub-folders `Logfiles` and `Rasters` from individual module runs.
-    -   `Products` folder with sub-folders `Logfiles` and `Rasters` for manually storing results from relevant module runs.
+    -   `Output` folder with sub-folders `Rasters` from individual module runs.
     -   `.cache` folder occurs when the module is executed.
-    -   `.templates` folder contains additional Rasters, which are required by this module; other Rasters are loaded from `01_Conditions`.
-    -   `cModifyTerrain.py` contains GIS-based functional core for modifying DEM `Raster` files and calculating volumes using an ArcGIS "3D" extension.
+    -   `.templates` folder contains the [reach](RiverReaches)-defining workbook `computation_extents.xlsx`.
+    -   `cModifyTerrain.py` contains GIS-based functional core for modifying DEM `Raster`s.
     -   `modify_terrain_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the [*ModifyTerrain*][5] module
-    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `modify_terrain_gui.py` on Windows x64.
 
--   **Module (folder): [`RiverArchitect/HabitatEvaluation`][6]**\
+
+-   **Module (folder): [`RiverArchitect/SHArC`][6]**\
     [Creates Habitat Suitability Index Rasters / maps and quantifies annually usable habitat area for target fish species and a user-defined range of discharges][6].
     -   `CHSI` contains subfolders with with composite habitat suitability index Rasters for pre- and post-project `conditions`.
     -   `HSI` contains subfolders with with habitat suitability index `Rasters` for pre- and post-project `conditions`.
@@ -125,25 +123,33 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains spreadsheet templates for the quantification of annually usable habitat area and the definition of fish species, lifestages and associated habitat suitability curves.
     -   `cHSI.py` contains classes to calculate composite habitat suitability Rasters, hydraulic habitat suitability Rasters and interpolating the annual flow duration of considered discharges.
-    -   `habitat_gui.py` contains the class of this module.
+    -   `sharc_gui.py` contains the class of this module.
     -   `sub_gui_covhhsi.py` opens a new GUI window to create cover habitat suitability Rasters.
     -   `sub_gui_hhsi.py` opens a new GUI window to create hydraulic habitat suitability Rasters and determine associated annual flow duration.
-    -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `habitat_gui.py`.
 
 -   **Module (folder): [`RiverArchitect/ProjectMaker`][7]**\
-    Applies on results from *MaxLifespan* and *HabitatEvaluation*, as well as manual inputs to [calculate project cost-benefit metrics][7].
+    Applies on results from *MaxLifespan* and *SHArC*, as well as manual inputs to [calculate project cost-benefit metrics][7].
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains a template folder tree and template workbooks with unit cost tables, as well as sample application data that illustrate potential results of the module.
-    -   `cWUA.py` applies on *HabitatEvaluation* results, in particular *cHSI* Rasters for calculating AUA in the project area.
+    -   `cWUA.py` applies on *SHArC* results, in particular *cHSI* Rasters for calculating SHArea in the project area.
     -   `fFunctions.py` contains module-specific functions.
     -   `project_maker_gui.py` contains the class of this module.
     -   `s20_plantings_delineation.py` applies on [*MaxLifespan*][4] products for assessing most suitable vegetation plantings within the project area.
     -   `s21_plantings_stabilization.py` applies on [*MaxLifespan*][4] products and user-defined input parameters for mapping bioengineering futures required in order stabilize vulnerable vegetation plantings.
-    -   `s40_compare_wua.py` applies on [*HabitatEvaluation*][6] *cHSI* rasters used in `cWUA.py` for assessing the annually usable habitat area for a target fish species and lifestage within the project area.
+    -   `s40_compare_wua.py` applies on [*SHArC*][6] *cHSI* Rasters used in `cWUA.py` for assessing the annually usable habitat area for a target fish species and lifestage within the project area.
     -   `LAUNCH_Windows_x64.bat` is a batchfile that runs `project_maker_gui.py` on Windows x64.
 
+-   **Module (folder): [`RiverArchitect/VolumeAssessment`](VolumeAssessment)**\
+    [Calculates excavation / fill volumes of terraforming features.](VolumeAssessment)
+    -   `Output` folder for calculation results.
+    -   `.cache` folder occurs when the module is executed.
+    -   `.templates` folder contains `volume_template.xlsx`.
+    -   `cVolumeAssessment.py` contains GIS-based functional core for calculating volumes using an ArcGIS "3D" extension.
+    -   `volume_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the [*VolumeAssessment*](VolumeAssessment) module
+
+
 -   **Folder: [`Tools`][8]**\
-    Applies on results from [*MaxLifespan*][4] and [*HabitatEvaluation*][6], as well as manual inputs to calculate project cost-benefit metrics.
+    Applies on results from [*MaxLifespan*][4] and [*SHArC*][6], as well as manual inputs to calculate project cost-benefit metrics.
     -   `.cache` folder occurs temporarily when the module is executed.
     -   `.templates` folder contains a template workbooks for multiple purposes.
     -   `Products` folder contains results of any script in this folder.
@@ -152,10 +158,10 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     -   `cPoolRiffle.py` provides routines for designing self-sustaining pool-riffle channels.
     -   `fTools.py` is a set of functions used by other Python applications within this folder.
     -   `make_annual_peak.py` prepares required input data for statistic flow analyses and with the U.S. Army Corps of Engineers' [*HEC-SPP*][hecspp] software.
-    -   `make_annual_flow_duration.py` - *deprecated (will be removed)* creates flow duration curves (annual averages) for the assessment of AUA (deprecated). *A more sophisticated version of this function is integrated in the [[HabitatEvaluation]] module with options to limit flow duration assessments to fish-lifestage seasons.*
+    -   `make_annual_flow_duration.py` - *deprecated (will be removed)* creates flow duration curves (annual averages) for the assessment of SHArea (deprecated). *A more sophisticated version of this function is integrated in the [[SHArC]] module with options to limit flow duration assessments to fish-lifestage seasons.*
     -   `morphology_designer.py` creates design tables for self-sustaining pool-riffle channels (uses `cHydraulic.py` and `cPoolRiffle.py`).
     -   `run_make_….bat` are a batchfiles that run `make_….py` on Windows.
-    -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py` on Windows.
+    -   `run_morphology_designer.bat` is a batchfiles that runs `morphology_designer.py`.
 
 
 ## Program environment setup and batchfile modification<a name="raenv"></a>
@@ -166,7 +172,7 @@ The package is designed for an *ArcPro*s Python3 conda environment. Before launc
 
 2.  Check, and if necessary, replace the path to the good python interpreter:\
     *Default:* `"%PROGRAMFILES%\ArcGIS\Pro\bin\Python\Scripts\propy"`\
-    *Note:* *River Architect*'s [[EcoMorphology]] module requires `gdal` and `rasterio`. Therefore, developers recommend to create a new conda environment and to install these packages to that new environment:
+    *Note:* Future versions of *River Architect*'s will require `gdal` and `rasterio`. Therefore, developers recommend to create a new conda environment and to install these packages to that new environment:
       - Open "ArcPro" and click on the *Project* pane in the upper left corner
       - Click on the *Python* tab
       - Click on the *Manage Environments* button and on *Clone default* (or manually copy the default environment) to, for example, `C:\Python\envs\arcgispro-py3-cust`
@@ -180,8 +186,7 @@ The package is designed for an *ArcPro*s Python3 conda environment. Before launc
 4.  Set default application to open input file type documents ([`*.inp` files](LifespanDesign-input-files)):\
     *Go to folder `...\River Architect\LifespanDesign\.templates\` and right-click on `mapping.inp` to access the menu `Open with ...`. Choose any text editor, such as `Notepad`, `Texteditor` or `Notepad++` and click `OK`*.
 
-Apply the procedure repetitively to the `LAUNCH_Windows_x64.bat`-files stored in the module sub-folders for setting individual launches (tedious, and therefore, not recommended). Adapt the directories of the GUI creator according to the corresponding module GUI maker ending on `...gui.py`.\
-There is no standard easy way to import ArcGIS' `arcpy` package in Python running on UNIX platforms (Apple or Linux). Future versions of *River Architect* aim at using other packages for geodata processing, which will also run on UNIX platforms (we are currently experimenting with `gdal` and `qgis.core`).\
+There is no standard easy way to import ArcGIS' `arcpy` package in *Python* running on UNIX platforms (Apple or Linux). Future versions of *River Architect* aim at using other packages for geodata processing, which will also run on UNIX platforms (we are currently experimenting with `gdal` and `qgis.core`).\
 After editing the batch files, launch *River Architect* by double-clicking on `Start_River_Architect.bat`.
 
 
@@ -189,8 +194,8 @@ After editing the batch files, launch *River Architect* by double-clicking on `S
 ## Requirements<a name="req"></a>
 
 The execution of *River Architect* requires the following external packages to be installed, which are part of the standard *ArcPro* - *Python3* installation: `arcpy`, `arcpy.sa`, `argparse`,`glob`, `logging`, `os`, `shutil`, `subprocess` (not mandatory, also works without this package), and `tkinter`.\
-*River Architect* incorporates a modified version of [`openpyxl`](https://openpyxl.readthedocs.io/en/stable/), but a more proper way is installing `openpyxl` with *ArcPro*s [package manager](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-conda.htm). The [[EcoMorphology]] module additionally requires the `gdal` and `rasterio` packages (see [above](#raenv) instructions).\
-Furthermore, *River Architect* requires *ArcPro*s "Spatial Analyst" and "3D" (ModifyTerrain only) extensions. Another version of *River Architect* based on *QGIS* is planned for the future.
+*River Architect* incorporates a modified version of [`openpyxl`](https://openpyxl.readthedocs.io/en/stable/), but a more proper way is installing `openpyxl` with *ArcPro*s [package manager](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-conda.htm). Future versions may additionally require the `gdal` and `rasterio` packages (see [above](#raenv) instructions).\
+Furthermore, *River Architect* requires *ArcPro*s "Spatial Analyst" and "3D" ([[VolumeAssessment]] only) extensions. Another version of *River Architect* based on *QGIS* is planned for the future.
 
 Any folder beginning with a "." as for example `.cache` or `.idea` must not be modified or assessed by any other program, in particular during the execution of package methods. Files stored in `.templates` folders are directly called by the GUIs if user definitions are admitted.\
 At the end of an execution, the applied modules have created their output folders, which are indicated in the command prompt.
@@ -201,14 +206,14 @@ A spreadsheet editing software such as *Excel* or [*LibreOffice*][libreoffice] i
 
 ## Logfiles<a name="logs"></a>
 
-Logfiles `.log` are created in the module directories during every run task. These files contain time-stamped terminal messages of program activities, warnings and error messages. Thus, logfiles enable the user to review process duration and to trace back problems. The handling of potential errors and warning messages are listed in the [Troubleshooting Wiki][10]  with descriptions of problem sources (cause) and solutions (remedy).
+Logfiles `logfile.log` are created in the module directories during every run task. These files contain time-stamped terminal messages of program activities, warnings and error messages. Thus, logfiles enable the user to review process duration and to trace back problems. The handling of potential errors and warning messages are listed in the [Troubleshooting Wiki][10]  with descriptions of problem sources (cause) and solutions (remedy).
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
 [2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
