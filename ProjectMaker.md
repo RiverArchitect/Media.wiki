@@ -14,21 +14,21 @@ Project Maker
   * [Other civil engineering works](#pmciv)
   * [Other costs and remarks](#pmcadd)
 - [Mapping of construction elements](#pmmaps)
-- [Ecological benefit assessment (Calculate AUA)](#pmaua)
+- [Ecological benefit assessment (Calculate SHArea)](#pmSHArea)
   * [Additional input and requirements](#pmadd)
-  * [Run AUA calculation](#pmrunauan)
+  * [Run SHArea calculation](#pmrunSHArea)
   * [Output](#pmout)
 
 ***
 
 # Introduction to the Project Maker module<a name="pmintro"></a>
 
-The *ProjectMaker* module guides through the half-automated assessment of cost-relevant quantities and ecological project benefits. A "restoration plan" or project proposal for a restoration plan herein designates an isolated restoration measure in a river *REACH* at a selected site. *version*s of a restoration plan may refer to [terraforming](River-design-features#featoverview) options or other planning *CONDITION*s (year). A project proposal is prepared for (preliminarily) definite *version*s of a restoration plan including relevant [soil bioengineering restoration features](River-design-features#bioeng) (i.e., [vegetation plantings](River-design-features#plants) and stabilizing features including the placement of [angular boulders](River-design-features#rocks) and [engineered log jams](River-design-features#elj)) and it evaluates cost-relevant quantities. A project cost table uses the cost-relevant quantities for a preliminary cost assessment. The habitat utility in terms of net gain in **A**nnually **U**sable habitat **A**rea (**AUA**) for target fish species determines the project return in *"US\$ per \[acre or m<sup>2</sup>\] of newly created AUA"*. This Wiki page is organized as follows:
+The *ProjectMaker* module guides through the half-automated assessment of cost-relevant quantities and ecological project benefits. A "restoration plan" or project proposal for a restoration plan herein designates an isolated restoration measure in a river *REACH* at a selected site. *version*s of a restoration plan may refer to [terraforming](River-design-features#featoverview) options or other planning *CONDITION*s (year). A project proposal is prepared for (preliminarily) definite *version*s of a restoration plan including relevant [soil bioengineering restoration features](River-design-features#bioeng) (i.e., [vegetation plantings](River-design-features#plants) and stabilizing features including the placement of [angular boulders](River-design-features#rocks) and [engineered log jams](River-design-features#elj)) and it evaluates cost-relevant quantities. A project cost table uses the cost-relevant quantities for a preliminary cost estimate. The habitat utility in terms of net gain in **S**easonal **H**abitat **Area** (**SHArea**) for target fish species determines the project return in *"US\$ per \[acre or m<sup>2</sup>\] of newly created SHArea"*. This Wiki page is organized as follows:
 
  - [ProjectMaker GUI usage](#pmquick)
  - [Generate a project plan and run a cost-quantity assessment](#pmcq)
  - [Map final designs](#pmmaps)
- - [Calculate gain in AUA](#pmaua)
+ - [Calculate gain in SHArea](#pmSHArea)
 
 
 # Quick GUIde to a project assessment<a name="pmquick"></a>
@@ -39,13 +39,13 @@ Ensure that the following steps were executed in order to generate the required 
 
 -   If terraforming applies:
     -   The *REACH\_SiteName* restoration terraforming plan was verified with 2D hydrodynamic modeling
-    -   The *River Architect* package's [*ModifyTerrain*][5] module was applied to calculate excavation / fill volumes.
+    -   The *River Architect*'s [*VolumeAssessment*](VolumeAssessment) module was applied to calculate excavation / fill volumes.
 -   The [*LifespanDesign*][3] and [*MaxLifespan*][4] modules were executed for [plantings](River-design-features#plants) and [other bioengineering features](River-design-features#bioeng). Thus, the following directories should exist and contain plantings and other bioengineering rasters:
     -   [Plantings](River-design-features#plants):\
         `RiverArchitect/MaxLifespan/Products/Rasters/20XX_REACH_lyr20_plants/`
     -   [Other Bioengineering](River-design-features#bioeng):\
         `RiverArchitect/MaxLifespan/Products/Rasters/20XX_REACH_lyr20_[wood/boulders/bio]/`
--   The [*HabitatEvaluation*][6] module was applied to the pre-project (initial) condition and the "with implementation" condition.
+-   The [*SHArC*][6] module was applied to the pre-project (initial) condition and the "with implementation" ("as-built") condition.
 
 
 ## Main window set-up and run<a name="pmgui"></a>
@@ -121,7 +121,7 @@ Save and close `PROJECT/ProjectMaps.aprx`.
 
 # Cost quantity assessment and the cost master workbook<a name="pmcq"></a>
 
-The `REACH_stn_costs_version.xlsx` is subsequently referred to as the **cost master workbook**. The workbook is automatically generated as a template-copy and it contains two `cost ...` tabs. **Important:** As a function of the unit system (U.S. Customary or SI metric), **only keep the relevant cost worksheet and delete the other one** (see below figure). **Rename the retained costs tab to `costs`**.
+The `REACH_stn_assessment_vii.xlsx` is subsequently referred to as the **cost master workbook**. The workbook is automatically generated as a template-copy and it contains two `cost ...` tabs. **Important:** As a function of the unit system (U.S. Customary or SI metric), **only keep the relevant cost worksheet and delete the other one** (see below figure). **Rename the retained costs tab to `costs`**.
 
 ![pmdeltab](https://github.com/sschwindt/RiverArchitect/raw/master/images/deltab.PNG)
 
@@ -129,8 +129,8 @@ The prices contained in the cost master workbook are in US\$ and may be adapted 
 
 ## Terraforming<a name="pmterraf"></a>
 
-The [*ModifyTerrain*][5] module evaluated terrain excavation and fill volumes. [*ModifyTerrain*](ModifyTerrain#mtoutput) created workbooks featuring terraforming volumes in cubic meters / yards in the directory `RiverArchitect/ModifyTerrain/Output/Spreadsheets/CONDITION_volumes.xlsx` (see [*ModifyTerrain Wiki page*][5]). Optionally, these workbooks can be copied to a *`CONDITION\_volumes.xlsx` spreadsheet in the project folder.\
-Recall: *`CONDITION\_volumes.xlsx`* has to tabs: (1) *excavate\_YYYYMMDDHHhMM* and (2) *fill\_YYYYMMDDHHhMM*. Copy the terraforming volumes from either of these two spreadsheets to the cost master workbook's (*REACH\_stn\_costs\_vii.xlsx*) *terraforming\_volumes* spreadsheet (cells are highlighted, only values).\
+The [*VolumeAssessment*](VolumeAssessment) module evaluated terrain excavation and fill volumes. [*VolumeAssessment*](VolumeAssessment#workbook-spreadsheets) created workbooks featuring terraforming volumes in cubic meters / yards in the directory `RiverArchitect/VolumeAssessment/Output/PSEUDO_CONDITION_volumes.xlsx`. Optionally, these workbooks can be copied to a `PSEUDO_CONDITION_volumes.xlsx` workbook in the project folder.\
+Recall: *`PSEUDO_CONDITION_volumes.xlsx`* has to tabs: (1) *excavate\_YYYYMMDDHHhMM* and (2) *fill\_YYYYMMDDHHhMM*. Copy the terraforming volumes from either of these two spreadsheets to the cost master workbook's (*REACH\_stn\_costs\_vii.xlsx*) *terraforming\_volumes* spreadsheet (cells are highlighted, only values).\
 The template's unit costs of US\$ 23.00 per cubic yard (or EUR 23.00 per m<sup>3</sup>) include short transport distances (\< 1 km) and material storage. It is hypothesized that the smaller value (i.e., either the *excavate* or the *fill* volume) is incorporated in the costs of the higher value because the smaller volume can be reused on-site. The costs for terraforming are evaluated in cell *G8* of the *cost()* tab of *CONDITION*\_volumes.xlsx, based on the excavate and fill volumes that need to be copied to the *terraforming\_volumes* tab of *CONDITION*\_volumes.xlsx. The following formula applies (*vol* refers to the *terraforming\_volumes* spreadsheet):
 
 *costs!G8 = costs!D8 · max(vol!C5, vol!C6)*
@@ -195,51 +195,51 @@ The final project costs include site mobilization and demobilization as well as 
 
 Open `PROJECT/ProjectMaps.aprx` and go to the `Catalog` tab (typically on the right). Click on `> Layouts` and double-click on `REACH_SiteName_vii`. In the layout's *Contents* tab (typically on the left), select `Layers Map Frame` and double-click on every layer to define the correct dataset source files (`Source` tab) that result from the above described cost assessment. *Note: Layer groups do not have a `Source` tab*. Relevant shapefiles are stored in `PROJECT/Geodata/Shapefiles/` and relevant rasters are stored in `PROJECT/Geodata/Rasters/`. Export the map (*ArcPro*s `Catalog` -> right-click on `Layouts/REACH_SiteName_vii` -> select `Export to File...` ) to the project folder and name it `REACH_SiteName_vii_lyr2x.pdf` (proposition for consistent file naming).
 
-# Ecological benefit asessment (Calculate AUA)<a name="pmaua"></a>
+# Ecological benefit asessment (Calculate SHArea)<a name="pmSHArea"></a>
 
-The project costs are vetted against the net gain in annually usable habitat area for target fish species. The GUI's *Calculate Net **A**nnually **U**sable habitat **A**rea* routine calculates usable habitat from rasters that indicate where the composite Habitat Suitability Index (*cHSI*) is higher than a selected threshold value.
+The project costs are vetted against the net gain in annually usable habitat area for target fish species. The GUI's *Calculate Net **S**easonal **H**abitat **Area*** routine calculates usable habitat from rasters that indicate where the composite Habitat Suitability Index (*cHSI*) is higher than a selected threshold value.
 
 ## Additional input and requirements<a name="pmadd"></a>
 
-Every *cHSI* raster refers to a steady discharge within a flow duration curve. The expected flow exceedance duration per discharge bin multiplied with the usable habitat area is summed up to the [AUA](HabitatEvaluation#herunaua). The comparison of the existing (pre-project) and the "with implementation" (post-project) habitat suitability requires the following:
+Every *cHSI* raster refers to a steady discharge within a flow duration curve. The expected flow exceedance duration per discharge bin multiplied with the usable habitat area is summed up to the [SHArea](SHArC#herunSHArea). The comparison of the existing (pre-project) and the "with implementation" (post-project) habitat suitability requires the following:
 
 -   Both situations (pre- and post-project) were simulated in the 2D hydrodynamic model.
--   Flow duration curves for the project site were established (see [HabitatEvaluation Wiki page][6]):
-    -   A workbook template for flow duration curves is available in `RiverArchitect/HabitatEvaluation/FlowDurationCurves/flow_duration_templates.xlsx`
-    -   The [`Tools`][8] - folder contains the *`make_flow_duration.py`* script that analyses discharge series (mean daily discharge) of any length for producing the required format for AUA calculation. An example file of mean daily discharges for creating a flow duration curve with *make_flow_duration.py* is provided.
--   The *River Architect*'s [*HabitatEvaluation*][6] module was executed for both situations (pre- and post-project) to obtain [*cHSI* rasters](HabitatEvaluation#herunchsi).
+-   Flow duration curves for the project site were established:
+    -   A workbook template for flow duration curves is available in `RiverArchitect/SHArC/FlowDurationCurves/flow_duration_templates.xlsx`
+    -   The [`GetStarted`](GetStarted) tab contains the `Analyze Flow` tool for producing the required format for SHArea calculation in `00_Flows/CONDITION/`. 
+-   The *River Architect*'s [*SHArC*][6] module was executed for both situations (pre- and post-project) to obtain [*cHSI* rasters](SHArC#herunchsi).
 -   Example:
     -   The pre-project terrain DEM dates from 2008 and terrain modifications were performed based on the 2008 DEM in a reach called `rea`.
     -   Both DEMs, original and modified correspond to pre- and post-project conditions, respectively.
     -   Both DEMs were simulated in the 2D hydrodynamic model with discharges of 100, 200, 500, 1000, 2000, and 5000 cfs (or m<sup>3</sup>/s).
     -   The corresponding modelling results (flow depth and velocity) were stored in the directories `RiverArchitect/01_Conditions/CONDITION/` and `RiverArchitect/01_Conditions/CONDITION_rea_lyr10/`, respectively. The string `lyr10` refers to  terraforming according to the code naming conventions.
-    -   The *River Architect*'s [*HabitatEvaluation*][6] module applied to both situations with a *cHSI* threshold value of, for example, &theta; = 0.4. This threshold value means that all pixels with a *cHSI* value lower than 0.4 were considered as being non-habitat and the [*HabitatEvaluation*][6] module excludes these pixels from the *cHSI* rasters. Thus, the [*HabitatEvaluation*][6] module produced *cHSI* rasters that are stored in:
-        -   `RiverArchitect/HabitatEvaluation/AUA/Rasters/CONDITION/` (existing / pre-project)
-        -   `RiverArchitect/HabitatEvaluation/AUA/Rasters/CONDITION_rea_lyr10/` (with implementation / post-project)
-    -   The [*HabitatEvaluation*][6] module associated (relative) discharge duration and usable habitat areas with the rasters. For example, if the target fish species was Chinook salmon, juvenile lifestage (naming convention chj), the [*HabitatEvaluation*][6] module wrote the usable habitat area and discharge duration to the following workbooks:
-        -   `RiverArchitect/HabitatEvaluation/AUA/CONDITION_chj.xlsx`
-        -   `RiverArchitect/HabitatEvaluation/AUA/CONDITION_rea_lyr10_chj.xlsx`
+    -   The *River Architect*'s [*SHArC*][6] module applied to both situations with a *cHSI* threshold value of, for example, &theta; = 0.5. This threshold value means that all pixels with a *cHSI* value lower than 0.5 were considered as being non-habitat and the [*SHArC*][6] module excludes these pixels from the *cHSI* rasters. Thus, the [*SHArC*][6] module produced *cHSI* rasters that are stored in:
+        -   `RiverArchitect/SHArC/SHArea/Rasters/CONDITION/` (existing / pre-project)
+        -   `RiverArchitect/SHArC/SHArea/Rasters/CONDITION_rea_lyr10/` (with implementation / post-project)
+    -   The [*SHArC*][6] module associated (relative) discharge duration and usable habitat areas with the rasters. For example, if the target fish species was Chinook salmon, juvenile lifestage (naming convention `chju`), the [*SHArC*][6] module wrote the usable habitat area and discharge duration to the following workbooks:
+        -   `RiverArchitect/SHArC/SHArea/CONDITION_chju.xlsx`
+        -   `RiverArchitect/SHArC/SHArea/CONDITION_rea_lyr10_chju.xlsx`
 
-## Run AUA calculation<a name="pmrunaua"></a>
+## Run SHArea calculation<a name="pmrunSHArea"></a>
 
-When the above requirements are fulfilled, the *Project Proposal* GUI can assess the difference in usable habitat area between both situations (pre- and post-project, i.e., the net gain in AUA). For starting the calculation, define the above-described input data and confirm the calculation:
+When the above requirements are fulfilled, the *Project Proposal* GUI can assess the difference in usable habitat area between both situations (pre- and post-project, i.e., the net gain in SHArea). For starting the calculation, define the above-described input data and confirm the calculation:
 
--   Select a [fish species](HabitatEvaluation#hefish) corresponding to the one analyzed with the [*HabitatEvaluation*][6] module (e.g., *Chinook salmon*, *juvenile*). The `Select fish` button turns green after selecting a target *fish species* + *lifestage*.
+-   Select a [fish species](SHArC#hefish) corresponding to the one analyzed with the [*SHArC*][6] module (e.g., *Chinook salmon*, *juvenile*). The `Select fish` button turns green after selecting a target *fish species* + *lifestage*.
 -   Select an initial condition (pre-project) and confirm the selection (button turns green after selection).
 -   Select a condition after terraforming (with implementation / post-project) and confirm the selection (button turns green after selection.
--   Click on the *Calculate Net gain in Annually Usable habitat Area (AUA)* button to start the assessment.
+-   Click on the *Calculate Net gain in SHArea* button to start the assessment.
 
 The program will run in the background and prompts the calculation progress in the console window.
 
 ## Output<a name="pmiout"></a>
 
-After a successful run, a copy of the **cost master workbook** with the file name extension corresponding to the target fish automatically opens. For example, if the target fish was Chinook salmon -- juvenile, the copy of the workbook is ...`/REACH_stn_assessment_vii_chj.xlsx`.\
+After a successful run, a copy of the **cost master workbook** with the file name extension corresponding to the target fish automatically opens. For example, if the target fish was Chinook salmon -- juvenile, the copy of the workbook is ...`/REACH_stn_assessment_vii_chju.xlsx`.
 
-Moreover, the particular **usable areas associated with the available discharges were written** to `/Geodata/AUA_evaluation_chj.xlsx`.\
+Moreover, the particular **usable areas associated with the available discharges were written** to `/Geodata/SHArea_evaluation_chju.xlsx`.
 
-The discharge-related **shapefiles** with polygons of usable habitat area were saved as: `PROJECT/Geodata/Rasters/CONDITION/no_cover/NUM_aua_eval.shp`. `NUM` is an automated prefix added by the AUA evaluation routine. The association of the `NUM` shapefile with the corresponding discharge was logged to `PROJECT/Geodata/logfile_40.log`.\
+The discharge-related **shapefiles** with polygons of usable habitat area were saved as: `PROJECT/Geodata/Rasters/CONDITION/no_cover/NUM_SHArea_eval.shp`. `NUM` is an automated prefix added by the SHArea evaluation routine. The association of the `NUM` shapefile with the corresponding discharge was logged to `PROJECT/Geodata/logfile_40.log`.
 
-The cells *G3* and *I2/3* in `REACH_stn_assessment_vii_fish.xlsx` state the net gain in AUA and the project return in units of US\$ per acre (or m<sup>2</sup> per EUR or any other currency defined) net gain in AUA (comparison of pre-and post-project condition), respectively.
+The cells *G3* and *I2/3* in `REACH_stn_assessment_vii_FILI.xlsx` state the net gain in SHArea and the project return in units of US\$ per acre (or m<sup>2</sup> per EUR or any other currency defined) net gain in SHArea (comparison of pre-and post-project condition), respectively.
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
@@ -247,7 +247,7 @@ The cells *G3* and *I2/3* in `REACH_stn_assessment_vii_fish.xlsx` state the net 
 [3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
 [4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
 [5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
+[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
 [7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
 [8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
 [9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
