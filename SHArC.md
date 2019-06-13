@@ -1,10 +1,10 @@
 Seasonal Habitat Area Calculator (SHArC)
 ==================
 
-- [Introduction to Habitat Suitability evaluation](#introduction-to-habitat-suitability-evaluation)
+- [Introduction to Habitat Suitability evaluation](#heintro)
 - [Quick GUIde to habitat suitability evaluation](#hequick)
   * [Main window set-up and run](#main-window-set-up-and-run)
-  * [Input: Aquatic Ambiance for Fish](#hefish)
+  * [Input: Aquatic Ambiances for Fish](#hefish)
   * [Input: Define computation boundaries](#hebound)
   * [Input: HHSI](#hemakehsi)
   * [Input: Cover HSI](#hemakecovhsi)
@@ -13,28 +13,28 @@ Seasonal Habitat Area Calculator (SHArC)
   * [Calculate SHArea](#herunSHArea)
   * [Output and application in stream restoration projects](#heoutput)
   * [Quit module and logfile](#quit-module-and-logfile)
-- [Working principles](Habitat-working-principles#heprin)
-  * [Cover HSI: Substrate](Habitat-working-principles#subshsi)
-  * [Cover HSI: Boulder](Habitat-working-principles#bouhsi)
-  * [Cover HSI: Cobble](Habitat-working-principles#cobhsi)
-  * [Cover HSI: Streamwood](Habitat-working-principles#woohsi)
-  * [Cover HSI: Vegetation](Habitat-working-principles#veghsi)
-  * [Cover HSI combination methods](Habitat-working-principles#hecombinecov)
-  * [Usable habitat area calculation](Habitat-working-principles#hewuamethods)
-- [Modify Fish Template (Code modification)](Fish-modification#hecode)
+- [Working principles](SHArC-working-principles#heprin)
+  * [Cover HSI: Substrate](SHArC-working-principles#subshsi)
+  * [Cover HSI: Boulder](SHArC-working-principles#bouhsi)
+  * [Cover HSI: Cobble](SHArC-working-principles#cobhsi)
+  * [Cover HSI: Streamwood](SHArC-working-principles#woohsi)
+  * [Cover HSI: Vegetation](SHArC-working-principles#veghsi)
+  * [Cover HSI combination methods](SHArC-working-principles#hecombinecov)
+  * [Usable habitat area calculation](SHArC-working-principles#hewuamethods)
+- [Modify Fish Template (Code modification and structure of `Fish.xlsx`)](aqua-modification#hecode)
 
 ***
 
 # Introduction to Habitat Suitability evaluation<a name="heintro"></a>
 
 The *SHArC* module creates habitat suitability index (*HSI*) Rasters for various fish species and combines multiple HSI Rasters into a composite habitat suitability index Raster (*cHSI* or *CSI*). The habitat suitability index ranges between 0.0 and 1.0, according to [Bovee (1986)][bovee86]. It uses a threshold value for defining valuable habitat, which is initially set to 0.5 (i.e., *HSI* values between 0.0 and 0.5 or `NoData` are considered as *"non-habitat"* and values between 0.5 and 1.0 correspond to valuable habitat). 
-A minimum of three normal discharges within a seasonal flow duration curve should be provided (e.g., the *Q<sub>300</sub>*, *Q<sub>200</sub>* and *Q<sub>100</sub>* denote the flows that are exceeded during 300, 200 and 100 days per year, respectively). The module's [*HHSI* (Hydraulic Habitat Suitability Index) Raster generator](#hemakehsi) provides routines to produce seasonal flow duration curves from discharge series. The *SHArC* module uses the resulting seasonal flow exceedance probabilities that are associated with *cHSI* Rasters for summing up the surface where the *cHSI* is larger than the threshold value (of 0.5 by default). This surface corresponds to the [**S**easonal **H**abitat **Area** (**SHArea**)](#herunSHArea) in \[m<sup>2</sup> per season\] or \[acres per season\]. *Note* that **seasonal refers to the aquatic ambiance present during a user-defined fish-lifestage period** (see [definitions of aquatic ambiances for fish-lifestage](#hefish)). The module writes relevant flows, exceedance properties and the SHArea to `condition` related spreadsheets in the `SHArC/SHArea/` directory. This Wiki pages is organized as follows:
+A minimum of three normal discharges within a seasonal flow duration curve should be provided (e.g., the *Q<sub>300</sub>*, *Q<sub>200</sub>* and *Q<sub>100</sub>* denote the flows that are exceeded during 300, 200 and 100 days per year, respectively). The module's [*HHSI* (Hydraulic Habitat Suitability Index) Raster generator](#hemakehsi) provides routines to produce seasonal flow duration curves from discharge series. The *SHArC* module uses the resulting seasonal flow exceedance probabilities that are associated with *cHSI* Rasters for summing up the surface where the *cHSI* is larger than the threshold value (of 0.5 by default). This surface corresponds to the [**S**easonal **H**abitat **Area** (**SHArea**)](#herunSHArea) in \[m<sup>2</sup> per season\] or \[acres per season\]. *Note* that **seasonal refers to the aquatic ambiance present during a user-defined fish-lifestage period** (see [definitions of aquatic ambiances for fish-lifestage](#hefish)). The module writes relevant flows, exceedance properties and the SHArea to `CONDITION`-related spreadsheets in the `SHArC/SHArea/` directory. This Wiki pages is organized as follows:
 
  - [Quick Guide](#hequick) to the application of the GUI.
 
- - [Working principles](Habitat-working-principles#heprin) of the habitat assessment.
+ - [Working principles](SHArC-working-principles#heprin) of the habitat assessment.
 
- - [Modify Fish templates (Code modification possibilities)](Fish-modificiation#hecode).
+ - [Modify the `Fish.xlsx` template and Code modification](aqua-modificiation#hecode).
 
 *Note that the SHArC module has no own mapping function. cHSI Rasters may be mapped with the project assessment templates of the ProjectMaker module.*
 
@@ -74,7 +74,8 @@ All definitions made in this workbook need to respect the default workbook struc
 
 - Cover (vegetative) in row 84 to 85. `Rad.` defines the radius around single `Plants` or `Wood` placements, where habitat improves by an HSI value.
 
-- Fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The lifestage names are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. Note that this dictionary defines the relative column numbers that are added to the column where the fish name is defined (e.g., for name=*Chinook Salmon*, the start column is "C" and the *spawning*-column is "C+1"="D", while the "fry"-column is "C+3"="F" and so on).
+- Fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The lifestage names are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}` (see [known issues](Troubleshooting#issues)). This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. Note that this dictionary defines the relative column numbers that are added to the column where the fish name is defined (e.g., for name=*Chinook Salmon*, the start column is "C" and the *spawning*-column is "C+1"="D", while the "fry"-column is "C+3"="F" and so on).
+
 
 The `Season start` and `Season end` dates are important in the flow duration generation for *HHSI* curves. For the consideration of entire hydrological years (or [water years](https://en.wikipedia.org/wiki/Water_year)), define `Season start` as `1-Oct` and `Season end` as `30-Sep` (in the United States and Switzerland, in Germany from `1-Nov` to `31-Oct` according to the definition of an *Abflussjahr* in the [DIN 4049](https://www.din.de/en/getting-involved/standards-committees/naw/standards/wdc-beuth:din21:1987523)). Hydrological / water years are defined based on the assumption that water resources are smallest in fall. Fish seasons are relevant for habitat assessment because fish grows and a lifestage (e.g., juvenile) may not be relevant for the entire year (that means: possibly not use the entire year).
 
@@ -193,10 +194,9 @@ The resulting *Time series - Aquatic Ambiance Area* will be produced in `SHArC/S
 
 ## Output and application in riverscape habitat enhancement projects<a name="heoutput"></a>
 
-
-The `RiverArchitect/SHArC/SHArea/CONDITION_FILI.xlsx` workbook contains the key outputs of this module. The usable habitat area, related to analyzed discharges, in column `G` and their sum (*SHArea*) in cell `J2` are important figures for comparing two situations (`CONDITIONS`).\
-For example, a relevant question can be "What was the annually usable habitat area for juvenile Chinook salmon in the year 2008 compared with 2014?" Comparing both the SHArea in `2008_sharea_chju.xlsx` and the *SHArea* in `2014_sharea_chj.xlsx` answers the question.\
-Another relevant question may be "How much did terraforming increase *SHArea*?". To answer this question, the habitat conditions of a (hydraulic) `condition` need to be evaluated based on 2D hydrodynamic model outputs for multiple discharges within the annual flow duration curve. Then, layer 1 terraforming features (see [Signposts][2] and the [*ModifyTerrain*][5] module) need to be implemented into the DEM of the `CONDITION`. The 2D hydrodynamic model needs to be re-run using the modified DEM and the same set of multiple annual flow duration discharges. Based on the sets of hydraulic Rasters (flow depth and velocity), the *SHArC* module can compute the *SHArea* for both conditions and selected fish species (e.g., *SHArea* of a 2014 DEM for juvenile Chinook salmon is originally calculated in `2014_sharea_chju.xlsx` and the *SHArea* of the modified (terraformed) 2014 DEM will be contained in `2014_lyr10_sharea_chju.xlsx`). Comparing the `J2` cells of both workbooks reveals the net gain in *SHArea*. When multiple restoration variants have to be compared, the net gain in *SHArea* of all variants can be vetted against construction costs to obtain a price in terms of US\$ per m<sup>2</sup> (or acre) gained in *SHArea*.
+The `RiverArchitect/SHArC/SHArea/CONDITION_FILI.xlsx` workbook contains the key outputs of this module. The usable habitat area, related to analyzed discharges, in column `G` and their sum (*SHArea*) in cell `J2` are important figures for comparing two situations (`CONDITION`s).\
+For example, a relevant question can be "What was the annually usable habitat area for juvenile Chinook salmon in the year 2008 compared with 2014?" Comparing both the SHArea in `2008_sharea_chju.xlsx` and the *SHArea* in `2014_sharea_chju.xlsx` answers the question.\
+Another relevant question may be "How much did terraforming increase *SHArea*?". To answer this question, the habitat conditions of a (hydraulic) `CONDITION` need to be evaluated based on 2D hydrodynamic model outputs for multiple discharges within the annual flow duration curve. Then, layer 1 terraforming features (see [Signposts][2] and the [*ModifyTerrain*][5] module) need to be implemented into the DEM of the `CONDITION`. The 2D hydrodynamic model needs to be re-run using the modified DEM and the same set of multiple annual flow duration discharges. Based on the sets of hydraulic Rasters (flow depth and velocity), the *SHArC* module can compute the *SHArea* for both conditions and selected fish species (e.g., *SHArea* of a 2014 DEM for juvenile Chinook salmon is originally calculated in `2014_sharea_chju.xlsx` and the *SHArea* of the modified (terraformed) 2014 DEM will be contained in `2014_lyr10_sharea_chju.xlsx`). Comparing the `J2` cells of both workbooks reveals the net gain in *SHArea*. When multiple restoration variants have to be compared, the net gain in *SHArea* of all variants can be vetted against construction costs to obtain a price in terms of US\$ per m<sup>2</sup> (or acres) gained in *SHArea*.
 
 ## Quit module and logfile<a name="hequit"></a>
 
