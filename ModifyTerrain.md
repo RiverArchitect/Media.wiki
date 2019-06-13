@@ -11,20 +11,18 @@ Modification of terrain (terraforming)
   * [Output](#mtoutput)
   * [Mapping](#mtmap)
 - [Working principles](#mtprin)
-- [Code modification: ](#mtcode)
+- [Code modification](#mtcode)
+***
 
-  ***
-
-# Introduction to the ModifyTerrain module<a name="mtintro"></a>
+# Introduction<a name="mtintro"></a>
 
 The *ModifyTerrain* module can remodel the terrain DEM according to [widen (berm setback)](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) and [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) threshold values to enable plantings. While the input DEMs are not necessarily required to be part of a *River Architect* [*Condition*](Signposts#conditions), the definition of [*Condition*](Signposts#conditions)s is still required because the module uses maximum lifepsan maps and depth to groundwater Rasters. The module produces modified Raster DEMs, and `pdf`-maps. This wiki explains the module application in the following sections:
 
  - [Quick Guide](#mtquick) to the application of the GUI with descriptions of input requirements and output descriptions.
 
- - [Outputs and procedures for pdf-map generation](#mtprin).
+ - [Outputs](#mtoutput).
 
  - [Code conventions and extension](#mtcode).
-
 
 
 # Quick GUIde to terrain assessment<a name="mtquick"></a>
