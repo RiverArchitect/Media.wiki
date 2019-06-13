@@ -28,7 +28,7 @@ The *River Architect* differentiates between feature layers that actively modify
 
 ![thresholds](https://github.com/sschwindt/RiverArchitect/raw/master/images/threshold_values_illu.png)
 
-Changes in this workbook should limit to cells with `INPUT`-type formatting and only `Feature Names` and `FeatureID`s of vegetation plantings should be modified. Other modifications may cause calculation instabilities or program crashes. The following list provides an overview on default features, where *shortname*s occur in output file names of Rasters, layouts, PDF-maps, and spreadsheets and plantings
+Changes in this workbook should limit to cells with `INPUT`-type formatting and only `Feature Names` and `FeatureID`s of vegetation plantings should be modified. Other modifications may cause calculation instabilities or program crashes. The following list provides an overview of default features, where *shortname*s occur in output file names of Rasters, layouts, PDF-maps, and spreadsheets and plantings
 
 -   **Terraforming features** modify the terrain elevation:
     -   Backwater, representative for swale and slackwater creation (*shortname: backwt*)
@@ -45,9 +45,9 @@ Changes in this workbook should limit to cells with `INPUT`-type formatting and 
 -   **Other bioengineering features** have a direct effect on habitat suitability and stabilize terrain modifications (framework features). These features are considered:
     -   Streamwood, engineered log jams (ELJ) and large woody material (LWM) placement including rootstocks (*shortname: elj*)
     -   Angular boulders (rocks), representative for bolder or rock placements (*shortname: rocks*)
-    -   Other soil-bioengineering for terrain (slope) stabilization comprise for instance brush layers and / or fascines (*shortname: bio*)
+    -   Other soil-bioengineering for terrain (slope) stabilization comprises for instance brush layers and / or fascines (*shortname: bio*)
 
--   **Longitudinal connectivity features** enhance the stability of (artificial) river systems that result from the above feature applications:
+-   **Connectivity features** enhance the stability of (artificial) river systems that result from the above feature applications:
     -   Sediment Replenishment for restoring sediment continuity (instream, *shortname: gravin*)
     -   Stockpiles of gravel or Gravel Augmentation  for restoring sediment continuity(on banks or floodplain, *shortname: gravou*)
     -   Incorporation of Fine Sediment in soils to increase the survivorship of plantings (*shortname: fines*)   
@@ -61,7 +61,7 @@ In addition, the *River Architect* provides the option of limiting restoration f
 
 # Predefined features and hypotheses<a name="feat"></a>
 
-The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2017-condition (cf. [Schwindt et al. 2019][schwindt19]). For the topographic change, scour and fill rates are considered over a 3-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
+The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2017-condition (cf. [Schwindt et al. 2019][schwindt19]). For the topographic change, scour and fill rates are considered over a 3-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below-stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
 
 ## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
 
@@ -104,7 +104,7 @@ The energy slope maps result from computing the theoretic energy height maps as 
 The creation of artificial backwaters and swales, or more generally calm water zones, makes sense where the stream power is low and the observed topographic changes are small. The following parameters identify relevant areas for backwater creation:
 
 -   `u` with a threshold of 0.03 m/s (0.1 fps).
--   `mobile_grains` with frequency threshold of 5 years (in the sample case) 
+-   `mobile_grains` with a frequency threshold of 5 years (in the sample case) 
 -   `taux` with a threshold of *&tau;<sub>\*,cr</sub>* threshold of 0.047.
 -   `tcd` with `scour` and `fill` thresholds of >= 0.03 m (0.1 ft) multiplied with the number of observation years (if a topographic change raster includes scour / fill observed over multiple years).
 -   `mu` using the inclusive method with `mu_good = ["agriplain", "backswamp", "mining pit", "pond", "pool", "slackwater", "swale"].`
@@ -126,7 +126,7 @@ The **lifespan maps** of bioengineering features can take three values:
 
 ## Berm Setback / Widen<a name="berms"></a>
 
-Berms are artificial lateral confinements that are represented by man-made bars and dikes. Also, levees represent a lateral confinement but their flood protection-function should not be deleted, and therefore, levees are not considered for setback action. The code replaces the keyword "Bermsetback" with "Widen" because the removal of lateral confinements represents a river widening.
+Berms are artificial lateral confinements that are represented by man-made bars and dikes. Also, levees represent lateral confinement but their flood protection-function should not be deleted, and therefore, levees are not considered for setback action. The code replaces the keyword "Bermsetback" with "Widen" because the removal of lateral confinements represents a river widening.
 
 -   `mu` using the inclusive method with `mu_good = ["bank", " floodplain ", "high floodplain", "island floodplain ", "island high floodplain ", " lateral bar", "levee", "spur dike", "terrace"]`.
 -   `det` detrended DEM with a lower limit of 5.2 m (17 ft) and an upper limit of 7.6 m (25 ft).
@@ -145,7 +145,7 @@ Lifespan maps and design maps are created for streamwood placement and engineere
 
 **Design maps**
 
--   `h` is used to computed the minimum required log diameter to avoid motion for a *n*-years flood (sample case: *n* = 10).
+-   `h` is used to computed the minimum required log diameter to avoid motion for an *n*-years flood (sample case: *n* = 10).
 
 Regarding morphological units, riffle-pool and plane bed morphologies are favorable for streamwood placement, where side channel and tributary systems are not convenient for wood placement. Streamwood inclusive list is defined as\
 `mu_good = ["riffle", "riffle transition", "pool", "floodplain", "island floodplain", "lateral bar", "medial bar", "run"]`\
@@ -235,7 +235,7 @@ The survival analysis of plantings assumes a general cutting length of min. 2.1 
 	   * `tcd` - `scour` >= 0.1 m (0.2 ft)      
 	+  The base case applies sample values of a minimum cutting length of 7 ft (2.1 m), a topographic change observation period length of 3 years and a planting depth of 80\% (0.8) of the cutting length.
 
-Some of the above-listed studies on plant stability refer to sand-bed rivers, where scour depths are likelier to be achieved than in gravel bed rivers (e.g., [Wilcock 1988][wilcock88], [Bywater-Reyes et al. 2015][bywater15]). Threshold values from studies including data from sand-beds ([Stromberg et al. 1993][stromberg93], [Wilcox and Shafroth 2013][wilcox13], [Kui and Stella 2016][kui16a]) require a safety factor of 2 to 4 regarding scour, as the root-plant surfaces are higher in the finer sand beds. The increased contact surface causes a higher stability (i.e., the required drag forces for uprooting in gravel/cobble bed rivers are 2-4 times lower) ([Politti et al. 2018][politti18]).
+Some of the above-listed studies on plant stability refer to sand-bed rivers, where scour depths are likelier to be achieved than in gravel-bed rivers (e.g., [Wilcock 1988][wilcock88], [Bywater-Reyes et al. 2015][bywater15]). Threshold values from studies including data from sand-beds ([Stromberg et al. 1993][stromberg93], [Wilcox and Shafroth 2013][wilcox13], [Kui and Stella 2016][kui16a]) require a safety factor of 2 to 4 regarding scour, as the root-plant surfaces are higher in the finer sand beds. The increased contact surface causes higher stability (i.e., the required drag forces for uprooting in gravel/cobble bed rivers are 2-4 times lower) ([Politti et al. 2018][politti18]).
 
 More information on depth to groundwater `d2w` requirements can be derived from [The Nature Conservancy's website][ncw19] ([Plant Rooting Depth Database](https://groundwaterresourcehub.org/public/uploads/pdfs/Plant_Rooting_Depth_Database_20180419.xlsx)).
 Indigenous plant species can be found on regional / country-specific websites listed in the following table (source: [Schwindt et al. 2019][schwindt19], supplemental material).
@@ -313,7 +313,7 @@ From a parametric point of view, side cavities make sense at channel banks to cr
 
 -   `tcd`
 	+ `fill` threshold value of 0.3 m (1 ft) multiplied with the number of observation years (i.e., if the `fill` raster includes information over multiple years) 
-	+ `scour` threshold of 30.5 m (100 ft) marks an arbitrarily chosen values that leads to the exclusion of all fill-prone sites, where side cavities may be easily buried.
+	+ `scour` threshold of 30.5 m (100 ft) marks an arbitrarily chosen value that leads to the exclusion of all fill-prone sites, where side cavities may be easily buried.
 -   `mu` using the inclusive method with `mu_good = ["bank", "cutbank", "lateral bar", "spur dike", "tailings"]`.
 
 
@@ -353,7 +353,7 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
 
 -   `tcd` - `fill`, where the fill rate does not exceed the threshold value defined in the [thresholds workbook](#introduction-and-feature-groups).
 -   `taux` the critical dimensionless bed shear stress should be smaller than in the threshold values defined in the [thresholds workbook][3].
--   `sidech` needs to be a manually created *GeoTIFF* (or GRID) raster in the `01_Conditions/condition/` directory. The delineation is typically made in a shape file, which is then converted into a raster file. The delineation criteria are [Van Denderen et al. 2017][vandenderen17]:
+-   `sidech` needs to be a manually created *GeoTIFF* (or GRID) raster in the `01_Conditions/CONDITION/` directory. The delineation is typically made in a shape file, which is then converted into a raster file. The delineation criteria are [Van Denderen et al. 2017][vandenderen17]:
     +   Side channel intakes are situated at the outer bank, downstream of outer bends or at the inner bank, inside mild inner bends
     +   A side channel should be longer than the main channel to avoid cutting off the main channel
     +   Structures should be placed in the side channel to control the flow re-partitioning and to avoid flow separation in the main channel.
@@ -363,13 +363,13 @@ Unless this problem is not solved, the package indicates the adequacy of side ch
 # Define new and modify existing features<a name="modfeat"></a>
 The workbook `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx` contains pre-defined features and defines feature names as well as features IDs, which can be modified if needed. The workbook can be accessed either by clicking on the [*LifespanDesign*][3] GUI's "Modify survival threshold values" button (or directly from the above directory).\
 Modifications of feature IDs and names require careful consideration because the packages apply analysis routines as a function of the features *Python* classes. Changing feature names and parameters and IDs only provides the possibility of renaming features and modifying threshold values, as well as the unit system. The feature IDs are internal abbreviations, which also determine the names of output Rasters, shapefiles, and maps. Editing feature evaluations (e.g., adding
-an analysis routines) requires changes in the *Python* code as explained on the [*LifespanDesign*][3] pages.\
+analysis routines) requires changes in the *Python* code as explained on the [*LifespanDesign*][3] pages.\
 The workbook enables changing vegetation plantings species in columns `J` to `M`. The following columns are associated with distinct feature layers (cf. definitions in the [feature overview section](#featoverview)) in the workbook:
 
 -   Terraforming features: Columns `"E"`, `"F"`, `"G"`, `"H"`, `"I"`.
 -   Plant features: Columns `"J"`, `"K"`, `"L"`, `"M"`.
 -   Other Bioengineering features: Columns `"N"`, `"O"`, `"P"`.
--   Maintenance features: Columns `"Q"`, `"R"`, `"S"`.
+-   Connectivity features: Columns `"Q"`, `"R"`, `"S"`.
 
 Detailed instructions for the usage of `threshold_values.xlsx` is provided in the [*LifespanDesign*](LifespanDesign#interface-and-choice-of-features) module, where also more information on threshold values is provided. If the spreadsheet is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
 `RiverArchitect/LifespanDesign/.templates/threshold_values - Copy.xlsx`
