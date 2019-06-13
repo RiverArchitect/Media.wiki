@@ -13,7 +13,7 @@
 # Get Started<a name="getstarted"></a><a name="conditions"></a>
 
 
-*River Architect*'s  first tab invites the user for the creation of *Conditions*.
+*River Architect*'s first tab invites the user for the creation of *Conditions*.
 
 ![ragui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start.PNG)
 
@@ -63,7 +63,7 @@ The flow depth and velocity Rasters may require manual renaming to adapt to the 
 
 ## Populate Condition<a name="pop-condition"></a>
 
-*Condition* - wise Morphological Unit, Depth to Groundwater, and Detrended DEM Rasters add consistence to the analyses of all modules. The `Populate Condition` popup window invites the user to define a *Condition* to be populated, and subsequently to created the following Rasters:
+*Condition* - wise Morphological Unit, Depth to Groundwater, and Detrended DEM Rasters add consistency to the analyses of all modules. The `Populate Condition` popup window invites the user to define a *Condition* to be populated, and subsequently to create the following Rasters:
 
 - Morphological Unit, 
 - Depth to Groundwater, and 
@@ -94,7 +94,7 @@ Automation of [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-d
  -  A flow depth Raster (in arid regions) marks the level for relative elevations. Designers may have different reasons for choosing the relevant flow depth Raster (low flows for habitat enhancement or high flows for flood protection), and therefore, no recommendation is made here.
 
 ## Analyze Flows<a name="ana-flows"></a>
-The sustainabilty (lifespan) and ecohydraulic analyses require hydraulic data related to discharges (flows) and the return period. The *Analyze Discharge* pop-up window guides through the creation of flow-metadata files that link hydraulic Raster names with flows and return periods for a *Condition*. *Analyze Discharge* looks for flow depth and velocity Rasters in a selected *Condition*, extracts the flow quantity, and creates a template workbook in the *Condition* folder. For this purpose, hydraulic (flow depth and velocity) Rasters must be named according to the [Geofile name convetions](#terms) (i.e., flow depth Rasters = "hQQQQQQ.tif" and flow velocity Rasters = "uQQQQQQ.tif").
+The sustainability (lifespan) and ecohydraulic analyses require hydraulic data related to discharges (flows) and the return period. The *Analyze Discharge* pop-up window guides through the creation of flow-metadata files that link hydraulic Raster names with flows and return periods for a *Condition*. *Analyze Discharge* looks for flow depth and velocity Rasters in a selected *Condition*, extracts the flow quantity, and creates a template workbook in the *Condition* folder. For this purpose, hydraulic (flow depth and velocity) Rasters must be named according to the [Geofile name convetions](#terms) (i.e., flow depth Rasters = "hQQQQQQ.tif" and flow velocity Rasters = "uQQQQQQ.tif").
 
 ![raq](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_flows.PNG)
 
@@ -131,7 +131,7 @@ An Integer boundary Raster with On-values (Integer 1) and Off-values (Integer 0)
 ## Generate Input File(s) (.inp) <a name="inpfile"></a>
 Lifespan mapping uses input files (.inp) to identify relevant Rasters and (flood) return periods. Given that `Analyze Flow` was previously executed for a *Condition*, an input file can be generated with the `Make Input File` tool.
 
-The resulting `input_definitions.inp` is stored on the directory `RiverArchitect/01_Conditions/CONDITION/`. `input_definitions.inp` contains information about lifespan duration and Raster names, which link to Rasters containing spatial information as described on the [Parameters](LifespanDesign-parameters) Wiki page. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). Verify that every `input_definitions.inp` created contains the following definitions (line by line):
+The resulting `input_definitions.inp` is stored on the directory `RiverArchitect/01_Conditions/CONDITION/`. `input_definitions.inp` contains information about lifespan duration and Raster names, which link to Rasters containing spatial information as described on the [Parameters](LifespanDesign-parameters) Wiki page. The order of definitions and lines must not be changed to ensure the proper functioning of the module. Enter or change the information in the corresponding lines, only between the "=" and the "*\#*" signs (the input routines uses these signs as start and end identifiers for relevant information). Verify that every `input_definitions.inp` created contains the following definitions (line by line):
 
 |Line No.| [Par.](LifespanDesign-parameters) | Description|
 |:-------|:-------------|:-----------|
@@ -143,7 +143,7 @@ The resulting `input_definitions.inp` is stored on the directory `RiverArchitect
 | Line 10 | `det`  | One raster name defining the detrended DEM raster|
 | Line 11 | `u`	| Comma-separated list defining flow velocity rasters corresponding to discharge return periods (Line4); replace missing rasters by double quotation marks, for example, when `u` rasters of a return period list of five entries are not available for entries 2 and 4, `... = u001000, "", u003000, "", u005000 # ...`. However, ensure that at least two `u` rasters are defined. The `00Q000` identifier relates to the underlying discharge in thousand cfs or m<sup>3</sup>/s (see [Geofile name conventions](#terms)).|
 | Line 12 | `h`	| Comma-separated list defining flow depth rasters corresponding to discharge return periods (Line 4); replace missing rasters by double quotation marks, for example, when `h` rasters of a return period list of six entries are not available for entries 2, 3 and 5, type `... = h001000, "", "", h004000, "", h006000 # ...`. Ensure that at least two `h` rasters are defined. The `00Q000` identifier relates to the underlying discharge in thousand cfs or m<sup>3</sup>/s (see [Geofile name conventions](#terms)).|
-| Line 13 | Grain ssize| One raster name defining the raster containing mean grain diameters (typically `dmean`; pay attention on raster units: use feet for U.S. customary and m for S.I.)|
+| Line 13 | Grain ssize| One raster name defining the raster containing mean grain diameters (typically `dmean`; pay attention to raster units: use feet for U.S. customary and m for S.I.)|
 | Line 14 | `mu`  | One raster name delineating morphological units according to the definitions in Sec. \ref{sec:par}|
 | Line 15 | `d2w` | One raster name defining the depth to groundwater table|
 | Line 16 | `dem` | One raster name defining the digital elevation model|
@@ -163,7 +163,7 @@ The program uses the reference coordinate system and projection defined in the `
 
 
 # Geofile (Raster) conventions<a name="terms"></a>
-The input Rasters need to be in **GeoTIFF** (*.tif*) format, notably, a `raster_name.tif` file. _Note that River Architect is designed to also handle Esri's GRID format, but the primary raster file type should be GeoTIFF_. Depth Raster names must start with `h` and velocity Raster names must start with `u`, followed by a six digit discharge `QQQQQQ`, which is independent of the unit system. For example, a flow depth Raster associated with a discharge of 55 m³/s needs to be called `h000055.tif` and a velocity Raster associated with a discharge of 11000 m³/s needs to be called `u011000.tif`. Likewise, a flow depth Raster associated with a discharge of 55 cfs needs to be called `h000055.tif`. The Raster names ignore discharge value digits after the decimal point. Moreover, every flow depth Raster requires a matching velocity Raster and vice verse (e.g., `h000055.tif` requires a Raster called `u000055.tif`).\
+The input Rasters need to be in **GeoTIFF** (*.tif*) format, notably, a `raster_name.tif` file. _Note that River Architect is designed to also handle Esri's GRID format, but the primary raster file type should be GeoTIFF_. Depth Raster names must start with `h` and velocity Raster names must start with `u`, followed by a six-digit discharge `QQQQQQ`, which is independent of the unit system. For example, a flow depth Raster associated with a discharge of 55 m³/s needs to be called `h000055.tif` and a velocity Raster associated with a discharge of 11000 m³/s needs to be called `u011000.tif`. Likewise, a flow depth Raster associated with a discharge of 55 cfs needs to be called `h000055.tif`. The Raster names ignore discharge value digits after the decimal point. Moreover, every flow depth Raster requires a matching velocity Raster and vice verse (e.g., `h000055.tif` requires a Raster called `u000055.tif`).\
 **Note the importance of `back.tif` for calculation extents.**
 
 # Manual input data preparation<a name="inputs"></a>
@@ -175,7 +175,7 @@ Con((IsNull(”hQQQQQQ.tif”)== 1), (IsNull(”hQQQQQQ.tif”)∗ 0), Float(”
 
 The `QQQQQQ` strings indicate that the formulae need to be applied to all `h` and `u` Rasters.\
 Relevant Raster names for calculation are defined in an input file ([`.inp`](#inpfile)) of the [*LifespanDesign*][3] module (input section see for details and definitions). More Rasters indicating morphological units (e.g., [Wyrick and Pasternack 2014][wyrick14]) or topographic change (e.g., [Carley et al. 2012][carley12]) as well as a detrended digital elevation model (DEM), surface grain size estimate and a depth to groundwater Raster are (optionally) required.\
-*River Architect* can be downdloaded with example data. The input files of the example case (defined in the [*.inp* files](#inpfile)) represent a patch of a Californian gravel-cobble bed river in 20XX. The sample case includes a set of Rasters for flood scenarios corresponding to flood return periods of <1.0, 1.0, 1.1, 1.4, 2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, and 50.0 years, as well as a couple of annual discharges for habitat assessments. The below listed Rasters are available in GeoTIFF format in `01_Conditions/20XX_sample/` for the sample case `condition` = `20XX_sample`. *Italic font* indicates *optional* Rasters, which are, however, recommended to use because they significantly increase the pertinence of lifespan maps; Rasters written in **bold font** font are **required** for *River Architect* to work. The Raster names correspond to the above-described naming conventions.
+*River Architect* can be downloaded with example data. The input files of the example case (defined in the [*.inp* files](#inpfile)) represent a patch of a Californian gravel-cobble bed river in 20XX. The sample case includes a set of Rasters for flood scenarios corresponding to flood return periods of <1.0, 1.0, 1.1, 1.4, 2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, and 50.0 years, as well as a couple of annual discharges for habitat assessments. The below listed Rasters are available in GeoTIFF format in `01_Conditions/20XX_sample/` for the sample case `condition` = `20XX_sample`. *Italic font* indicates *optional* Rasters, which are, however, recommended to use because they significantly increase the pertinence of lifespan maps; Rasters written in **bold font** font are **required** for *River Architect* to work. The Raster names correspond to the above-described naming conventions.
 
 | **Flow velocity** | (in fps or m/s) |
 | ---------------------------------- | :--------- |
