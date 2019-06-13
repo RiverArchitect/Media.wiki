@@ -4,9 +4,9 @@ Error messages and Troubleshooting
 # Known issues<a name="issues"></a>
 We do our very best to program *River Architect* as robust and flexible as possible. *River Architect*'s stepwise development nevertheless led to a few restrictions in its freedom of use, which are caused by a couple of hard-code sequences. The following limitations because of hard-coding are known and will be fixed in future versions:
 
- - [Get Started][2]: The Morphological Unit delineation is hard-coded in the `MU` class (`RiverArchitect/.site_packages/riverpy/cMorphUnity.py`) function def calculate_mu_baseflow(...)`. The defined values refer to [Wyrick and Pasternack 2014](https://www.sciencedirect.com/science/article/pii/S0169555X14000099) and are in US customary units.
+ - [Get Started][2]: The Morphological Unit delineation is hard-coded in the `MU` class (`RiverArchitect/.site_packages/riverpy/cMorphUnit.py`) function def calculate_mu_baseflow(...)`. The defined values refer to [Wyrick and Pasternack 2014](https://www.sciencedirect.com/science/article/pii/S0169555X14000099) and are in US customary units.
 
- - [[SHArC]]: Aquatic ambiances / fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The [lifestage names](SHArC#hefish) are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. *Note that this dictionary defines the relative column numbers that is added to the column where a fish name is defined.*
+ - [[SHArC]]: Aquatic ambiances / fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The [lifestage names](SHArC#hefish) are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. *Note: This dictionary defines the relative column numbers that is added to the column where a fish name is defined.*
 
 # How to trace Error and Warning messages<a name="howto"></a>
 If *River Architect* encounters problems, the code writes *WARNING* and *ERROR* messages to the *Python* command line and to the same logfile where all other computation progress information is logged. The *WARNING* and *ERROR* messages provide information on the error cause and this Wiki contains all possible *WARNING* and *ERROR* messages of *River Architect*.
@@ -20,7 +20,7 @@ Otherwise, the *WARNING* and *ERROR* messages are listed in alphabetic order (st
 
 # Details on Error and Warning message generation
 
-Most errors occur when the wrong python interpreter is used or when Rasters or layouts have bad formats or when the information stated in the [input files](LifespanDesign-input-files) is erroneous.
+Most errors occur when the wrong python interpreter is used or when Rasters or layouts have bad formats or when the information stated in the [input files](Signposts#inpfile) is erroneous.
 The *River Architect* writes process errors and descriptions to logfiles. When the GUI encounters problems, it directly provides causes and remedies in pop-up infoboxes. The common error and warning messages, which can be particularly raised by the package (alphabetical order) are listed in the following with detailed descriptions of causes and remedies. Most error messages are written to the logfiles, but some exception errors are only printed to the terminal because they occur before logging could even be started. Such non-logged `ExceptionErrors` are listed at the bottom of the Error messages.
 Some non-identifiable errors raised by the `arcpy` package disappear after rebooting the system.
 
@@ -57,7 +57,7 @@ Error messages
     - *Remedy:*  Trace back the error message in brackets. If a results Raster could not be saved, it means that the analyzed feature has no application, i.e., the results Raster is empty, and therefore, it cannot be saved.
 
  - **`ERROR: Area calculation failed.`**
-    - *Cause:*   Raised by `calculate_wua(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not calculate the usable habitat area (see [SHArea Methods](SHArC#herunaua)).
+    - *Cause:*   Raised by `calculate_sha(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not calculate the usable habitat area (see [SHArea Methods](SHArC#herunaua)).
     - *Remedy:*
         + Ensure that the SHArea threshold has a meaningful value between 0.0 and 1.0 ([SHArC Intro](SHArC)).
         + Ensure that neither the directory `SHArC/.cache/` nor the directory `SHArC/SHArea/` or their contents are in use by other program.
@@ -107,18 +107,17 @@ Error messages
         +In the case that the error occurs already with the first feature added, the [*MaxLifespan*][4]'s `zero` Raster may be corrupted. The remedy described for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required* can be used to manually re-create the `zero` Raster.
 
  - **`ERROR: Calculation of volume from RASTER failed.`**
-    - *Cause:*   The `volume_computation(self)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModify Terrain.py` raises this error when the command `arcpy.SurfaceVolume_3d(RASTER, "", "ABOVE", 0.0, 1.0)` failed.
+    - *Cause:*   The `volume_computation(self)` function of the `VolumeAssessment()` class in `VolumeAssessment/cVolumeAssessment.py` raises this error when the command `arcpy.SurfaceVolume_3d(RASTER, "", "ABOVE", 0.0, 1.0)` failed.
     - *Remedy:*
         + Ensure that an *ArcGIS* `3D` extension license is available.
-        + Ensure that manually modified (Customary Feature) Raster DEMs contain valid data.
-        + Ensure that the input directory of manually modified (Customary Feature) Raster DEMs is correct (default: `ModifyTerrain/Input/DEM/CONDITION/`).
+        + Ensure that the modified DEM Rasters contain valid data and are not used in any other application.
 
  - **`ERROR: Cannot find FEAT max. lifespan Raster.`**
     - *Cause:*   The automated terrain modification with grading and/or widen features uses max. lifespan Rasters (maps) to identify relevant areas. If The `get_action_Raster(self, feature_name)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` cannot find max. lifespan Rasters in the defined max. lifespan Raster directory (default: `MaxLifespan/Output/Rasters/CONDITION/`), it raises this error message.
     - *Remedy:*  Ensure that grading and/or widen max. lifespan Rasters exist in the defined input folder (default `MaxLifespan/Output/Rasters/CONDITION/`) and that the names of the Rasters contain the feature shortname (i.e., `grade` and/or `widen`).
 
  - **`ERROR: Cannot find flow depth Raster.`**
-    - *Cause:*   Raised by `make_chsi(self, fish, boundary_shp)` of the [*SHArC*][6]'s `CHSI()` class in `Habitat Evaluation/cHSI.py` when it could associate a flow depth Raster based on the name of a habitat suitability index (HSI) Raster name.
+    - *Cause:*   Raised by `make_chsi(self, fish, boundary_shp)` of the [*SHArC*][6]'s `CHSI()` class in `HabitatEvaluation/cHSI.py` when it could associate a flow depth Raster based on the name of a habitat suitability index (HSI) Raster name.
     - *Remedy:*
         + Ensure that the flow depth Raster names in `RiverArchitect/01_Conditions/CONDITION/` strictly comply with the naming conventions described in the [Conditions / Input Rasters section](Signposts#conditions).
         + Ensure that the HSI Rasters are stored in `.../SHArC/HSI/CONDITION/`, with the correct Raster names including information about the discharge (see the [SHArC output section](SHArC#heoutput)).
@@ -147,12 +146,12 @@ Error messages
  - **`ERROR: Could not append PDF page XX to map assembly.`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it failed to map the current page (extent).
     - *Remedy:*
-	    + [[LifespanDesign]] / [[MaxLifespan]]: Ensure that the definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) are correct.
-	    + [ModifyTerrain][5]: Verify the definitions in the [reach coordinates workbook](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches) and also refer to error message `ERROR: Could not create new project`.
-	    + General: Ensure that no other program accesses the `LifespanDesign/.cache/`, `MaxLifespan/.cache/`, `ModifyTerrain/.cache/` or `MaxLifespan/Output/`, `ModifyTerrain/Output/` directories or its contents (close *ArcPro*).
+	    + [[LifespanDesign]] / [[MaxLifespan]]: Ensure that the definitions in [`LifespanDesign/.templates/mapping.inp`](Signposts#inpfile#mapping) are correct.
+	    + [[VolumeAssessment]]: Verify the definitions in the [reach coordinates workbook](RiverReaches) and also refer to error message `ERROR: Could not create new project`.
+	    + General: Ensure that no other program accesses the `LifespanDesign/.cache/`, `MaxLifespan/.cache/`, `MaxLifespan/Output/`, `VolumeAssessment/Output/`, or `02_Maps/*` directories or their contents (close *ArcPro*).
 
  - **`ERROR: Could not calculate CellStatistics (Raster comparison).`**
-    - *Cause:*   Raised by `compare_Raster_set(self, ...)` function of the `arcpyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided it failed to combine the lifespan according to the provided input Rasters (hydraulic or scour fill or morphological units).
+    - *Cause:*   Raised by `compare_raster_set(self, ...)` function of the `arcpyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided it failed to combine the lifespan according to the provided input Rasters (hydraulic or scour fill or morphological units).
     - *Remedy:*  Manually open the input Rasters and ensure that they comply with the requirements stated in the [Conditions / Input Rasters section](Signposts#conditions).
     
 - **`ERROR: Could not create new project (...)`**
@@ -177,7 +176,7 @@ Error messages
 
  - **`ERROR: Could not export PDF page no. XX`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when `LifespanDesign/.templates/mapping.inp` or `MaxLifespan/.templates/mapping.inp` contain invalid xy-coordinates (format).
-    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) are correct.
+    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#inpfile#mapping) are correct.
 
 
  - **`ERROR: Could not find / access input Rasters.`**
@@ -201,12 +200,12 @@ Error messages
         + Open `SHArC/SHArea/CONDITION_sharea_FILI.xlsx`, verify the data contents and make sure that the file is not opened in any other program.
 
  - **`ERROR: Could not find sheet "extents" in computation_extents.xlsx.`**
-    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the `extents* sheet in the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
-    - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the `extents` sheet in the reach coordinate workbook (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
+    - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](RiverReaches)).
 
  - **`ERROR: Could not find the cover input geofile [...]`**
     - *Cause:*   Error raised by the `__init__(self, ...)` function of the `CovHSI(HHSI)` class in `SHArC/cHSI.py`) when the input cover geofile could not be read or is missing.
-    - *Remedy:*  Ensure that a geofile (Raster or shapefile) exists in the specified `*condition`** folder for the specified cover type (checkbox activated in the GUI). The `Help* button in the GUI provides more information on required geofiles and the [SHArC Working Principles](Habitat-working-principles#heprin).
+    - *Remedy:*  Ensure that a geofile (Raster or shapefile) exists in the specified `CONDITION` folder for the specified cover type (checkbox activated in the GUI). The `Help` button in the GUI provides more information on required geofiles and the [SHArC Working Principles](SHArC-working-principles#heprin).
 
  - **`ERROR: Could not interpolate exceedance probability of Q =  [...]`**
     - *Cause:*   Raised by `interpolate_flow_exceedance(self, Q_value)` of the `FlowAssessment()` class in `.site_packages/riverpy/cFlows.py` when the flow duration curve contains invalid data.
@@ -237,7 +236,7 @@ Error messages
     - *Remedy:*  Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
 
  - **`ERROR: Could not perform spatial radius operations [...].`**
-    - *Cause:*   The `spatial_join_analysis(self, rater, curve_data)` function of the `CovHSI(HHSI)` class (`Habitat Evaluation/cHSI.py`) raises this error message when one or several spatial calculations failed, including `arcpy.RasterToPoint_conversion[...]`, `arcpy.SpatialJoin_analysis[...]` and / or  `arcpy.PointToRaster_conversion[...]`.
+    - *Cause:*   The `spatial_join_analysis(self, rater, curve_data)` function of the `CovHSI(HHSI)` class (`SHArC/cHSI.py`) raises this error message when one or several spatial calculations failed, including `arcpy.RasterToPoint_conversion[...]`, `arcpy.SpatialJoin_analysis[...]` and / or  `arcpy.PointToRaster_conversion[...]`.
     - *Remedy:*  Ensure that the cover input files and habitat suitability (curve) parameters are properly defined according to [CoverHSI](SHArC#hemakecovhsi).
 
  - **`ERROR: Could not process flow series.`**
@@ -275,7 +274,7 @@ Error messages
  - **`ERROR: Could not retrieve reach coordinates.`**
     - *Cause:*   The automated terrain modification with grading and/or widen features in the `modification_manager(self, feat_id)` function of the `ModifyTerrain()` class (`ModifyTerrain/cModifyTerrain.py`) or the `make_volume_diff_rasters(self)` function of the `VolumeAssessment()` class (`VolumeAssessment/cVolumeAssessment.py`) raise this error when the reach extents defined in `ModifyTerrain/.templates/computation_extents.xlsx` are not readable. In particular, the command `self.reader.get_reach_coordinates(self.reaches.dict_id_int_id[self.current_reach_id])` caused the error.
     - *Remedy:*
-        + Follow the instructions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches) for correct reach definitions.
+        + Follow the instructions in [reach preparation within the *ModifyTerrain* module](RiverReaches) for correct reach definitions.
 	    + If the [*ModifyTerrain*][5] module is externally loaded, ensure the correct definition of features and feature shortnames (see the [alternative run options for the *ModifyTerrain* module](ModifyTerrain#mtaltrun)).
 
  - **`ERROR: Could not run SHArea analysis.`**
@@ -311,7 +310,7 @@ Error messages
     - *Remedy:*  Ensure that the target workbook can be overwritten, has valid contents, and is not opened by another program. Trace back earlier warning and error messages.
 
  - **`ERROR: Could not save SHArea-CHSI Raster.`**
-    - *Cause:*   Raised by `calculate_wua(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when the calculated cHSI Raster is empty or corrupted.
+    - *Cause:*   Raised by `calculate_sha(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when the calculated cHSI Raster is empty or corrupted.
     - *Remedy:*
         + Ensure that the SHArea threshold has a meaningful value between 0.0 and 1.0 ([SHArC Intro](SHArC)).
         + Ensure that neither the directory `SHArC/.cache/` nor the directory `SHArC/SHArea/` or their contents are in use by other programs.
@@ -374,13 +373,13 @@ Error messages
 
  - **`ERROR: Failed to access computation_extents.xlsx.`**
     - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
-    - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Remedy:*  Ensure the correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](RiverReaches)).
 
  - **`ERROR: Failed to access / Failed to load [...]`**
     - *Cause:*   (1) Error raised by the `open_wb(self)` and `make_condition_xlsx(self, fish_sn)` functions of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when the template workbook contains errors.\
-                 (2) Error raised by the *GetStarted* module's `ConditionCreator` (*cConditionCreator.py*).
+                 (2) Error raised by the *GetStarted* module's `ConditionCreator` (`cConditionCreator.py`).
     - *Remedy:*
-        + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)) and the completeness of `SHArC/.templates/Q_def_hab_template_si.xlsx` and `SHArC/.templates/Q_def_hab_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
+        + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)) and the completeness of `SHArC/.templates/Q_sharea_template_si.xlsx` and `SHArC/.templates/Q_sharea_template_us.xlsx`. If either template workbook is corrupted or does not exist, re-install missing files.
         + *GetStarted:* Ensure that the provided Raster exists.
 
  - **`ERROR: Failed to access WORKBOOK.`**
@@ -403,11 +402,11 @@ Error messages
     
  - **`ERROR: Failed to load [...].`**
     - *Cause:*   Raised by the `make_condition_xlsx(self, ...)` function of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py` when it could not copy a template workbook for creating fish-lifestage-specific flow tables (copy of `empty.xlsx`).
-    - *Remedy:*  Ensure that all template files in `SHArC/.templates/` exist as provided with the installation files (in particular: `empty.xlsx`, `Q_def_hab_template_si.xlsx`, `Q_def_hab_template_us.xlsx`, and `flow_duration_template.xlsx`).
+    - *Remedy:*  Ensure that all template files in `SHArC/.templates/` exist as provided with the installation files (in particular: `empty.xlsx`, `CONDITION_sharea_template_si.xlsx`, `CONDITION_sharea_template_us.xlsx`, and `flow_duration_template.xlsx`).
 
  - **`ERROR: Failed to read coordinates from computation_extents.xlsx (return 0).`**
     - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_rach_id)` function of the `Read()` class in `.site_packages/riverpy/cReachManager.py`) when the reach coordinate spreadsheet (`ModifyTerrain/.templates/computation_extents.xlsx`) contains invalid data.
-    - *Remedy:*  Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Remedy:*  Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](RiverReaches)).
 
  - **`ERROR: Failed to read maximum depth to water value for [...].`**
     - *Cause:*   Error raised by the `lower_dem_for_plants* function of the `ModifyTerrain` class in `ModifyTerrain/cModifyTerrain.py`) when the threshold workbook (`LifespanDesign/.templates/thresh old_values.xlsx`) is not accessible or does not contain values for *Depth to groundwater (min) / max*  contains invalid data.
@@ -418,12 +417,12 @@ Error messages
     - *Remedy:*  Ensure that no other program accesses the `LifespanDesign/.cache/`, `MaxLifespan/.cache/`, `ModifyTerrain/.cache/`, `LifespanDesign/Output/`, `MaxLifespan/Output/`, or `ModifyTerrain/Output/` directories or their contents (close *ArcPro* and verify read/write rights for `RiverArchitect/02_Maps/CONDITION/`).
 
  - **`ERROR: Failed to save WORKBOOK.`**
-    - *Cause:*   Raised by `calculate_wua(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not save `CONDITION_fil.xlsx`.
+    - *Cause:*   Raised by `calculate_sha(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not save `CONDITION_fil.xlsx`.
     - *Remedy:*  Ensure that no other software uses `SHArC/SHArea/CONDITION_fil.xlsx`.
 
  - **`ERROR: Failed to set reach extents -- output is corrupted.`**
     - *Cause:*   The automated terrain modification with grading and/or widen features in the `lower_dem_for_plants(self, feat_id, extents)` function of the `ModifyTerrain()` class (`ModifyTerrain/cModifyTerrain.py`) or the creation of volume difference Rasters in the `make_volume_diff_rasters(self)` function of the `VolumeAssessment()` class (`VolumeAssessment/cVolumeAssessment.py`) raise this error when the reach extents defined in `ModifyTerrain/.templates/computation_extents.xlsx` are not readable.
-    - *Remedy:*  Follow the instructions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches) for correct reach definitions.
+    - *Remedy:*  Follow the instructions in [reach preparation within the *ModifyTerrain* module](RiverReaches) for correct reach definitions.
 
 
  - **`ERROR: FEAT SHORTNAME contains non-valid data or is empty.`**
@@ -444,14 +443,14 @@ Error messages
     - *Cause:*   Raised by `compare_Raster_set(self, ...)` function of the `ArcPyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided input Raster `RAS` (hydraulic or scour fill or morphological units) are invalid.
     - *Remedy:*
         + Manually open the concerned `RAS` Raster and ensure that it complies with the requirements for input Rasters stated in the [Conditions / Input Rasters section](Signposts#conditions).
-        + Verify that the Rasters defined in `LifespanDesign/.templates/input_definitions.inp` (lines 8 to 18) correspond to the GRID Raster names in the select conditions folder in `01_Conditions/`.
+        + Verify that the Rasters defined in `01_Conditions/CONDITION/input_definitions.inp` (lines 8 to 18) correspond to the GRID Raster names in the select conditions folder in `01_Conditions/`.
 	
  - **`ERROR: Input file not available.`**
     - *Cause:*   Raised by `get_line_entries(self, line_no)` function of the `Info()` class in `LifespanDesign/cRead InpLifespan.py` when it cannot access input files.
     - *Remedy:*
-        + Ensure that the file `LifespanDesign/.templates/input_definitions.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files).
+        + Ensure that the file `01_Conditions/CONDITION/input_definitions.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile).
 	        + Ensure that the file `mapping.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
-	        + In the case of doubts: Replace `LifespanDesign/.templates/input_definitions.inp` and `mapping.inp` with the original files and re-apply modifications strictly following the [Conditions / Input Rasters section](Signposts#conditions).
+	        + In the case of doubts: Replace `01_Conditions/CONDITION/input_definitions.inp` and `mapping.inp` with the original files and re-apply modifications strictly following the [Conditions / Input Rasters section](Signposts#conditions).
 	
  - **`ERROR: Input Rasters contain invalid data.`**
     - *Cause:*   Error raised by the `D2W` class (`GetStarted/cDepth2Groundwater.py`) or the `DET` class (`GetStarted/cDetrendedDEM.py`) when the defined DEM or flow depth *GeoTIFF* are not usable.
@@ -465,7 +464,7 @@ Error messages
     - *Remedy:*
         + Make sure to provide at least two pairs of hydraulic (`u` and `h`) Rasters that correspond to two different discharges (one `u` and one `h` Raster per discharge).
         + As a rule of thumb: the more hydraulic Rasters provided, the better are the lifespan maps.
-        + Verify Raster and corresponding lifespan definitions in `LifespanDesign/.templates/input_definitions.inp` ([Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files)).
+        + Verify Raster and corresponding lifespan definitions in `01_Conditions/CONDITION/input_definitions.inp` ([Input definitions files of the *LifespanDesign* module](Signposts#inpfile)).
 
  - **`ERROR: Invalid cell assignment for discharge / Rasters.`**
     - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` function of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when it cannot write discharge values to `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx`.
@@ -498,7 +497,7 @@ Error messages
 
  - **`ERROR: Invalid x-y coordinates in extent source [mapping.inp / reaches].`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper` class in `.site_packages/riverpy/cMapper.py` raises this error when either the `LifespanDesign/.templates/mapping.inp`, `MaxLifespan/.templates/mapping.inp`, or `ModifyTerrain/.templates/computation_extents.xlsx` contains invalid map definitions (extents).
-    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches) are valid numeric values according to the module descriptions.
+    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#inpfile#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](ModifyTerrain#mtsetreaches) are valid numeric values according to the module descriptions.
 
 
  - **`ERROR: Invalid keyword for feature type.`**
@@ -509,7 +508,7 @@ Error messages
 
  - **`ERROR: Invalid volume name.`**
     - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`, when the `template` sheet in the output (or template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`) are inaccessible.
-    - *Remedy:*  Ensure that `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` are not opend in any other program.
+    - *Remedy:*  Ensure that `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` are not opend in any other program.
 
  - **`ERROR: Lifespan data fetch failed.`**
     - *Cause:*   The `get_lifespan_data(self)` or`get_design_data(self)` function of the `ArcpyContainer` class in `MaxLifespan/cActionAssessment.py` raise this error when it could not retrieve lifespan or design maps from the defined lifespan/design input directory.
@@ -521,49 +520,49 @@ Error messages
  - **`ERROR: Mapping could not assign xy-values. Undefined zoom.`**
     - *Cause:*   Error raised by the `zoom2map(self, xy)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) when it receives a bad format of *x*-*y* values.
     - *Remedy:*
-	    + [*LifespanDesign*][3] or [*MaxLifespan*][4]: Ensure the correct format of [`mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) is correct.
-        + [*ModifyTerrain*][5]: Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
-        + For more settings, review the [Mapping wiki](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#modify-map-extents).
+	    + [*LifespanDesign*][3] or [*MaxLifespan*][4]: Ensure the correct format of [`mapping.inp`](Signposts#inpfile#mapping) is correct.
+        + [*ModifyTerrain*][5]: Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](RiverReaches)).
+        + For more settings, review the [Mapping wiki](Mapping#modify-map-extents).
 
  - **`ERROR: Mapping failed.`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it could not create `PDF` maps. 
-    - *Remedy:* Ensure that all layouts ([see module-specific layout names](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)) are consistently defined in RiverArchitect/02_Maps/templates/river_template.aprx` and/or `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. Note that modifying layout and/or layer names may cause this error. Therefore, the template layer and layout names must not be changed. Read more about modifications of the smybology, legend, map extents, or code modifications in the [[Mapping]] wiki.
+    - *Remedy:* Ensure that all layouts ([see module-specific layout names](Mapping#standard-layouts)) are consistently defined in `RiverArchitect/02_Maps/templates/river_template.aprx` and/or `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. Note that modifying layout and/or layer names may cause this error. Therefore, the template layer and layout names must not be changed. Read more about modifications of the smybology, legend, map extents, or code modifications in the [[Mapping]] wiki.
 
  - **`ERROR: Map layout preparation failed.`**
     - *Cause:*   The `prepare_layout(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it encounters problems with either the provided Rasters or the layouts in the *ArcGIS* project file (`.aprx`).
     - *Remedy:*
-        + [*LifespanDesign*][3]: If a layout was modified ([see default list](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)), ensure that links to databases and datasets are correct.
-        + [*MaxLifespan*][4]: Ensure that all relevant layouts ([see default list](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)) are contained in the *ArcGIS* project file (see [mapping descriptions](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#about-mapping-with-river-architect)). If needed, add new layouts after code modifications (the [MaxLifespan module code modification possibilities](MaxLifespan#actcode)).
-	    + [*ModifyTerrain*][5]: Ensure that all relevant layouts ([see default list](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#standard-layouts)) are contained in the *ArcGIS* project file (see [mapping descriptions](https://github.com/sschwindt/RiverArchitect/wiki/Mapping#about-mapping-with-river-architect)).
+        + [*LifespanDesign*][3]: If a layout was modified ([see default list](Mapping#standard-layouts)), ensure that links to databases and datasets are correct.
+        + [*MaxLifespan*][4]: Ensure that all relevant layouts ([see default list](Mapping#standard-layouts)) are contained in the *ArcGIS* project file (see [mapping descriptions](Mapping#about-mapping-with-river-architect)). If needed, add new layouts after code modifications (the [MaxLifespan module code modification possibilities](MaxLifespan#actcode)).
+	    + [[VolumeAssessment]]*: Ensure that all relevant layouts ([see default list](VolumeAssessment#vamap)) are contained in the *ArcGIS* project file (see [mapping descriptions](Mapping#about-mapping-with-river-architect)).
 
 
  - **`ERROR: Missing (or wrong format of) Raster input definitions.`**
-    - *Cause:*   Raised by `get_line_entries(self, line_no)` function of the `Info()` class in `LifespanDesign/cRead InpLifespan.py` when  `LifespanDesign/.templates/input_definitions.inp` is corrupted.
-    - *Remedy:*  Ensure that the file `LifespanDesign/.templates/input_definitions.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files). In case of doubts: Replace `LifespanDesign/.templates/input_definitions.inp` with the original file and re-apply modifications strictly following the [Conditions / Input Rasters section](Signposts#conditions).
+    - *Cause:*   Raised by `get_line_entries(self, line_no)` function of the `Info()` class in `LifespanDesign/cReadInpLifespan.py` when  `01_Conditions/CONDITION/input_definitions.inp` is corrupted.
+    - *Remedy:*  Ensure that the file `01_Conditions/CONDITION/input_definitions.inp` exists in the directory `LifespanDesign/.templates/` corresponding to the definitions in the [input definitions files](Signposts#inpfile). In case of doubts: Replace `01_Conditions/CONDITION/input_definitions.inp` with the original file and re-apply modifications strictly following the [Conditions / Input Rasters section](Signposts#conditions).
 
  - **`ERROR: Multiple openings of Fish.xlsx. Close all office apps ...`**
     - *Cause:*   Raised by the `assign_fish_names(self)` function of the `Fish()` class in `.site_packages/riverpy/cFish.py` when  `.site_packages/templates/Fish.xlsx` is opened by another program or non-existent.
     - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` exists and close any software that may use the workbook.
 
  - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
+    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `SHArC/cFish.py` when `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
     - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
 
 
  - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `Habitat Evaluation/cFish.py` when  `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
+    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `SHArC/cFish.py` when  `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
     - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
 
 
 - **`ERROR: No project/layout available (...).`**
     - *Cause:*   Error raised by mapping routines when map making without project file (*.aprx*) is invoked.
-    - *Remedy:*  Using the [LifespanDesign][3] module, ensure to run the `Layout Maker` first.
+    - *Remedy:*  Verify that the project file contains all [default layouts](Mapping#lyts).
 
  - **`ERROR: *PAR* - Raster copy to Output/Rasters folder failed.`**
     - *Cause:*   The `.cache` folder does not exist or does not contain GRID Rasters or the output folder is not accessible. This error is likely to occur when other errors occurred previously. 
     - *Remedy:* 
         + Follow trouble shooting of other error messages and re-run.
-        + Avoid modifications of any folder in the code directory while the program is running, in particular, `.cache`, `01_Conditions/`, `LifespanDesign/Output/Rasters/` and `LifespanDesign/Output/Mapping/`.
+        + Avoid modifications of any folder in the code directory while the program is running, in particular, `.cache`, `01_Conditions/`, `LifespanDesign/Output/Rasters/` and `02_Maps/CONDITION/`.
 
  - **`ERROR: Raster copy to Output folder failed.`**
     - *Cause:*   The `save_Rasters(self)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when saving a terrain differences or new DEM Raster failed.
@@ -575,14 +574,14 @@ Error messages
         + The computed volume difference or new DEM Raster is empty or contains `NoData` pixels only. The design parameters or Raster of the concerned feature need to be reviewed.
         + The `ModifyTerrain/.cache/` folder is locked by another program. Close potential applications, and if necessary, reboot the system.
         + If `ModifyTerrain/.cache/` was not empty before the module execution, error may occur. Manually delete `ModifyTerrain/.cache/` if it still exists after a run task.
-        + The directory `ModifyTerrain/Output/Rasters/CONDITION/` was deleted or it is locked by another program. Ensure that the directory exists and no other program uses `ModifyTerrain/Output/Rasters/CONDITION/` or its contents.
+        + The directory `ModifyTerrain/Output/Rasters/CONDITION/` or `VolumeAssessment/Output/PSEUDO_CONDITION/` was deleted or it is locked by another program. Ensure that the directory exists and no other program uses `ModifyTerrain/Output/Rasters/CONDITION/` or `VolumeAssessment/Output/PSEUDO_CONDITION/` or their contents.
 
  - **`ERROR: Scale is not INT. Substituting scale: 2000.`**
     - *Cause:*   Raised by `get_map_scale(self)` function of the `Info()` class in either `LifespanDesign/cReadInpLifespan.py` or `MaxLifespan/cReadActionInput.py` when it cannot interpret the value assigned to the map scale.
     - *Remedy:*  Ensure that the file `mapping.inp` (in `LifespanDesign/.templates/` or `MaxLifespan /.templates/`) has a correct assignment of the map scale according to the descriptions in [*LifespanDesign* Output maps](LifespanDesign#outmaps).
 
  - **`ERROR: Shapefile conversion failed.`**
-    - *Cause:*   Raised by `calculate_wua(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not convert the CHSI Raster to a shapefile.
+    - *Cause:*   Raised by `calculate_sha(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could not convert the CHSI Raster to a shapefile.
     - *Remedy:*
         + Ensure that the SHArea threshold has a meaningful value between 0.0 and 1.0 ([SHArC Intro](SHArC)).
         + Ensure that neither the directory `SHArC/.cache/` nor the directory `SHArC/SHArea/` or their contents are in use by other programs.
@@ -590,8 +589,8 @@ Error messages
         + Follow up earlier error messages.
 
  - **`ERROR: TEMPLATE sheet does not exist.`**
-    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `SHArC/.templates/Q_def_hab_template_[...].xlsx`) are corrupted.
-    - *Remedy:* Ensure that `SHArC/.templates/Q_def_hab_template_[...].xlsx` contains the `summary` sheet and that `SHArC/.templates/empty.xlsx` is available; re-install the templates if necessary.
+    - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `SHArC/.templates/CONDITION_sharea_template_[...].xlsx`) are corrupted.
+    - *Remedy:* Ensure that `SHArC/.templates/CONDITION_sharea_template_[...].xlsx` contains the `summary` sheet and that `SHArC/.templates/empty.xlsx` is available; re-install the templates if necessary.
     
  - **`ERROR: The Raster name is not coherent with the name conventions. Name correction needed.`**
     - *Cause:*   Error raised by the `MakeFlowTable` class (`riverpy/cMakeTable.py`) when a Raster was wrongly identified as being a flow depth Raster because of a violation of file name conventions.
@@ -620,8 +619,8 @@ Error messages
     - *Remedy:*  See error message `ERROR: Failed to create WORKBOOK`.
 
  - **`ERROR: Wrong format of lifespan list (.inp)`**
-    - *Cause:*   Raised by `lifespan_read(self)` (in `LifespanDesign/cReadInpLifespan.py`) when the lifespan list in `LifespanDesign/.templates/input_definitions.inp` has a wrong format or is empty.
-    - *Remedy:*  Ensure that the file `LifespanDesign/.templates/input_definitions.inp` (in `LifespanDesign/.templates/`) contains a lifespan list (return periods list) with not more than six comma-separated entries according to the definitions in the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files).
+    - *Cause:*   Raised by `lifespan_read(self)` (in `LifespanDesign/cReadInpLifespan.py`) when the lifespan list in `01_Conditions/CONDITION/input_definitions.inp` has a wrong format or is empty.
+    - *Remedy:*  Ensure that the file `01_Conditions/CONDITION/input_definitions.inp` (in `LifespanDesign/.templates/`) contains a lifespan list (return periods list) with not more than six comma-separated entries according to the definitions in the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile).
 
  - **`ExceptionERROR: (arcpy) [...].`**
     - *Cause:*   The error is raised if any `arcpy` application of any module encountered problems; e.g., the `analysis_...` and `design_...` functions in `LifespanDesign/cLifespanDesignAnalysis.py` raise this error when Raster calculations could not be performed. Missing Rasters, bad Raster assignments or bad Raster calculation expressions are possible reasons. The error can also occur when the `SpatialAnalyst` license is not available.
@@ -643,10 +642,6 @@ Error messages
 
  - **`ExceptionERROR: Could not find base Raster for assigning lifespans.`**
     - *Cause:*   Raised by [*MaxLifespan*][4]'s `ArcpyContainer()` class (`__init__(self,condition, feature_type, *args)`) in `MaxLifespan/cActionAssessment.py` when it cannot find its zero Raster template in `MaxLifespan/.templates/Rasters/zeros.tif`.
-    - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/Rasters/zeros.tif` Raster.
-
- - **`ExceptionERROR: Could not retrieve zero Raster from [*MaxLifespan*][4].`**
-    - *Cause:*   Raised by the `ModifyTerrain()` class (`__init__(self,condition, feature_type, *args)`) in `ModifyTerrain/cModifyTerrain.py` when it cannot find the zero Raster template in `MaxLifespan/.templates/Rasters/zeros.tif`.
     - *Remedy:*  Follow the instructions for the error message `ExceptionERROR: Unable to create ZERO Raster. Manual intervention required:...` to manually create the `MaxLifespan/.templates/Rasters/zeros.tif` Raster.
 
  - **`ExceptionERROR: Missing fundamental packages (required: ...).`**
@@ -683,7 +678,7 @@ Error messages
 
 - **`OSError: ....`**
     - *Cause:*   `arcpy` raises this error for various reasons; in particular, if code was modified or the code environment is not set up properly.
-    - *Remedy:*  Check the correct installation of *River Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages and use the [good Python environment](https://github.com/sschwindt/RiverArchitect/wiki/Installation#install-and-get-started)). Make sure that no other program uses files required by *River Architect*.
+    - *Remedy:*  Check the correct installation of *River Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages and use the [good Python environment](Installation#install-and-get-started)). Make sure that no other program uses files required by *River Architect*.
 
 - **`WindowsError: [Error 32] The process cannot access the file because ...`**
     - *Cause:*   Files in the `.cache` folder or the `Output` folder are used by another program.
@@ -706,12 +701,12 @@ Warning messages
 
 
  - **`WARNING: Bad value ( ... ).`**
-    - *Cause:*   Raised by `calculate_wua(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when a CHSI polygon contains an invalid value.
+    - *Cause:*   Raised by `calculate_sha(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when a CHSI polygon contains an invalid value.
     - *Remedy:*  Review cHSI Rasters `SHArC/CHSI/CONDITION/`.
 
  - **`WARNING: Cannot identify reaches.`**
     - *Cause:*   Raised by `VolumeAssessment().__init__(...)` in `VolumeAssessment/cVolumeAssessment.py` when the provided reach names are inconsistent with those listed in `ModifyTerrain/.templates/computation_extents.xlsx`.
-    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](RiverReaches)).
 
  - **`WARNING: Cannot load ...\LifespanRasterSymbology.lyrx.`**
     - *Cause:*   Raised by `prepare_layout(...)` of the `Mapper()` (`.site_packages/riverpy/cMapper.py`) when it cannot load `/RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx`.
@@ -720,13 +715,13 @@ Warning messages
  - **`WARNING: Cannot zoom to defined extent.`**
     - *Cause:*   Raised by the `zoom2map(...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) when it cannot interprete the provided coordinates.
     - *Remedy:*
-	    + All modules: Ensure that the [`mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) and the [`reach definitions`](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches) files contain valid data.
+	    + All modules: Ensure that the [`mapping.inp`](Signposts#inpfile) and the [`reach definitions`](ModifyTerrain#mtsetreaches) files contain valid data.
     	+ [[LifespanDesign]]: Ensure that either a correct background Raster dataset was defined prior to mapping.
 
 
  - **`WARNING: computation_extents.xls contains too many reach names.`**
     - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cReachManager.py` when `ModifyTerrain/.templates/computation_extents.xlsx` contains more than eight reach names in columns `B` and/or `C`.
-    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
+    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](RiverReaches)).
 	
  - **`WARNING: Conversion to polygon failed (FEAT).`**
     - *Cause:*   Raised by `identify_best_features(self)` in `MaxLifespan/cActionAssessment.py` when the `arcpy.RasterToPolygon_conversion(FEAT Raster)` failed (e.g., because of an empty `FEAT` Raster).
@@ -743,7 +738,7 @@ Warning messages
     - *Remedy:*  Make sure that no other software, including *ArcPro* or `explorer.exe` uses the `MODULE/.cache` folder.
 
  - **`WARNING: Could not clean up PDF map temp_pages.`**
-    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign-input-files#mapping) or the [reach coordinates workbook](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#input-set-reaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
+    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#inpfile#mapping) or the [reach coordinates workbook](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#mtsetreaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
     - *Remedy:*  Ensure that no other program is using the `PDF` files in `RiverArchitect/02_Maps/CONDITION/` while mapping is in progress (close *ArcPro*).
 
 
@@ -768,8 +763,8 @@ Warning messages
     - *Remedy:*  Make sure that there is a `back.tif` Raster in the `CONDITION` folder. Otherwise, uncheck the checkbox, but using a background Raster `back.tif` is strongly recommended.
 
  - **`WARNING: Could not reset styles.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) is either locked or not accessible.
-    - *Remedy:*  Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`) is either locked or not accessible.
+    - *Remedy:*  Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
  - **`WARNING: Could not read project area extents.`**
     - *Cause:*   Raised by `SHArC.get_extents(self, ...)` in `ProjectMaker/cSHArC.py` when the function failed to read the project area extents from the `ProjectArea.shp` shapefile.
@@ -780,10 +775,10 @@ Warning messages
     - *Remedy:*  Occurs when the CHSI Raster associated with a certain discharge is empty. Ignore this Warning if the CHSI Raster was correctly identified as being empty, otherwise, revise CHSI Raster creation with the [*SHArC*][6] module.		
 
  - **`WARNING: Design map - Could not assign frequency threshold. [...]`**
-    - *Cause:*   Design maps, such as stable grain size, refer to hydraulic data related to a defined return period. If`design_...` functions ) `LifespanDesign/cLifespanDesignAnalysis.py`) cannot identify a particular`threshold_freq* value,`design_...` functions automatically try to use hydraulic data related to the first entry of `lifespans* (`Return periods` entry in `LifespanDesign/.templates/input_definitions.inp`, see the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files)).
+    - *Cause:*   Design maps, such as stable grain size, refer to hydraulic data related to a defined return period. If`design_...` functions ) `LifespanDesign/cLifespanDesignAnalysis.py`) cannot identify a particular`threshold_freq* value,`design_...` functions automatically try to use hydraulic data related to the first entry of `lifespans* (`Return periods` entry in `01_Conditions/CONDITION/input_definitions.inp`, see the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile)).
     - *Remedy:*
         + Assign a float value to the concerned feature in the `Mobility frequency threshold` row of the `LifespanDesign/.templates/threshold_values.xlsx` spreadsheet (see also [Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)).
-	    + Make sure that the defined defined `Mobility frequency threshold* float is consistent with the defined `Return periods` in `LifespanDesign/.templates/input_definitions.inp` (see the [Input definitions files of the *LifespanDesign* module](LifespanDesign-input-files)).
+	    + Make sure that the defined defined `Mobility frequency threshold* float is consistent with the defined `Return periods` in `01_Conditions/CONDITION/input_definitions.inp` (see the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile)).
 
  - **`WARNING: Empty design Raster [...]`**
     - *Cause:*   The analyzed feature is not applicable in the defined range.
@@ -799,12 +794,12 @@ Warning messages
 			
 
  - **`WARNING: Failed to arrange worksheets.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not bring to front the latest copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`), which contains the calculation results.
-    - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not bring to front the latest copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`), which contains the calculation results.
+    - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
  - **`WARNING: Failed to write unit system to worksheet.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
-    - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`).
+    - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 	
  - **`WARNING: Flow_duration[...].xlsx has different lengths of [...]"`**
     - *Cause:*   Raised by `get_flow_data(self, *args)` of [*SHArC*][6]'s `FlowAssessment()` class in `SHArC/cFlows.py` when the flow duration curve contains invalid data.
@@ -821,10 +816,10 @@ Warning messages
         + Ensure that the curve data in `Fish.xlsx` are suitable numeric values for linear interpolation.
 
  - **`WARNING: Invalid feature names for column headers.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write feature names to a copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write feature names to a copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`).
     - *Remedy:* 
-        + Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` contains valid reach descriptions ([reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
-        + Ensure that no other program uses `VolumeAssessment/Output/CONDITION_ volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
+        + Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` contains valid reach descriptions ([reach preparation within the *ModifyTerrain* module](RiverReaches)).
+        + Ensure that no other program uses `VolumeAssessment/Output/CONDITION_ volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
  - **`WARNING: Invalid type assignment -- setting reach names to IDs.`**
     - *Cause:*   Raised by `Read().get_reach_info(self, type)` in `.site_packages/riverpy/cReachManager.py` when The `type` argument is not`full_name* or`Id`. In this case, the [*ModifyTerrain*][5] module uses column `C` in `ModifyTerrain/.templates/computation_extents.xlsx` for reach names and IDs.
@@ -842,14 +837,13 @@ Warning messages
     - *Cause:*   Raised by the `logging_start(logfile_name)` function (multiple classes) when the logfiles are locked by another process. The parenthesis `[...]` indicate the concerned run task.
     - *Remedy:*  Ensure that the logfiles of the concerned module are not opened in any other process/program.
 
-
  - **`WARNING: The provided path to Rasters for mapping is invalid. Using templates instead.`**
     - *Cause:*   Raised by the `Mapper()` class in `.site_packages/riverpy/cMapper.py` when it could not process the provided input Raster path.
     - *Remedy:*  If code changes were made, ensure that `Mapper()` received correct `CONDITION` and `map_type` arguments. Otherwise, `Mapper()` will use the template Raster files located in `RiverArchitect/02_Maps/templates/Rasters/`.
 	
  - **`WARNING: Volume value assignment failed.`**
-    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume(_template.xlsx`).
-    - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` and that both workbooks have not been accidentally deleted.
+    - *Cause:*   Raised by `Write().write_volumes(self, ...)` in `.site_packages/riverpy/cReachManager.py` when it could not write volume (numbers) to a copy of the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`).
+    - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
 
 [1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
