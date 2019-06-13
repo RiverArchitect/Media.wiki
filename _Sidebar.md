@@ -46,8 +46,7 @@
        + [Quick GUIde](ModifyTerrain#mtgui)
 	   + [Threshold-based Grading](ModifyTerrain#mtdemmod)
 	   + [Threshold-based Widening (Broaden)](ModifyTerrain#mtdemmod)
-       + [**Reach definitions**](ModifyTerrain#mtsetreaches)
-       + [Working principles](ModifyTerrain#mtprin)
+       + [Working principle](ModifyTerrain#mtprin)
        + [Code extension and modification](ModifyTerrain#mtcode)
    - [[VolumeAssessment]]
        + [Quick GUIde](VolumeAssessment#gui)
@@ -59,7 +58,7 @@
 
 <details><summary>Ecohydraulics</summary><p>
 
-   - Seasonal Habitat Area Calculator [[SHArC]]
+   - [SHArC (Seasonal Habitat Area Calculator)](SHArC)
        + [Quick GUIde](SHArC#hegui)
        + [Working principles](Habitat-working-principles#heprin)
        + [Predefined **Fish** species](SHArC#hefish)
@@ -113,7 +112,7 @@
   - [Features](River-design-features)
   - [Aquatic Ambiance and Fish](SHArC#hefish)
   - [**c**ombined **H**abitat **S**uitability **I**ndex (*cHSI*)](SHArC#hecombine)
-  - [**S**easonal **H**abitat **Area** (SHArea)](SHArC#herunaua)
+  - [**S**easonal **H**abitat **Area** (SHArea)](SHArC#herunSHArea)
 
 </p></details>
 
