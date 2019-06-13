@@ -11,7 +11,6 @@
 
 <details><summary>Get Started</summary><p>
 
-   - [[Signposts]]
    - [Get Started](Signposts#getstarted)
        + [Create *Condition*s](Signposts#new-condition)
 	   + [Analyze Flows](Signposts#ana-flows)
