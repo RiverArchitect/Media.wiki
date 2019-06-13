@@ -19,7 +19,6 @@
 	   + [Map extent definition files](Signposts#inmaps)
    - [Geofile name conventions](Signposts#terms)
    - [Prepare input Rasters](Signposts#inputs)
-   - [River **Reach** definitions](Signposts#introsetreaches)
 
 </p></details>
 
@@ -42,14 +41,18 @@
 
 <details><summary>Morphology</summary><p>
 
+   - [River **Reach** definitions](RiverReaches)
    - [[ModifyTerrain]]
        + [Quick GUIde](ModifyTerrain#mtgui)
+	   + [Threshold-based Grading](ModifyTerrain#mtdemmod)
+	   + [Threshold-based Widening (Broaden)](ModifyTerrain#mtdemmod)
        + [**Reach definitions**](ModifyTerrain#mtsetreaches)
        + [Working principles](ModifyTerrain#mtprin)
        + [Code extension and modification](ModifyTerrain#mtcode)
-   - [[EcoMorphology]]
-       + [Quick GUIde](EcoMorphology#gui)
-       + [Input definition files](EcoMorphology#input)
+   - [[VolumeAssessment]]
+       + [Quick GUIde](VolumeAssessment#gui)
+       + [Working principle](VolumeAssessment#vaprin)
+	   + [Set level of detection](VolumeAssessment#vacode)
 
 </p></details>
 
