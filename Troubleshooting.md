@@ -123,9 +123,13 @@ Error messages
         + Ensure that the flow depth Raster names in `RiverArchitect/01_Conditions/CONDITION/` strictly comply with the naming conventions described in the [Conditions / Input Rasters section](Signposts#conditions).
         + Ensure that the HSI Rasters are stored in `.../SHArC/HSI/CONDITION/`, with the correct Raster names including information about the discharge (see the [SHArC output section](SHArC#heoutput)).
 
- - **`ERROR: Cannot load modified DEM. Ensure that file names contain 'dem'.`**
-    - *Cause:*   The volume difference calculation and mapping of Custom CAD-modified DEM Rasters failed because The `__init__(self, ...)` function of the `VolumeAssessment()` class in `VolumeAssessment/cVolumeAssessment.py` cannot find the Raster files.
+ - **`ERROR: Cannot load modified DEM.`**
+    - *Cause:*   The volume difference calculation and mapping of a (CAD-) modified DEM Rasters failed because the `__init__(self, ...)` function of the `VolumeAssessment()` class in `VolumeAssessment/cVolumeAssessment.py` cannot access the Raster.
     - *Remedy:*  Ensure that the selected (CAD-) modified DEM Raster exists and that it is not opened in any other program (close *ArcPro* / *QGIS*).
+
+ - **`ERROR: Cannot load original DEM.`**
+    - *Cause:*   The volume difference calculation and mapping of the selected DEM Rasters failed because the `__init__(self, ...)` function of the `VolumeAssessment()` class in `VolumeAssessment/cVolumeAssessment.py` cannot access the Raster.
+    - *Remedy:*  Ensure that the selected DEM Raster exists and that it is not opened in any other program (close *ArcPro* / *QGIS*).
     
 - **`ERROR: Cannot open project: DIR/module_name.aprx.`**
     - *Cause:*   Mapping of `module_name` raises this error message when the stated project file (*.aprx*) cannot be opened.
@@ -269,10 +273,10 @@ Error messages
     - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and not opened in any other application (e.g., close *ArcPro*). If the source (origin) project is missing, re-download it from the [source code][sourcecode].
 
  - **`ERROR: Could not retrieve reach coordinates.`**
-    - *Cause:*   The automated terrain modification with grading and/or widen features in the `modification_manager(self, feat_id)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when the reach extents defined in `ModifyTerrain/.templates/computation_ex tents.xlsx` are not readable. In particular, the command `self.reader.get_reach_coordinates(self.reaches.dict_id_int_id[self.current_reach_id])` caused the error.
+    - *Cause:*   The automated terrain modification with grading and/or widen features in the `modification_manager(self, feat_id)` function of the `ModifyTerrain()` class (`ModifyTerrain/cModifyTerrain.py`) or the `make_volume_diff_rasters(self)` function of the `VolumeAssessment()` class (`VolumeAssessment/cVolumeAssessment.py`) raise this error when the reach extents defined in `ModifyTerrain/.templates/computation_extents.xlsx` are not readable. In particular, the command `self.reader.get_reach_coordinates(self.reaches.dict_id_int_id[self.current_reach_id])` caused the error.
     - *Remedy:*
         + Follow the instructions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches) for correct reach definitions.
-	        + If the [*ModifyTerrain*][5] module is externally loaded, ensure the correct definition of features and feature shortnames (see the [alternative run options for the *ModifyTerrain* module](ModifyTerrain#mtaltrun)).
+	    + If the [*ModifyTerrain*][5] module is externally loaded, ensure the correct definition of features and feature shortnames (see the [alternative run options for the *ModifyTerrain* module](ModifyTerrain#mtaltrun)).
 
  - **`ERROR: Could not run SHArea analysis.`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not calculate SHArea.
@@ -418,7 +422,7 @@ Error messages
     - *Remedy:*  Ensure that no other software uses `SHArC/SHArea/CONDITION_fil.xlsx`.
 
  - **`ERROR: Failed to set reach extents -- output is corrupted.`**
-    - *Cause:*   The automated terrain modification with grading and/or widen features in the `lower_dem_for_plants(self, feat_id, extents)` function of the `ModifyTerrain()` class in `ModifyTerrain/cModifyTerrain.py` raises this error when the reach extents defined in `ModifyTerrain/.templates/computation_extents.xlsx` are not readable.
+    - *Cause:*   The automated terrain modification with grading and/or widen features in the `lower_dem_for_plants(self, feat_id, extents)` function of the `ModifyTerrain()` class (`ModifyTerrain/cModifyTerrain.py`) or the creation of volume difference Rasters in the `make_volume_diff_rasters(self)` function of the `VolumeAssessment()` class (`VolumeAssessment/cVolumeAssessment.py`) raise this error when the reach extents defined in `ModifyTerrain/.templates/computation_extents.xlsx` are not readable.
     - *Remedy:*  Follow the instructions in [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches) for correct reach definitions.
 
 
@@ -476,10 +480,6 @@ Error messages
     - *Cause:*   Error raised by the `get_season_dates(self, ...)` function of the `Fish()` class in `.site_packages/riverpy/cFish.py` ot the `build_flow_duration_data(self)` function (`SeasonalFlowProcessor` class in `.site_packages/riverpy/cFlows.py`) when either function cannot read the dates defined in `.site_packages/templates/Fish.xlsx`.
     - *Remedy:*  Ensure that the date assignment in `.site_packages/templates/Fish.xlsx` corresponds to template conditions.
 
- - **`ERROR: Invalid feature names for column headers.`**
-    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`, when the `template` sheet in the output (template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx`) has inconsistent feature (short-) names.
-    - *Remedy:*  Ensure that `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` contain consistent header names ([output descriptions of the *VolumeAssessment* tab](VolumeAssessment)) corresponding to the definitions in the [River Design and Restoration Features pages](River-design-features#featoverview).
-
  - **`ERROR: Invalid feature ID.`**
     - *Cause:*   Error raised by the `__init__(self, ...)` function of the `ThresholdDirector()` class in `/LifespanDesign/cThresholdDirector.py`, when the feature IDs (shortnames) in `/LifespanDesign/.templates/threshold_values.xlsx` are incorrectly defined.
     - *Remedy:*
@@ -506,6 +506,10 @@ Error messages
     - *Remedy:*
         + Ensure that code extensions comply with coding conventions and instructions in the [MaxLifespan module code modification possibilities](MaxLifespan#actcode). 
         + Ensure that external calls of `geo_file_maker(condition, feature_type, *args)` contain an acceptable  `feature_type` (i.e., `feature_type=` either  `"terraforming"`, `"plantings"`, `"bioengineering"`, or `"maintenance"`).
+
+ - **`ERROR: Invalid volume name.`**
+    - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`, when the `template` sheet in the output (or template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`) are inaccessible.
+    - *Remedy:*  Ensure that `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `...volume_template.xlsx` are not opend in any other program.
 
  - **`ERROR: Lifespan data fetch failed.`**
     - *Cause:*   The `get_lifespan_data(self)` or`get_design_data(self)` function of the `ArcpyContainer` class in `MaxLifespan/cActionAssessment.py` raise this error when it could not retrieve lifespan or design maps from the defined lifespan/design input directory.
@@ -704,6 +708,10 @@ Warning messages
  - **`WARNING: Bad value ( ... ).`**
     - *Cause:*   Raised by `calculate_wua(self)` of [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when a CHSI polygon contains an invalid value.
     - *Remedy:*  Review cHSI Rasters `SHArC/CHSI/CONDITION/`.
+
+ - **`WARNING: Cannot identify reaches.`**
+    - *Cause:*   Raised by `VolumeAssessment().__init__(...)` in `VolumeAssessment/cVolumeAssessment.py` when the provided reach names are inconsistent with those listed in `ModifyTerrain/.templates/computation_extents.xlsx`.
+    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](ModifyTerrain#mtsetreaches)).
 
  - **`WARNING: Cannot load ...\LifespanRasterSymbology.lyrx.`**
     - *Cause:*   Raised by `prepare_layout(...)` of the `Mapper()` (`.site_packages/riverpy/cMapper.py`) when it cannot load `/RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx`.
