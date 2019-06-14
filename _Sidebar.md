@@ -59,10 +59,9 @@
 
    - [SHArC (Seasonal Habitat Area Calculator)](SHArC)
        + [Quick GUIde](SHArC#hegui)
-	   + [Define Aquatic Ambiances for Fish](SHArC#hefish)
+       + [Aquatic Ambiances for Fish](SHArC#hefish)
        + [SHArea calculation](SHArC#herunSHArea)
        + [Working principles](SHArC-working-principles#heprin)
-       + [Predefined **Fish** species](SHArC#hefish)
        + [Edit Fish template](aqua-modification#hecode)
    - [Connectivity(Floodplains)](Connectivity)
 
