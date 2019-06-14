@@ -434,10 +434,6 @@ Error messages
 - **`ERROR: Flow series analysis failed.`**
     - *Cause:*   The `make_flow_duration(self, ...)` function in `riverpy/cFlows.py` (`SeasonalFlowAssessment` class) raises this error message when executing the `self.build_flow_duration_data(self)` function failed.
     - *Remedy:*  The provided flow series workbook may be erroneous. Ensure that the workbook follows the formats provided in `00_Flows7InputFlowSeries/flow_series_example_data.xlsx` and follow up previous warning and error messages.
-	
-- **`ERROR: Function analysis_call received bad arguments.`**
-    - *Cause:*   The `analysis_call(*args)` function in `LifespanDesign/feature_analysis.py` causes this error when it is not able to assign an analysis function based on the provided `parameter_name`. It may come along with `ERROR: .cache folder in use.* or after changes have been effected in the code.
-    - *Remedy:*  If the `.cache` folder is in use, delete it manually (works sometimes only after logging of and on). If the error occurs after code modifications, make sure that The `self.parameter_list`s of features ([Code Extension / Extend Features within the *LifespanDesign* module](LifespanDesign-code)) has valid entries that occur in `analysis_call(*args)` (`LifespanDesign/feature_analysis.py`) and that valid function names exist in `LifespanDesign/cLifespanDesignAnalysis.py` ([Add analysis within the *LifespanDesign* module](LifespanDesign-code#addana)).
 
  - **`ERROR: Incoherent data in RAS (Raster comparison).`**
     - *Cause:*   Raised by `compare_Raster_set(self, ...)` function of the `ArcPyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided input Raster `RAS` (hydraulic or scour fill or morphological units) are invalid.
