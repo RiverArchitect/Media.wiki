@@ -65,18 +65,18 @@ Note that *River Architect* automatically identifies defined threshold values fo
 	1. Flow depth starting with the lowest discharge to the highest discharge Raster (`hQQQQQQ.tif`). A threshold value for the flow depth above which a feature will fail can be defined in row 11 of *threshold\_values.xlsx*.
 	1. Flow velocity starting with the lowest discharge to the highest discharge Raster (`uQQQQQQ.tif`). A threshold value for the velocity depth above which a feature will fail can be defined in row 12 of *threshold\_values.xlsx*.
 1. Dimensionless hydraulic parameter analysis:
-	1. Dimensionless bed shear stress  &tau;<sub>\*</sub> calculated as
-	   `ras_taux` = \{&rho;<sub>w</sub> · \[`uQQQQQQ` / (5.75 * Log<sub>10</sub>(12.2 · `hQQQQQQ` / (2 · 2.2 · `dmean`)))\]<sup>2</sup>\} / \[&rho;<sub>w</sub> · *g* (*s* - 1) · `dmean`\] 
+	1. Dimensionless bed shear stress  &tau;<sub>\*</sub> calculated as\
+	   `ras_taux` = \{&rho;<sub>w</sub> · \[`uQQQQQQ` / (5.75 * Log<sub>10</sub>(12.2 · `hQQQQQQ` / (2 · 2.2 · `dmean`)))\]<sup>2</sup>\} / \[&rho;<sub>w</sub> · *g* (*s* - 1) · `dmean`\] \
 	   where
 	   + A threshold value for mobility according to the dimensionless bed shear stress can be defined in row 6 of *threshold\_values.xlsx* (read more for example in [Lamb et al. 2008](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2007JF000831))
 	   + &rho;<sub>w</sub> = water density (1000 kg / m<sup>3</sup>) 
 	   + `uQQQQQQ` (m/s or fps), `hQQQQQQ` (m or ft), and `d84` = 2.2 · `dmean` (m or ft) are `arcpy.Raster()`s considering that the grain diameter *D<sub>84</sub>* can be approximated by *D<sub>84</sub>* = 2.2 · *D<sub>50</sub>* ([Rickenmann and Recking 2011](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2010WR009793))
 	   + *g* = gravitational acceleration (9.81 m/s<sup>2</sup>)
 	   + *s* = ratio of sediment grain and water density (2.68)
-	1. Froude number *Fr* as
+	1. Froude number *Fr* as\
 	   `ras_Fr` = `uQQQQQQ` / (*g* · `hQQQQQQ`)<sup>1/2</sup>
 	   + A threshold value for mobility according to the Froude number can be defined in row 13 of *threshold\_values.xlsx*
-	1. Mobile grains (bed mobility) `ras_Dcr`, fine sediment `ras_Dcf` size Rasters as:
+	1. Mobile grains (bed mobility) `ras_Dcr`, fine sediment `ras_Dcf` size Rasters as:\
 	   `ras_Dcx` =  =  *SF* · `uQQQQQQ`<sup>2</sup> · *n*<sup>2</sup> / \[(*s* - 1) · `hQQQQQQ`<sup>1/3</sup> · &tau;<sub>\*,cr</sub> \]
 	   where
 	   + &tau;<sub>\*,cr</sub> is the critical dimensionless bed shear stress (i.e., threshold value) above which sediment is mobile (read more for example in [Lamb et al. 2008](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2007JF000831)). &tau;<sub>\*,cr</sub> can be defined in row 6 of *threshold\_values.xlsx*.
@@ -88,24 +88,24 @@ Note that *River Architect* automatically identifies defined threshold values fo
 	   + If the exclusive method is chosen (set row 18 in *threshold\_values.xlsx* to `0`), *River Architect* will look for morphological units listed in row 16 and it will set pixels with these morphological units to `NoData` in lifespan maps.
 	   + If the inclusive method is chosen (set row 18 in *threshold\_values.xlsx* to `1`), *River Architect* will look for morphological units listed in row 17 and it will set pixels that are not within these morphological units to `NoData` in lifespan maps.
 	   + Morphological units that can be entered as a comma-separated list in row 16 and 17 of *threshold\_values.xlsx* are:
-	| Morphological Units                       |                   |
-    | :---------------------------------------- | :---------------- |
-    | agriplain                                 | bank              |
-    | bedrock                                   | chute             |
-    | cutbank                                   | fast glide        |
-    | flood runner                              | floodplain        |
-    | high floodplain                           | hillside          |
-    | island high floodplain                    | island-floodplain |
-    | lateral bar                               | levee             |
-    | medial bar                                | mining pit        |
-    | point bar                                 | pond              |
-    | pool                                      | riffle            |
-    | riffle transition                         | run               |
-    | slackwater                                | slow glide        |
-    | spur dike                                 | swale             |
-    | tailings                                  | terrace           |
-    | tributary channel                         | tributary delta   |
-    | in-channel bar (all within-bankfull bars) |                   |
+| Morphological Units                       |                   |
+| :---------------------------------------- | :---------------- |
+| agriplain                                 | bank              |
+| bedrock                                   | chute             |
+| cutbank                                   | fast glide        |
+| flood runner                              | floodplain        |
+| high floodplain                           | hillside          |
+| island high floodplain                    | island-floodplain |
+| lateral bar                               | levee             |
+| medial bar                                | mining pit        |
+| point bar                                 | pond              |
+| pool                                      | riffle            |
+| riffle transition                         | run               |
+| slackwater                                | slow glide        |
+| spur dike                                 | swale             |
+| tailings                                  | terrace           |
+| tributary channel                         | tributary delta   |
+| in-channel bar (all within-bankfull bars) |                   |
 
 1. Side channel delineation work similar to morphological unit delineation and will only be executed if the *Condition* folder contains a Raster called `sidech` (or otherwise named according to the [input file](Signposts#inpfile) in line17). The side channel delineation Raster should only contain Integer values of `1` indicating pixels where a side channel may be drawn. There is no side channel threshold value.
 
