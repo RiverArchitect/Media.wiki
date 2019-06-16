@@ -26,6 +26,7 @@
 
    - [[LifespanDesign]]
        + [Quick GUIde](LifespanDesign#lfgui)
+       + [Set threshold values (`threshold_values.xlsx`)](LifespanDesign#modthresh)
        + [Parameter hypothesis](LifespanDesign-parameters)
        + [River design and restoration **features**](River-design-features)
        + [Code extension and modification](LifespanDesign-code)
@@ -108,6 +109,7 @@
 
 <details><summary>Keywords</summary><p>
 
+  - [Threshold values (lifespans)](LifespanDesign#modthresh)
   - [Conditions](Signposts#conditions)
   - [Features](River-design-features)
   - [Aquatic Ambiance and Fish](SHArC#hefish)
