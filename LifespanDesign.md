@@ -48,7 +48,7 @@ The maximum number of hydraulic Rasters is unlimited. The lifespans related to t
 Modifications of [map extents](Signposts#inpmaps) can be made by clicking on the "Modify map extent" button or (un-)check the `Limit computation extent to background (back.tif) Raster` box.
 
 
-## Input: The threshold values workbook (`threshold_values.xlsx`)<a name="modthresh"></a>
+## Input: The threshold values workbook `threshold_values.xlsx` and calculation hierarchy<a name="modthresh"></a>
 
 The "Modify survival threshold values" button opens the master workbook containing threshold values and survival identifiers (location: `LifespanDesign/.templates/threshold_values.xlsx`).
 ![thresholds](https://github.com/sschwindt/RiverArchitect/raw/master/images/threshold_values_illu.png)
@@ -56,7 +56,7 @@ The "Modify survival threshold values" button opens the master workbook containi
 Any threshold value can be changed or defined for any feature, but the workbook structure may not be modified (i.e., cells, columns or rows may not be shifted, moved or deleted). The unit system (U.S. customary or SI metric) in the threshold values spreadsheet are independent of the GUI settings but they need to be coherent with the input Rasters of the [*Condition*](Signposts#new-condition).
 
 *River Architect* automatically identifies defined threshold values for selected features. Moreover, *River Architect* automatically applies all defined threshold values to the extent of Rasters available within a [*Condition*](Signposts#new-condition). The identification and execution of possible analyses follow a strictly hierarchical order. If an analysis cannot be executed because of missing threshold value definitions or Rasters, *River Architect* automatically proceeds to the hierarchically next lower analysis. The analysis hierarchy is defined in order to first created lifespan maps (if row 24 in *threshold\_values.xlsx* is set to *TRUE* for a feature), and second to save design maps (if row 25 in *threshold\_values.xlsx* is set to *TRUE* for a feature).
-When defining threshold values in *threshold\_values.xlsx* carefully study the following hierarchy and parameter application of *River Architect:
+When defining threshold values in *threshold\_values.xlsx* carefully study the following **hierarchy** and parameter application of *River Architect*:
 
 1. **Dimensional hydraulic parameter** analysis:
 	1. **Flow depth** starting with the lowest discharge to the highest discharge Raster (`hQQQQQQ.tif`). A threshold value for the flow depth above which a feature will fail can be defined in row 11 in *threshold\_values.xlsx*.
