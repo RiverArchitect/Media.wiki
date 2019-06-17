@@ -138,7 +138,7 @@ The procedure of project design following the flowchart involves the following s
 
 12. Use the [*SHArC*][6] to assess the *"existing"* (pre-project) and *"with implementation"* (post-project) habitat suitability in terms of annually usable habitat area (SHArea).
 
-13. Use the [*ProjectMaker*] to calculate costs, the net gain in SHArea, and their ratio as a metric defining the project trade-off.
+13. Use the *[[ProjectMaker]]* to calculate costs, the net gain in SHArea, and their ratio as a metric defining the project trade-off.
 
 The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4], [*ModifyTerrain*][5], [[VolumeAssessment]], [*SHArC*][6], and [*ProjectMaker*][7] modules are explained on their own Wiki pages. The differentiation between [terraforming (framework)](River-design-features#featoverview), [vegetation plantings and other bioengineering](River-design-features#featoverview), and [connectivity features](River-design-features#featoverview) is described within the [LifespanDesign Wiki](River-design-features). The [[Installation]] Wiki pages describe the propper installation, file organization and environment of *River Architect*.
 
