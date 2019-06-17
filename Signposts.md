@@ -70,7 +70,7 @@ The flow depth and velocity Rasters may require manual renaming to adapt to the 
 - Detrended DEM.
 
 
-### Make Morphological Unit Rasters
+### Make Morphological Unit Rasters<a name="mu"></a>
 
 Instream morphological unit Rasters according to [Wyrick and Pasternack (2014)][wyrick14] enable the correct allocation of [river design features](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features).  For this purpose, the following inputs are needed:
 
