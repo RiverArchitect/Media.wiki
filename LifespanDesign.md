@@ -84,28 +84,9 @@ When defining threshold values in *threshold\_values.xlsx* carefully study the f
 1. A **Morphological Unit** Raster as produced with the [GetStarted](Signposts#getstarted) module according to [Wyrick and Pasternack 2014][wyrick14] can be used to limit lifespan mapping to morphologically reasonable regions. For example, [grading](River-design-features#grading) of bedrock units is not reasonable and the default *threshold\_values.xlsx* excludes `bedrock` in row 16. *River Architect* enables to limit morphological unit limitation with an exclusive and an inclusive method.
 	   + If the exclusive method is chosen (set row 18 in *threshold\_values.xlsx* to `0`), *River Architect* will look for morphological units listed in row 16 and it will set pixels with these morphological units to `NoData` in lifespan maps.
 	   + If the inclusive method is chosen (set row 18 in *threshold\_values.xlsx* to `1`), *River Architect* will look for morphological units listed in row 17 and it will set pixels that are not within these morphological units to `NoData` in lifespan maps.
-	   + Morphological units that can be entered as a comma-separated list in row 16 and 17 of *threshold\_values.xlsx* are:
+	   + Morphological units that can be entered as a comma-separated list in row 16 and 17 of *threshold\_values.xlsx* should correspond to the settings made during the [morphological unit Raster creation](Signposts#mu) (morphological units are defined in `RiverArchitect/.site_packages/templates/morphological_units.xlsx`.
 
-| Morphological Units                       |                   |
-|:---------------------------------------- |:---------------- |
-| agriplain                                 | bank              |
-| bedrock                                   | chute             |
-| cutbank                                   | fast glide        |
-| flood runner                              | floodplain        |
-| high floodplain                           | hillside          |
-| island high floodplain                    | island-floodplain |
-| lateral bar                               | levee             |
-| medial bar                                | mining pit        |
-| point bar                                 | pond              |
-| pool                                      | riffle            |
-| riffle transition                         | run               |
-| slackwater                                | slow glide        |
-| spur dike                                 | swale             |
-| tailings                                  | terrace           |
-| tributary channel                         | tributary delta   |
-| in-channel bar (all within-bankfull bars) |                   |
-
-5. **Side channel** delineation work similar to morphological unit delineation and will only be executed if the *Condition* folder contains a Raster called `sidech` (or otherwise named according to the [input file](Signposts#inpfile) in line17). The side channel delineation Raster should only contain Integer values of `1` indicating pixels where a side channel may be drawn. There is no side channel threshold value.
+1. **Side channel** delineation work similar to morphological unit delineation and will only be executed if the *Condition* folder contains a Raster called `sidech` (or otherwise named according to the [input file](Signposts#inpfile) in line17). The side channel delineation Raster should only contain Integer values of `1` indicating pixels where a side channel may be drawn. There is no side channel threshold value.
 
 1. The **Depth to the groundwater** table (see `d2w.tif` Raster creation with the [GetStarted](Signposts#make-depth-to-groundwater-rasters) module) is particularly important for [vegetation plantings](River-design-features#plants) or [grading](River-design-features#grading) (to make terrain suitable for vegetation plantings) features. Threshold values for a lower and an upper limit of the depth to the groundwater value are defined in row 7 and row 8 of *threshold\_values.xlsx*, respectively. *River Architect* will set all areas (pixels) that are not within the value range defined in row 7 and row 8 to `NoData` in lifespan (and design) maps. Leave both rows empty to avoid depth to groundwater-limited lifespan analyses.
 
