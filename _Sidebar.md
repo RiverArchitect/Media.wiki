@@ -109,12 +109,15 @@
 
 <details><summary>Keywords</summary><p>
 
-  - [Threshold values (lifespans)](LifespanDesign#modthresh)
-  - [Conditions](Signposts#conditions)
-  - [Features](River-design-features)
   - [Aquatic Ambiance and Fish](SHArC#hefish)
-  - [**c**ombined **H**abitat **S**uitability **I**ndex (*cHSI*)](SHArC#hecombine)
-  - [**S**easonal **H**abitat **Area** (SHArea)](SHArC#herunSHArea)
+  - [combined Habitat Suitability Index (*cHSI*)](SHArC#hecombine)
+  - [Conditions](Signposts#conditions)
+  - [Depth to groundwater](Signposts#d2w)
+  - [Detrended DEM](Signposts#det)
+  - [Features](River-design-features)
+  - [Morphological Units](Signposts#mu)
+  - [Seasonal Habitat Area (SHArea)](SHArC#herunSHArea)
+  - [Threshold values (lifespans)](LifespanDesign#modthresh)
 
 </p></details>
 
