@@ -93,13 +93,13 @@ For making changes in the workbook, choose either one of the pre-defined river c
 	+ the morphological unit's name Raster (uses an intermediated Raster to point conversion) saved as `RiverArchitect/01_Conditions/CONDITION/mu_str.tif`.
 
 
-### Make Depth to Groundwater Rasters
+### Make Depth to Groundwater Rasters<a name="d2w"></a>
 The depth to the groundwater is primarily required for identifying relevant regions for target indigenous [plant species](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#plants). For this purpose, the following input Rasters are required.
 
  -  A terrain DEM (or DTM) is automatically assigned from the selected *Condition* folder.
  -  A low-level flow depth Raster (in arid regions) based on the assumption that the groundwater table in the vicinity of the river corresponds to at least this water level, which marks the moment of highest water stress for plants.
 
-### Make Detrended DEM Rasters
+### Make Detrended DEM Rasters<a name="det"></a>
 
 Automation of [grading](River-design-features#grading) or the relevance of [widening and berm setbacks](River-design-features#berms) build on the relative elevation of the terrain over the river water surface elevation. For this purpose, the following input Rasters are required.
 
