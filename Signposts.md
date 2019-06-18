@@ -19,7 +19,7 @@
 
 Basically, a *Condition* is a folder filled with Rasters that represent a temporal snapshot (situation) of a river. *Conditions* are stored in `RiverArchitect/01_Conditions/`. For example, if the goal is to assess feature lifespans based on the situation in the year 2008, the condition folder name may be `2008` and the Raster input folder is `RiverArchitect/01_Conditions/2008/`.
 The *Condition* name may NOT include any SPACE character and good practice is that the first 4 characters are a 4-digit year.
-All other modules build on the data provided in `RiverArchitect/01_Conditions/` and the modules create output folders beginning with the defined *Condition* name and ending with specifiers such as [feature layer](River-design-features), [reach](ModifyTerrain#mtsetreaches), or fish ([see bottom of HHSI output descriptions](https://github.com/sschwindt/RiverArchitect/wiki/SHArC#hemakehsi)) information.
+All other modules build on the data provided in `RiverArchitect/01_Conditions/` and the modules create output folders beginning with the defined *Condition* name and ending with specifiers such as [feature layer](River-design-features), [reach](ModifyTerrain#mtsetreaches), or fish ([see bottom of HHSI output descriptions](SHArC#hemakehsi)) information.
 
 The *Get Started*-tab buttons invite the user to create conditions from scratch, populate (new) conditions, and make spatial subsets. Every button opens up a new window with the following options:
 
@@ -72,12 +72,25 @@ The flow depth and velocity Rasters may require manual renaming to adapt to the 
 
 ### Make Morphological Unit Rasters<a name="mu"></a>
 
-Instream morphological unit Rasters according to [Wyrick and Pasternack (2014)][wyrick14] enable the correct allocation of [river design features](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features).  For this purpose, the following inputs are needed:
+Instream morphological unit Rasters according to [Wyrick and Pasternack (2014)][wyrick14] enable the correct allocation of [river design features](River-design-features) as defined in the [thresholds workbook](LifespanDesign#modthresh). For this purpose, the following inputs are needed:
 
- -  A flow velocity raster corresponding to [baseflow](https://en.wikipedia.org/wiki/Baseflow) conditions;
- -  A flow depth raster corresponding to [baseflow](https://en.wikipedia.org/wiki/Baseflow) conditions.
+ -  A flow velocity raster (use [baseflow](https://en.wikipedia.org/wiki/Baseflow) according to the [literature][wyrick14]);
+ -  A flow depth raster (use [baseflow](https://en.wikipedia.org/wiki/Baseflow) according to the [literature][wyrick14]).
 
-*Note: The current code uses U.S. customary units for MU delineation according to [Wyrick and Pasternack (2014)](https://www.sciencedirect.com/science/article/pii/S0169555X14000099). If required, manual changes of the delineation functions can be made in `GetStarted/cMorphUnits.py` (`calculate_mu_baseflow` function approximately from line 75 onward). We are working on improving the Morphological Unit generator.
+The delineation of morphological units as a function of flow depth and velocity can be modified in the `morphological_units.xlsx` workbook (`RiverArchitect/.site_packages/templates/` folder). A click on the `Populate Condition` GUI's `View / change MU definitions` opens this workbook.
+
+![ramus](https://github.com/sschwindt/RiverArchitect/raw/master/images/mu_xlsx.PNG)
+
+For making changes in the workbook, choose either one of the pre-defined river classes (`Mountain river` with large roughness elements, `gravel-cobble` bed, or `cobble-boulder` bed), or select `User Defined` from the drop-down menu in cell `E2`. If `User Defined` is selected, morphological units can be defined as a function of upper and lower limits of flow velocity and depth in cells `N6:Q22` (instream) and/or `N24:Q43` (floodplain). Morphological unit names can be modified in cells `M6:M22` (instream) and/or `M24:M43` (floodplain). Please note:
+
+- Do not modify anything outside the green frames, in particular do not make changes within the red frame (cells `B3:J44` and the `.templates` sheet).
+- Use **metric units only**; for conversion of metric units for their application to Rasters in U.S. customary units, select `Units: U.S. customary` (default) from the `Populate Condition` window. The currently selected unit system is shown at the bottom of the `Populate Condition` window.
+- Instream and floodplain units are currently equally applied (future versions of *River Architect* aim at a more precise approach to delineate floodplain morphological units).
+- The maximum length of morphological units names (`M6:M22` and/or `M24:M43`) is 50 characters per cell.
+- *River Architect* calculates a Raster for each morphological unit defined using the following `arcpy.sa` expression: `Con(h > 0, Con(((u >= u_lower) & (u < u_upper) & (h >= h_lower) & (h < h_upper)), mu_id))`. The final Raster is created by superimposition of all applicable morphological raster and using the maximum `mu_id` value (pre-defined in column `E`). with `arcpy.sa` cell statistics: `CellStatistics(mu_id_raster_list, "MAXIMUM", "DATA")`.
+- The results are
+	+ the morphological unit's `ID` Raster saved as `RiverArchitect/01_Conditions/CONDITION/mu.tif`; and
+	+ the morphological unit's name Raster (uses an intermediated Raster to point conversion) saved as `RiverArchitect/01_Conditions/CONDITION/mu_str.tif`.
 
 
 ### Make Depth to Groundwater Rasters
@@ -88,7 +101,7 @@ The depth to the groundwater is primarily required for identifying relevant regi
 
 ### Make Detrended DEM Rasters
 
-Automation of [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) or the relevance of [widening and berm setbacks](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) build on the relative elevation of the terrain over the river water surface elevation. For this purpose, the following input Rasters are required.
+Automation of [grading](River-design-features#grading) or the relevance of [widening and berm setbacks](River-design-features#berms) build on the relative elevation of the terrain over the river water surface elevation. For this purpose, the following input Rasters are required.
 
  -  A terrain DEM (or DTM) is automatically assigned from the selected *Condition* folder.
  -  A flow depth Raster (in arid regions) marks the level for relative elevations. Designers may have different reasons for choosing the relevant flow depth Raster (low flows for habitat enhancement or high flows for flood protection), and therefore, no recommendation is made here.
