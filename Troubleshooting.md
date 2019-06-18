@@ -4,8 +4,6 @@ Error messages and Troubleshooting
 # Known issues<a name="issues"></a>
 We do our very best to program *River Architect* as robust and flexible as possible. *River Architect*'s stepwise development nevertheless led to a few restrictions in its freedom of use, which are caused by a couple of hard-code sequences. The following limitations because of hard-coding are known and will be fixed in future versions:
 
- - [Get Started][2]: The Morphological Unit delineation is hard-coded in the `MU` class (`RiverArchitect/.site_packages/riverpy/cMorphUnit.py`) function def calculate_mu_baseflow(...)`. The defined values refer to [Wyrick and Pasternack 2014](https://www.sciencedirect.com/science/article/pii/S0169555X14000099) and are in US customary units.
-
  - [[SHArC]]: Aquatic ambiances / fish lifestages must be named either `spawning, fry, ammocoetes, juvenile, adult, hydrologic year, season, depth > x, ` or `velocity > x`. The [lifestage names](SHArC#hefish) are currently hard-coded in the `Fish` class (`RiverArchitect/.site_packages/riverpy/cFish.py`) dictionary `self.ls_col_add = {"spawning": 1, "fry": 3, "ammocoetes": 3, "juvenile": 5, "adult": 7, "hydrologic year": 1, "season": 3, "depth > x": 5, "velocity > x": 7}`. This dictionary can be changed for using other lifestage names and we are working on an improvement in later versions. *Note: This dictionary defines the relative column numbers that is added to the column where a fish name is defined.*
 
 # How to trace Error and Warning messages<a name="howto"></a>
@@ -79,14 +77,14 @@ Error messages
     - *Cause:*   Raised by either`get_map_extent(self, direction)`,`coordinates_read(self)` or`get_map_scale(self)` function of the `Info()` class in either `LifespanDesign/cReadInpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has wrong formats or it is missing.
     - *Remedy:*  See `ERROR: Bad call of map centre coordinates [...]`.
     
- - **`ERROR: Baseflow MU calculation failed.`**
+ - **`ERROR: MU calculation failed.`**
     - *Cause:*   Error raised by the `MU` class (`GetStarted/cMorphUnits.py`) when the defined flow depth and / or velocity Rasters are not usable.
     - *Remedy:*
         + Ensure that no other program uses the selected in flow depth and velocity Rasters, and *Condition* folder.
         + Manually / visually verify the consistency of the provided input Rasters (*Float* - type).
         + See also next error message (*Baseflow MU update failed.*)
     
- - **`ERROR: Baseflow MU update failed.`**
+ - **`ERROR: MU update failed.`**
     - *Cause:*   Error raised by the `MU` class (`GetStarted/cMorphUnits.py`) when processing the provided flow depth and / or velocity Rasters lead to non-meaningful results.
     - *Remedy:*
         + Ensure that the flow depth and velocity Rasters have consistent units.
