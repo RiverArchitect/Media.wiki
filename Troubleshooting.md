@@ -585,6 +585,10 @@ Error messages
  - **`ERROR: TEMPLATE sheet does not exist.`**
     - *Cause:*   Error raised by the `make_condition_xlsx(self, fish_sn)` of the `MakeTable()` class in `.site_packages/riverpy/cMakeTable.py`) when the `template` sheet in the output (template) workbooks  `SHArC/.templates/CONDITION_sharea_template_[...].xlsx`) are corrupted.
     - *Remedy:* Ensure that `SHArC/.templates/CONDITION_sharea_template_[...].xlsx` contains the `summary` sheet and that `SHArC/.templates/empty.xlsx` is available; re-install the templates if necessary.
+
+ - **`ERROR: The provided boundary file (%s) is invalid.`**
+    - *Cause:*   Raised the [GetStarted](Signposts#getstarted) module's sub-condition creator function (`make_sub_condition` in `RiverArchitect/GetStarted/fSubCondition.py`), when the defined shapefile or Raster contains invalid data.
+    - *Remedy:*  Ensure that the provided shapefile or Raster fullfils the requirements explained in the [GetStarted - Create Sub-Condition](Signposts#sub-condition) section.
     
  - **`ERROR: The Raster name is not coherent with the name conventions. Name correction needed.`**
     - *Cause:*   Error raised by the `MakeFlowTable` class (`riverpy/cMakeTable.py`) when a Raster was wrongly identified as being a flow depth Raster because of a violation of file name conventions.
