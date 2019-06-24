@@ -46,17 +46,17 @@ Once the input is defined, clicking on the `CREATE CONDITION` button will create
 
 - `back.tif` is a background Raster that may be used for limiting lifespan analyses ([[LifespanDesign]]) extents and all subsequent analyses. Moreover, the background Raster enables consistent mapping.
 
-- `dem.tif` is a DEM Raster indirectly required by the [[LifespanDesign]], [[ModifyTerrain]], [[EcoMorphology]], [[ProjectMaker]] and [[MaxLifespan]] modules.
+- `dem.tif` is a DEM Raster indirectly required by the [[LifespanDesign]], [[ModifyTerrain]], [[Connectivity]], [[ProjectMaker]] and [[MaxLifespan]] modules.
 
-- `dmean.tif` is a grain size Raster indirectly required by the [[LifespanDesign]], [[SHArC]], [[EcoMorphology]], [[ProjectMaker]] and [[MaxLifespan]] modules.
+- `dmean.tif` is a grain size Raster indirectly required by the [[LifespanDesign]], [[SHArC]], [[Connectivity]], [[ProjectMaker]] and [[MaxLifespan]] modules.
 
 - `fill.tif` is topographic change Raster indicating annual sediment deposition rates, which are required by the [[LifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
 
-- `hQQQQQQ.tif` are flow depth rasters required by the [[LifespanDesign]], [[SHArC]], [[EcoMorphology]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
+- `hQQQQQQ.tif` are flow depth rasters required by the [[LifespanDesign]], [[SHArC]], [[Connectivity]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
 
-- `uQQQQQQ.tif` are flow velocity rasters required by the [[lifespanDesign]], [[SHArC]], [[EcoMorphology]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
+- `uQQQQQQ.tif` are flow velocity rasters required by the [[LifespanDesign]], [[SHArC]], [[Connectivity]], and (indirectly) the [[ProjectMaker]] and [[MaxLifespan]] modules. [Read more about file name conventions.](#terms)
 
-- `scour.tif` is topographic change Raster indicating annual terrain erosion rates, which are required by the [[lifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
+- `scour.tif` is topographic change Raster indicating annual terrain erosion rates, which are required by the [[LifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
 
 
 The flow depth and velocity Rasters may require manual renaming to adapt to the [Raster name conventions](#terms). Subsequently, populating the created *Condition* is strongly recommended
@@ -139,7 +139,16 @@ Click on `Make flow duration curve(s)` (plural applies if multiple *Fish Species
 
 ## Create a spatial subset of a Condition<a name="sub-condition"></a>
 
-An Integer boundary Raster with On-values (Integer 1) and Off-values (Integer 0) values can be used to create a subset of an existing condition. This function is particularly interesting for comparing different project sites for analyses with [[ProjectMaker]]. Instructions for the creation of a boundary Raster can be found in the [Project Area Polygon preparation](ProjectMaker#pminp2) descriptions, or within the [[SHArC]] pages.
+The creation of a spatial subest of a *Condition* requires a Boundary shapefile or Raster (if this is a GRID Raster, select the corresponding .aux.xml file). The boundary file needs to contain On-values (Integer 1) and Off-values (Integer 0) values only as speciefied in the [Project Area Polygon preparation](ProjectMaker#pminp2).
+
+If a shapefile is selected:
+
+ - River Architect automatically uses the \'gridcode\' Field in the Shapefile\'s Attribute Table.
+ - If the \'gridcode\' Field cannot be found, the third Field or the FID Field is used. (in that order).
+ - Ensure that the \'gridcode\' / third Field contains On-Off Integers only, where 0=Outside and 1=Inside boundary. 
+        msg4 = "\nIf Raster: Ensure that the Raster contains On-Off Integers only, where 0=Outside and 1=Inside boundary."
+
+The boundary files are of particular interest within the [[ProjectMaker]] and [[SHArC]] modules.
 
 ## Generate Input File(s) (.inp) <a name="inpfile"></a>
 Lifespan mapping uses input files (.inp) to identify relevant Rasters and (flood) return periods. Given that `Analyze Flow` was previously executed for a *Condition*, an input file can be generated with the `Make Input File` tool.
