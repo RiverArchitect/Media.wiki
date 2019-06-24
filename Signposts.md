@@ -143,10 +143,12 @@ The creation of a spatial subest of a *Condition* requires a Boundary shapefile 
 
 If a shapefile is selected:
 
- - River Architect automatically uses the \'gridcode\' Field in the Shapefile\'s Attribute Table.
- - If the \'gridcode\' Field cannot be found, the third Field or the FID Field is used. (in that order).
- - Ensure that the \'gridcode\' / third Field contains On-Off Integers only, where 0=Outside and 1=Inside boundary. 
-        msg4 = "\nIf Raster: Ensure that the Raster contains On-Off Integers only, where 0=Outside and 1=Inside boundary."
+ - River Architect automatically uses the `gridcode` Field in the Shapefile\'s Attribute Table.
+ - If the `gridcode` Field cannot be found, the third Field or the `FID` Field is used. (in that order). Note that the enforced usage of the `FID` Field may cause errors later on.
+ - Ensure that the `gridcode` / third Field contains On-Off Integers only, where 0=Outside and 1=Inside boundary. 
+
+If a Raster is selected:
+ - Ensure that the Raster contains On-Off Integers only, where 0=Outside and 1=Inside boundary.
 
 The boundary files are of particular interest within the [[ProjectMaker]] and [[SHArC]] modules.
 
