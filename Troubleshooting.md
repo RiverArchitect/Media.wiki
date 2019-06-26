@@ -549,14 +549,17 @@ Error messages
     - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
 
 
- - **`ERROR: No HSI assigned for parameter type ...`**
-    - *Cause:*   Raised by the `get_hsi_curve(self, species, lifestage, par)` function of the `Fish()` class in `SHArC/cFish.py` when  `.site_packages/templates/Fish.xlsx` it expected a habitat suitability curve for `par*, but it could not find values..
-    - *Remedy:*  Ensure that the file `.site_packages/templates/Fish.xlsx` has valid contents according to [SHArC Fish section](SHArC#hefish).
-
-
 - **`ERROR: No project/layout available (...).`**
     - *Cause:*   Error raised by mapping routines when map making without project file (*.aprx*) is invoked.
     - *Remedy:*  Verify that the project file contains all [default layouts](Mapping#lyts).
+
+- **`ERROR: No reference layout found for [...] (skipping).`**
+    - *Cause:*   Error raised by mapping routines when the geofile to be mapped is not associated with any layout in the template or *Condition* project file (*.aprx*).
+    - *Remedy:*  Verify that the project file contains all [default layouts](Mapping#lyts).
+
+- **`ERROR: No reference map found for [...] (skipping).`**
+    - *Cause:*   Error raised by mapping routines when the geofile to be mapped is not associated with any map in the template or *Condition* project file (*.aprx*).
+    - *Remedy:*  Verify that the project file contains all [default layouts](Mapping#lyts) (the layout and map names should be identic).
 
  - **`ERROR: *PAR* - Raster copy to Output/Rasters folder failed.`**
     - *Cause:*   The `.cache` folder does not exist or does not contain GRID Rasters or the output folder is not accessible. This error is likely to occur when other errors occurred previously. 
