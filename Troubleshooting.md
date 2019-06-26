@@ -26,6 +26,11 @@ Some non-identifiable errors raised by the `arcpy` package disappear after reboo
 Error messages
 ================
 
+
+ - **`arcpy ERROR 130051: Input feature class is not registered as versioned.`**
+    - *Cause:*   `arcpy` failed to register datasets. This arbitrary error may occur if, for example, multiple [subsets of a *Condition*](Signposts#sub-condition) were created without closing *River Architect* inbetween.
+    - *Remedy:*  When creating *Condition*s, ensure to restart River Architect after every single creation of a *Condition* or *Condition* subset. This issue is related to `arcpy`, which will not [register datasets](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/a-quick-tour-of-registering-and-unregistering-data-as-versioned.htm) unless *River Architect* is completely closed. We are developing work-arounds.
+
 - **`ERROR 000641: Too few records for analysis.`**
     - *Cause:*   This  `arcpy` error message occurs here when `arcpy.CalculateGeometryAttributes_management` tries to compute the area of an empty shapefile.
     - *Remedy:*  If this error occurs within the calculation of SHArea (Seasonal Habitat Area) calculations, it may be ignored because some discharges do not provide any usable habitat area for a target fish species within a defined project area. Otherwise, trace back files and check the shapefile consistency.
@@ -49,6 +54,7 @@ Error messages
  - **`ERROR: (arcpy) in *PAR*.`**
     - *Cause:*   Similar to`ExceptionERROR: (arcpy) ...`. The error is raised by the `analysis_...`,`design_...` and other functions when `arcpy` Raster calculations could not be performed. Missing Rasters, bad Raster assignments, errors in input geodata files, or bad Raster calculation expressions are possible reasons. The error can also occur when the `SpatialAnalyst` license is not available.
     - *Remedy:*  See `ExceptionERROR: (arcpy) ...`
+
 
  - **`ERROR: Analysis stopped ([...] failed).`**
     - *Cause:*   Raised by `analysis(...)` function in `LifespanDesign/feature_analysis.py` when it encountered an error.
