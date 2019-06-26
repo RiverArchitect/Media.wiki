@@ -106,6 +106,22 @@ Automation of [grading](River-design-features#grading) or the relevance of [wide
  -  A terrain DEM (or DTM) is automatically assigned from the selected *Condition* folder.
  -  A flow depth Raster (in arid regions) marks the level for relative elevations. Designers may have different reasons for choosing the relevant flow depth Raster (low flows for habitat enhancement or high flows for flood protection), and therefore, no recommendation is made here.
 
+## Create a spatial subset of a Condition<a name="sub-condition"></a>
+
+The creation of a spatial subest of a *Condition* requires a Boundary shapefile or Raster (if this is a GRID Raster, select the corresponding .aux.xml file). The boundary file needs to contain On-values (Integer 1) and Off-values (Integer 0) values only as speciefied in the [Project Area Polygon preparation](ProjectMaker#pminp2).
+
+If a shapefile is selected:
+
+ - River Architect automatically uses the `gridcode` Field in the Shapefile\'s Attribute Table.
+ - If the `gridcode` Field cannot be found, the third Field or the `FID` Field is used. (in that order). Note that the enforced usage of the `FID` Field may cause errors later on.
+ - Ensure that the `gridcode` / third Field contains On-Off Integers only, where 0=Outside and 1=Inside boundary. 
+ - **Restart River Architect to create multiple subsets.** This issue is related to `arcpy`, which will not [register datasets](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/a-quick-tour-of-registering-and-unregistering-data-as-versioned.htm) unless *River Architect* is completely closed. We are developing work-arounds.
+
+If a Raster is selected:
+ - Ensure that the Raster contains On-Off Integers only, where 0=Outside and 1=Inside boundary.
+
+The boundary files are of particular interest within the [[ProjectMaker]] and [[SHArC]] modules.
+
 ## Analyze Flows<a name="ana-flows"></a>
 The sustainability (lifespan) and ecohydraulic analyses require hydraulic data related to discharges (flows) and the return period. The *Analyze Discharge* pop-up window guides through the creation of flow-metadata files that link hydraulic Raster names with flows and return periods for a *Condition*. *Analyze Discharge* looks for flow depth and velocity Rasters in a selected *Condition*, extracts the flow quantity, and creates a template workbook in the *Condition* folder. For this purpose, hydraulic (flow depth and velocity) Rasters must be named according to the [Geofile name convetions](#terms) (i.e., flow depth Rasters = "hQQQQQQ.tif" and flow velocity Rasters = "uQQQQQQ.tif").
 
@@ -137,20 +153,6 @@ Click on `Make flow duration curve(s)` (plural applies if multiple *Fish Species
 ![raq](https://github.com/sschwindt/RiverArchitect/raw/master/images/RA_flow_dur.PNG)
 
 
-## Create a spatial subset of a Condition<a name="sub-condition"></a>
-
-The creation of a spatial subest of a *Condition* requires a Boundary shapefile or Raster (if this is a GRID Raster, select the corresponding .aux.xml file). The boundary file needs to contain On-values (Integer 1) and Off-values (Integer 0) values only as speciefied in the [Project Area Polygon preparation](ProjectMaker#pminp2).
-
-If a shapefile is selected:
-
- - River Architect automatically uses the `gridcode` Field in the Shapefile\'s Attribute Table.
- - If the `gridcode` Field cannot be found, the third Field or the `FID` Field is used. (in that order). Note that the enforced usage of the `FID` Field may cause errors later on.
- - Ensure that the `gridcode` / third Field contains On-Off Integers only, where 0=Outside and 1=Inside boundary. 
-
-If a Raster is selected:
- - Ensure that the Raster contains On-Off Integers only, where 0=Outside and 1=Inside boundary.
-
-The boundary files are of particular interest within the [[ProjectMaker]] and [[SHArC]] modules.
 
 ## Generate Input File(s) (.inp) <a name="inpfile"></a>
 Lifespan mapping uses input files (.inp) to identify relevant Rasters and (flood) return periods. Given that `Analyze Flow` was previously executed for a *Condition*, an input file can be generated with the `Make Input File` tool.
