@@ -65,7 +65,9 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
 
 -   **Module (folder): [`RiverArchitect/Connectivity`](Connectivity)**\
     [Connectivity analyses of restoration efforts](Connectivity).
+    - `Output` directory where Connectivity module outputs are saved.
     -   `connect_gui.py` is a standalone script that creates the graphical user interface (GUI) for running the [[Connectivity]] module.
+    - `cConnectivityAnalysis.py` provides methods for calculating connectivity metrics.
 
 -   **Module (folder): [`RiverArchitect/GetStarted`](Signposts#getstarted)**\
     Prepare input *Conditions* from scratch or existing conditions.
@@ -193,7 +195,19 @@ After editing the batch files, launch *River Architect* by double-clicking on `S
 
 ## Requirements<a name="req"></a>
 
-The execution of *River Architect* requires the following external packages to be installed, which are part of the standard *ArcPro* - *Python3* installation: `arcpy`, `arcpy.sa`, `argparse`,`glob`, `logging`, `os`, `shutil`, `subprocess` (not mandatory, also works without this package), and `tkinter`.\
+The execution of *River Architect* requires the following packages, which are part of the standard *ArcPro* - *Python3* distribution: 
+- `arcpy`
+- `argparse`
+- `glob`
+- `logging`
+- `os`
+- `shutil`
+- `subprocess` (not mandatory, also works without this package)
+- `tkinter`
+
+Additional packages:
+- `rpy2` and the R language: The [*Terraforing\ModifyTerrain*][5] module requires [an installation of the R language](https://www.r-project.org/) in order to automate production of river topographic data via the [*RiverBuilder*](http://pasternack.ucdavis.edu/research/model-codes/river-builder/) R package. Note: environmental variables `%R_HOME%` and `%R_USER%` must also be properly defined in order for Python to access the user installation of R.
+
 *River Architect* incorporates a modified version of [`openpyxl`](https://openpyxl.readthedocs.io/en/stable/), but a more proper way is installing `openpyxl` with *ArcPro*s [package manager](https://pro.arcgis.com/en/pro-app/arcpy/get-started/what-is-conda.htm). Future versions may additionally require the `gdal` and `rasterio` packages (see [above](#raenv) instructions).\
 Furthermore, *River Architect* requires *ArcPro*s "Spatial Analyst" and "3D" ([[VolumeAssessment]] only) extensions. Another version of *River Architect* based on *QGIS* is planned for the future.
 
@@ -202,7 +216,6 @@ At the end of an execution, the applied modules have created their output folder
 
 ### Other Software
 A spreadsheet editing software such as *Excel* or [*LibreOffice*][libreoffice] is required for modifications of user definitions.
-
 
 ## Logfiles<a name="logs"></a>
 
