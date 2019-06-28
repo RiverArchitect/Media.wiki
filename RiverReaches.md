@@ -4,7 +4,7 @@ Particular rivers or reaches for the analysis can be defined from the [*Lifespan
 `ModifyTerrain/.templates/computation_extents.xlsx`\
 The concerned modules provide options for reach differentiation and limit calculations to defined particular reaches. These limitations are automatically used by the other modules.
 This subdivision of the computation domain enables the analysis of up to eight reaches per copy of *River Architect*. The below figure illustrates the workbook spreadsheet for reach delineation.
-![reache](https://github.com/sschwindt/RiverArchitect/raw/master/images/computation_extents_illu.jpg)
+![reache](https://github.com/RiverArchitect/Welcome/raw/master/images/computation_extents_illu.jpg)
 Changes can be effected by clicking on the `Reaches` dropdown menu and then `DEFINE REACHES`, or directly in the folder `ModifyTerrain/.templates/`.
 
 If the workbook is accidentally deleted or irreparable, incorrect modifications were made, there is an offline backup copy available:\
@@ -18,14 +18,14 @@ All reaches can be deselected by clicking on "`CLEAR ALL`" to add particular rea
 The code handlers for reaches are part of `riverpy` (`RiverArchitect/.site_packages/riverpy/`). The `Reaches` class in `cDefinitions.py` flexibly sends reach information to all modules and reads reach information using the `Read` class in `cReachManager.py`. The dictionaries and lists of the `Reaches` class include an additional entry called `"none": "none"` / `"Raster extents"` to enable reach-independent analyses.
 
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[51]: https://github.com/sschwindt/RiverArchitect/wiki/VolumeAssessment
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
-[10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[51]: https://github.com/RiverArchitect/Welcome/wiki/VolumeAssessment
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
+[10]: https://github.com/RiverArchitect/Welcome/wiki/Troubleshooting
