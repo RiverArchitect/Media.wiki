@@ -1,4 +1,4 @@
-Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchitect/raw/master/images/logo_small.ico) Wiki
+Welcome to the River Architect ![logo](https://github.com/RiverArchitect/Welcome/raw/master/images/logo_small.ico) Wiki
 ======================================================
 <details><summary> Table of Contents </summary><p>
 
@@ -66,7 +66,7 @@ Welcome to the River Architect ![logo](https://github.com/sschwindt/RiverArchite
 
 ***
 
-[*River Architect*](https://github.com/sschwindt/RiverArchitect/raw/master/docs/RiverArchitect.pdf) serves for the GIS-based planning of habitat enhancing river design features regarding their lifespans, parametric characteristics, optimum placement in the terrain, and ecological benefit. A main graphical user interface (GUI) provides five modules for generating lifespan and design maps, action (optimum lifespan) maps, terrain modification (terraforming) assessment of digital elevation models (DEM), habitat evaluation, and project cost-benefit analyses.
+[*River Architect*](https://github.com/RiverArchitect/Welcome/raw/master/docs/RiverArchitect.pdf) serves for the GIS-based planning of habitat enhancing river design features regarding their lifespans, parametric characteristics, optimum placement in the terrain, and ecological benefit. A main graphical user interface (GUI) provides five modules for generating lifespan and design maps, action (optimum lifespan) maps, terrain modification (terraforming) assessment of digital elevation models (DEM), habitat evaluation, and project cost-benefit analyses.
 
 *River Architect* invites to analyses and modifications of the longevity and ecological quality of riverscapes. Different planning bases ("conditions") can be easily created using an introductory module called **[GetStarted](Signposts#getstarted)**. **Lifespan**, **Terraforming** and **Eco-Morphology** assessments can then be created on the basis of the *Conditions*, including the creation of project plans and cost tables with a **Project Maker** module.
 
@@ -83,7 +83,7 @@ A set of [**Tools**][8] provides *Python* console scripts that are under develop
 *River Architect* represents a comprehensive tool for state-of-the-art planning of ecologic river modifications. The integrated application of *River Architect* to habitat enhancing project planning is illustrated in the following flowchart. 
 The modules and tool-scripts can also be individually applied for other purposes than suggested in the flowchart.
 
-![flowchart](https://github.com/sschwindt/RiverArchitect/raw/master/images/flowchart.png)
+![flowchart](https://github.com/RiverArchitect/Welcome/raw/master/images/flowchart.png)
 
 The procedure of project design following the flowchart involves the following steps:
 
@@ -144,17 +144,17 @@ The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4], [*Modif
 
 ***
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[60]: https://github.com/sschwindt/RiverArchitect/wiki/EcoMorphology
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
-[10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[60]: https://github.com/RiverArchitect/Welcome/wiki/EcoMorphology
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
+[10]: https://github.com/RiverArchitect/Welcome/wiki/Troubleshooting
 [11]: https://www.sciencedirect.com/science/article/pii/S0301479718312751
 [12]: http://www.sciencedirect.com/science/article/pii/S1001627918300350
 [13]: https://ascelibrary.org/doi/abs/10.1061/%28ASCE%29HY.1943-7900.0001286
