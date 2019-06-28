@@ -16,7 +16,7 @@ Modification of terrain (terraforming)
 
 # Introduction<a name="mtintro"></a>
 
-The *ModifyTerrain* module can remodel the terrain DEM according to [widen (berm setback)](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) and [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) threshold values to enable plantings. While the input DEMs are not necessarily required to be part of a *River Architect* [*Condition*](Signposts#conditions), the definition of [*Condition*](Signposts#conditions)s is still required because the module uses maximum lifepsan maps and depth to groundwater Rasters. The module produces modified Raster DEMs, and `pdf`-maps. This wiki explains the module application in the following sections:
+The *ModifyTerrain* module can remodel the terrain DEM according to [widen (berm setback)](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#berms) and [grading](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#grading) threshold values to enable plantings. While the input DEMs are not necessarily required to be part of a *River Architect* [*Condition*](Signposts#conditions), the definition of [*Condition*](Signposts#conditions)s is still required because the module uses maximum lifepsan maps and depth to groundwater Rasters. The module produces modified Raster DEMs, and `pdf`-maps. This wiki explains the module application in the following sections:
 
  - [Quick Guide](#mtquick) to the application of the GUI with descriptions of input requirements and output descriptions.
 
@@ -30,7 +30,7 @@ The *ModifyTerrain* module can remodel the terrain DEM according to [widen (berm
 
 The GUI start-up takes a couple of seconds because the module updates reach information from a spreadsheet until the following window opens.
 
-![mtgui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_mt.PNG)
+![mtgui](https://github.com/RiverArchitect/Welcome/raw/master/images/gui_start_mt.PNG)
 
 To start with the *ModifyTerrain* module, first a feature set must be chosen from the drop-down menu, which is currently limited to ["Widen"](River-design-features#berms) and ["Grading"](River-design-features#grading). Second, a [*Condition*](Signposts#conditions) needs to be entered, which requires a click on the `Verify` button to update the GUI. This behavior differs from the [*LifespanDesign*][3] and [*MaxLifespan*][4] modules and an ample revision of the *ModifyTerrain* module will align to the lifespan modules in the future.
 
@@ -69,7 +69,7 @@ The *ModifyTerrain* module has no standalone statement and it is recommended to 
 1.  Instantiate a *ModifyTerrain* object:\
 	`mt = cmt.ModifyTerrain(condition , unit_system, feature_ids , topo_in_dir , feat_in_dir , reach_ids)`\
     `unit_system` must be either "us" or "si"\
-    `feature_ids` is a list of [features shortnames](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#introduction-and-feature-groups)\
+    `feature_ids` is a list of [features shortnames](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#introduction-and-feature-groups)\
     `topo_in_dir` is an input directory for DEM and depth to groundwater table Rasters\
     `feat_in_dir` is an input directory for feature max. lifespan Rasters; for custom DEMs `feat_in_dir` can be a dummy directory\
     `reach_ids` is a list of reach names to limit the analysis
@@ -86,8 +86,8 @@ The module creates Rasters of modified DEMs and terrain difference Rasters for g
 
 Please note that automated mapping is currently deactivated for the *ModifyTerrain* module. For mapping graded or widened terrain, use the [[VolumeAssessment]] module and link the *ModifyTerrain* output Rasters to the *ArcPro* project file `RiverArchitect/02_Maps/CONDITION/map_CONDITION_design.aprx`. The relevant layout names for the *ModifyTerrain* module are:
 
- - `volumes_grade_neg` for mapping the terrain differences of parametrically (threshold-based) floodplain [grading](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#grading) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
- - `volumes_widen_neg` for mapping the terrain differences of parametrically (threshold-based) river [widening](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#berms) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
+ - `volumes_grade_neg` for mapping the terrain differences of parametrically (threshold-based) floodplain [grading](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#grading) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
+ - `volumes_widen_neg` for mapping the terrain differences of parametrically (threshold-based) river [widening](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#berms) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
 
 # Working principles<a name="mtprin"></a>
 
@@ -191,12 +191,12 @@ Note:
 4.  The adapted code can now be executed using the [alternative run options](#mtaltrun), where `feature_ids = ["shortname of new feature"]`.\
     *Hint:* The new method can also be implemented in the GUI by adding `self.featmenu.add_command(label="New Feature", command=lambda: self.define_feature("new ID")` to `def __init__(...)` of the `FaGui()` class in the file `modify_terrain_gui.py`. This requires adding an `if not(feature_id == "new ID"): ... else: ...` statement in the `self.define_feature` function according to the function environment.
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
