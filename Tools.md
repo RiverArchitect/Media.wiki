@@ -36,16 +36,16 @@ The code execution depends on the following folders and scripts:
  - `fTools.py` is a set of functions used by other Python applications within this folder.
  
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
-[10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[6]: https://github.com/RiverArchitect/Welcome/wiki/HabitatEvaluation
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
+[10]: https://github.com/RiverArchitect/Welcome/wiki/Troubleshooting
 
 [wyrick14]: https://www.sciencedirect.com/science/article/pii/S0169555X14000099
 [hecspp]: https://www.hec.usace.army.mil/software/hec-ssp/
