@@ -52,7 +52,7 @@ Ensure that the following steps were executed in order to generate the required 
 
 The below figures shows the *ProjectMaker* GUI at startup.
 
-![guipm](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_pm.PNG)
+![guipm](https://github.com/RiverArchitect/Welcome/raw/master/images/gui_start_pm.PNG)
 
 The creation of a cost-benefit assessment requires the step-wise definition of variables and calculation beginning at the top of the GUI and moving forward to the bottom. The following sections provide details regarding input requirements and calculations of every step.
 
@@ -123,7 +123,7 @@ Save and close `PROJECT/ProjectMaps.aprx`.
 
 The `REACH_stn_assessment_vii.xlsx` is subsequently referred to as the **cost master workbook**. The workbook is automatically generated as a template-copy and it contains two `cost ...` tabs. **Important:** As a function of the unit system (U.S. Customary or SI metric), **only keep the relevant cost worksheet and delete the other one** (see below figure). **Rename the retained costs tab to `costs`**.
 
-![pmdeltab](https://github.com/sschwindt/RiverArchitect/raw/master/images/deltab.PNG)
+![pmdeltab](https://github.com/RiverArchitect/Welcome/raw/master/images/deltab.PNG)
 
 The prices contained in the cost master workbook are in US\$ and may be adapted to fit local construction costs. The following sections describe steps and requirements for the assessment of cost-relevant quantities with the cost master workbook.
 
@@ -242,13 +242,13 @@ The discharge-related **shapefiles** with polygons of usable habitat area were s
 The cells *G3* and *I2/3* in `REACH_stn_assessment_vii_FILI.xlsx` state the net gain in SHArea and the project return in units of US\$ per acre (or m<sup>2</sup> per EUR or any other currency defined) net gain in SHArea (comparison of pre-and post-project condition), respectively.
 
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
-[10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
+[10]: https://github.com/RiverArchitect/Welcome/wiki/Troubleshooting
