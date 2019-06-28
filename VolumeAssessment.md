@@ -32,7 +32,7 @@ Please note that an *ArcPro* `3D` extension is required for running this module.
 
 The GUI start-up takes a couple of seconds because the module updates reach information from an external workbook.
 
-![vagui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_vol.PNG)
+![vagui](https://github.com/RiverArchitect/Welcome/raw/master/images/gui_start_vol.PNG)
 
 To start with the *VolumeAssessment* module, first select a [reach](RiverReaches). The subdivision of the subsequently selected Rasters can be omitted by select `IGNORE` from the `Reaches` drop-down menu.
 Second, select an input DEM Raster (*GeoTIFF*).  Third, select a modified DEM Raster (*GeoTIFF*) that is to be compared with the input DEM Raster.
@@ -43,7 +43,7 @@ For changing [reach definitions](RiverReaches), please refer to the [reach wiki 
 A particularity of this module is that it enables running analysis for specific river reaches, which can be renamed and the reach extents can be modified. By default, the module analyzes all reaches which are defined in a spreadsheet stored in
 `/VolumeAssessment/.templates/computation_extents.xlsx`.
 
-![compextents](https://github.com/sschwindt/RiverArchitect/raw/master/images/computation_extents_illu.jpg)
+![compextents](https://github.com/RiverArchitect/Welcome/raw/master/images/computation_extents_illu.jpg)
 
 
 ## Mapping<a name="vamap"></a>
@@ -103,12 +103,12 @@ The `lod` variable serves for the elimination of virtual terrain differences tha
 ```
 
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/VolumeAssessment
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/VolumeAssessment
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
