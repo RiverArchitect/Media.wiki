@@ -39,7 +39,7 @@ Error messages
 
     - *Cause:*   Usage of the wrong python interpreter
     - *Remedy:*
-        + Make sure to use the correct *Python* environment ([see installation guide](https://github.com/sschwindt/RiverArchitect/wiki/Installation#install-and-get-started))
+        + Make sure to use the correct *Python* environment ([see installation guide](https://github.com/RiverArchitect/Welcome/wiki/Installation#install-and-get-started))
         + Make sure that all input Rasters are in *GeoTIFF* format and well placed in the folder `RiverArchitect/01_Conditions/CONDITION/`.
         + Rebooting the system can help in some cases.
 
@@ -180,7 +180,7 @@ Error messages
 
  - **`ERROR: Could not export PDF page no. XX`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when `LifespanDesign/.templates/mapping.inp` or `MaxLifespan/.templates/mapping.inp` contain invalid xy-coordinates (format).
-    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#inpfile#mapping) are correct.
+    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) are correct.
 
 
  - **`ERROR: Could not find / access input Rasters.`**
@@ -322,7 +322,7 @@ Error messages
 
  - **`ERROR: Could not set arcpy environment (permissions and licenses?).`**
     - *Cause:*   A script using `arcpy` and / or `arcpy.sa` could not set up the work environment.
-    - *Remedy:*  Either the wrong *Python* interpreter was used or `arcpy` and / or a *Spatial Analyst* extension are not available. [Read more on setting up the Python environment.](https://github.com/sschwindt/RiverArchitect/wiki/Installation#started)
+    - *Remedy:*  Either the wrong *Python* interpreter was used or `arcpy` and / or a *Spatial Analyst* extension are not available. [Read more on setting up the Python environment.](https://github.com/RiverArchitect/Welcome/wiki/Installation#started)
 	
  - **`ERROR: Could not transfer net SHArea gain.`**
     - *Cause:*   The `main()` function in `ProjectMaker/s40_compare_wua.py` raises this error message when it could not copy the calculated SHArea from `SHArea_evaluation_unit.xlsx` to **`REACH_stn_costs_vii.xlsx`**.
@@ -486,7 +486,7 @@ Error messages
         + Consider replacing corrupted threshold workbooks with the original file.
 
  - **`ERROR: Invalid file name or data.`**
-    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `MakeTable()` or `Write()` class in `.site_packages/riverpy/cMakeTable.py`) or `RiverArchitect/.site_packages/riverpy/cInputOutput.py`), respectively, when it cannot save a workbook (typically `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx` or a copy of the [cost master workbook](https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker#pmcq)).
+    - *Cause:*   Error raised by the `save_close_wb(self, *args)` function of the `MakeTable()` or `Write()` class in `.site_packages/riverpy/cMakeTable.py`) or `RiverArchitect/.site_packages/riverpy/cInputOutput.py`), respectively, when it cannot save a workbook (typically `RiverArchitect/SHArC/SHArea/CONDITION_fil.xlsx` or a copy of the [cost master workbook](https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker#pmcq)).
     - *Remedy:*
         + [*SHArC*][6]: Close all applications that may use `CONDITION_fil.xlsx` and ensure that its template exists. Detailed information on [*SHArC*][6] workbook outputs are available in the [HHSI input preparation](SHArC#hemakehsi).
         + [*ProjectMaker*][7]:  Close all applications that may use the cost master workbook (`REACH_stn_costs_VERSION.xlsx`) and ensure that it exists. Detailed information are available in [ProjectMaker Cost quantity section](ProjectMaker#pmcq).
@@ -497,7 +497,7 @@ Error messages
 
  - **`ERROR: Invalid x-y coordinates in extent source [mapping.inp / reaches].`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper` class in `.site_packages/riverpy/cMapper.py` raises this error when either the `LifespanDesign/.templates/mapping.inp`, `MaxLifespan/.templates/mapping.inp`, or `ModifyTerrain/.templates/computation_extents.xlsx` contains invalid map definitions (extents).
-    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#inpfile#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](ModifyTerrain#mtsetreaches) are valid numeric values according to the module descriptions.
+    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](ModifyTerrain#mtsetreaches) are valid numeric values according to the module descriptions.
 
 
  - **`ERROR: Invalid keyword for feature type.`**
@@ -601,7 +601,7 @@ Error messages
     
  - **`ERROR: The Raster name is not coherent with the name conventions. Name correction needed.`**
     - *Cause:*   Error raised by the `MakeFlowTable` class (`riverpy/cMakeTable.py`) when a Raster was wrongly identified as being a flow depth Raster because of a violation of file name conventions.
-    - *Remedy:* Ensure that all file names in the `01_Conditions/CONDITION/` folder follow the [file name conventions](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#terms). If the *Condition* folder contains other files than flow depth and velocity *GeoTiff*s starting with the letter `h` or `u`, rename these files or remove them from the *Condition* folder.
+    - *Remedy:* Ensure that all file names in the `01_Conditions/CONDITION/` folder follow the [file name conventions](https://github.com/RiverArchitect/Welcome/wiki/Signposts#terms). If the *Condition* folder contains other files than flow depth and velocity *GeoTiff*s starting with the letter `h` or `u`, rename these files or remove them from the *Condition* folder.
     
  - **`ERROR: The selected folder does not contain any depth/velocity Raster containing the defined string.`**
     - *Cause:*   Error raised by the `ConditionCreator` class (`GetStarted/cConditionCreator.py`) when the defined folder does not contain any valid depth or velocity Raster.
@@ -611,7 +611,7 @@ Error messages
 
  - **`ERROR: The source discharge file contains non-detectable formats (...).`**
     - *Cause:* The date format provided in the hydraulic habitat suitability index flow duration curve preparation file contains invalid date formats.
-    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/sschwindt/RiverArchitect/wiki/SHArC#input-hhsi). Use the provided example data file (`RiverArchitect/SHArC/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
+    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/RiverArchitect/Welcome/wiki/SHArC#input-hhsi). Use the provided example data file (`RiverArchitect/SHArC/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
 
  - **`ERROR: u/h/hyd--Raster analysis does not accept ras_*name* Raster.`**
     - *Cause:*   Internal programming error: A parameter module called a Raster which does not match the batch processing hierarchy.
@@ -745,7 +745,7 @@ Warning messages
     - *Remedy:*  Make sure that no other software, including *ArcPro* or `explorer.exe` uses the `MODULE/.cache` folder.
 
  - **`WARNING: Could not clean up PDF map temp_pages.`**
-    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](https://github.com/sschwindt/RiverArchitect/wiki/Signposts#inpfile#mapping) or the [reach coordinates workbook](https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain#mtsetreaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
+    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) or the [reach coordinates workbook](https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain#mtsetreaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
     - *Remedy:*  Ensure that no other program is using the `PDF` files in `RiverArchitect/02_Maps/CONDITION/` while mapping is in progress (close *ArcPro*).
 
 
@@ -819,7 +819,7 @@ Warning messages
  - **`WARNING: Invalid curve data (Fish.xlsx): PAR= ... , HSI= ... .`**
     - *Cause:*   Raised by `HHSI().nested_con_raster_calc(self, ...)` in `SHArC/cHSI.py` when the *HSI* curve data provided  in `.site_packages/templates/Fish.xlsx` are non-numeric or otherwise invalid.
     - *Remedy:* 
-        + Ensure that *Aquatic Ambiances* in `Fish.xlsx` are correctly defined according to the [definitions](https://github.com/sschwindt/RiverArchitect/wiki/HabitatEvaluation#hefish).
+        + Ensure that *Aquatic Ambiances* in `Fish.xlsx` are correctly defined according to the [definitions](https://github.com/RiverArchitect/Welcome/wiki/HabitatEvaluation#hefish).
         + Ensure that the curve data in `Fish.xlsx` are suitable numeric values for linear interpolation.
 
  - **`WARNING: Invalid feature names for column headers.`**
@@ -853,15 +853,15 @@ Warning messages
     - *Remedy:*  Trace back earlier error and warning messages. Ensure that no other program uses `VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx` and that both workbooks have not been accidentally deleted.
 
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
-[10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
+[10]: https://github.com/RiverArchitect/Welcome/wiki/Troubleshooting
 [sourcecode]: https://github.com/sschwindt/RiverArchitect_development/archive/master.zip
 [wyrick14]: https://www.sciencedirect.com/science/article/pii/S0169555X14000099
