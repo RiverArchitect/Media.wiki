@@ -22,7 +22,7 @@ Survival thresholds applied to a sequence of habitat enhancement features can be
 
 -   **Lifespan maps** qualitatively indicate areas where features make sense and the associated feature lifetime estimate in years.
 
--   **Design maps** indicate dimensional requirements for achieving the success of a feature (e.g., the minimum required [log diameter for the stability of wood / LWM](https://github.com/sschwindt/RiverArchitect/wiki/River-design-features#elj)).
+-   **Design maps** indicate dimensional requirements for achieving the success of a feature (e.g., the minimum required [log diameter for the stability of wood / LWM](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#elj)).
 
 This Wiki page explains the usage of the *LifespanDesign* module and it is structured as follows:
 
@@ -38,7 +38,7 @@ This Wiki page explains the usage of the *LifespanDesign* module and it is struc
 
 After successful [Installation][1] and the creation of at least one [*Condition*](Signposts#new-condition), lifespan and design maps can be created from the *Lifespan* -> *LifespanDesign* tab.
 
-![lfgui](https://github.com/sschwindt/RiverArchitect/raw/master/images/gui_start_lf.PNG)
+![lfgui](https://github.com/RiverArchitect/Welcome/raw/master/images/gui_start_lf.PNG)
 
 To begin with lifespan/design mapping, click on the drop-down menu "Add Features" and select relevant features. Multiple selection is possible and will extend the "Selected features" list. The *LifespanDesign* module enables the selection of the feature groups of ["terraforming" (framework)](River-design-features#featoverview), ["vegetation plantings"](River-design-features#plants), ["other (soil) bioengineering"](River-design-features#bioeng) and ["connectivity / maintenance"](#featoverview). 
 
@@ -51,7 +51,7 @@ Modifications of [map extents](Signposts#inpmaps) can be made by clicking on the
 ## Input: The threshold values workbook `threshold_values.xlsx` and calculation hierarchy<a name="modthresh"></a>
 
 The "Modify survival threshold values" button opens the master workbook containing threshold values and survival identifiers (location: `LifespanDesign/.templates/threshold_values.xlsx`).
-![thresholds](https://github.com/sschwindt/RiverArchitect/raw/master/images/threshold_values_illu.png)
+![thresholds](https://github.com/RiverArchitect/Welcome/raw/master/images/threshold_values_illu.png)
 
 Any threshold value can be changed or defined for any feature, but the workbook structure may not be modified (i.e., cells, columns or rows may not be shifted, moved or deleted). The unit system (U.S. customary or SI metric) in the threshold values spreadsheet are independent of the GUI settings but they need to be coherent with the input Rasters of the [*Condition*](Signposts#new-condition).
 
@@ -238,16 +238,16 @@ The GUI can be closed via the `Close` dropdown menu if no background processes a
 
 
 
-[1]: https://github.com/sschwindt/RiverArchitect/wiki/Installation
-[2]: https://github.com/sschwindt/RiverArchitect/wiki/Signposts
-[3]: https://github.com/sschwindt/RiverArchitect/wiki/LifespanDesign
-[4]: https://github.com/sschwindt/RiverArchitect/wiki/MaxLifespan
-[5]: https://github.com/sschwindt/RiverArchitect/wiki/ModifyTerrain
-[6]: https://github.com/sschwindt/RiverArchitect/wiki/SHArC
-[7]: https://github.com/sschwindt/RiverArchitect/wiki/ProjectMaker
-[8]: https://github.com/sschwindt/RiverArchitect/wiki/Tools
-[9]: https://github.com/sschwindt/RiverArchitect/wiki/FAQ
-[10]: https://github.com/sschwindt/RiverArchitect/wiki/Troubleshooting
+[1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
+[2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
+[3]: https://github.com/RiverArchitect/Welcome/wiki/LifespanDesign
+[4]: https://github.com/RiverArchitect/Welcome/wiki/MaxLifespan
+[5]: https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain
+[6]: https://github.com/RiverArchitect/Welcome/wiki/SHArC
+[7]: https://github.com/RiverArchitect/Welcome/wiki/ProjectMaker
+[8]: https://github.com/RiverArchitect/Welcome/wiki/Tools
+[9]: https://github.com/RiverArchitect/Welcome/wiki/FAQ
+[10]: https://github.com/RiverArchitect/Welcome/wiki/Troubleshooting
 
 [bywater15]: http://dx.doi.org/10.1002/2014WR016641
 [carley12]: https://www.sciencedirect.com/science/article/pii/S0169555X12003819
