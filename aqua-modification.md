@@ -24,7 +24,10 @@ SHArC - Code modification
 - **More about Aquatic Ambiances and Modifying `Fish.xlsx`**
 ***
 
-# Code modification: Changing the structure of `Fish.xlsx`<a name="hecode"></a>
+# Fish species and lifestages
+Text...
+
+# Changing the structure of `Fish.xlsx`<a name="hecode"></a>
 
 The `Fish.xlsx` workbook is read by the `Fish` class stored in `RiverArchitect/.site_packages/riverpy/cFish.py`. The start rows for reading velocity, depth, substrate, mineral cover and vegetation cover habitat suitability curves from the workbook are hard-coded in the `self.parameter_rows` dictionary of the `Fish` class. If rows were deleted or inserted, `self.parameter_rows` needs to be adapted.
 
