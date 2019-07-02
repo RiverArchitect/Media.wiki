@@ -21,7 +21,7 @@ SHArC - Working Principles
   * [Cover HSI: Vegetation](#veghsi)
   * [Cover HSI combination methods](#hecombinecov)
   * [Usable habitat area calculation](#hewuamethods)
-- [More about Aquatic Ambiances and Modifying the Fish Template (`Fish.xlsx`)](aqua-modification#hecode)
+- [More about Aquatic Ambiances and Modifying `Fish.xlsx`](aqua-modification#hecode)
 
 ***
 
