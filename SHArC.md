@@ -21,7 +21,7 @@ Seasonal Habitat Area Calculator (SHArC)
   * [Cover HSI: Vegetation](SHArC-working-principles#veghsi)
   * [Cover HSI combination methods](SHArC-working-principles#hecombinecov)
   * [Usable habitat area calculation](SHArC-working-principles#hewuamethods)
-- [More about Aquatic Ambiances and Modifying the Fish Template (Code modification and structure of `Fish.xlsx`)](aqua-modification#hecode)
+- [More about Aquatic Ambiances and Modifying `Fish.xlsx`](aqua-modification#hecode)
 
 ***
 
