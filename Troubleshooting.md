@@ -121,7 +121,7 @@ Error messages
     - *Remedy:*  Ensure that grading and/or widen max. lifespan Rasters exist in the defined input folder (default `MaxLifespan/Output/Rasters/CONDITION/`) and that the names of the Rasters contain the feature shortname (i.e., `grade` and/or `widen`).
 
  - **`ERROR: Cannot find flow depth Raster.`**
-    - *Cause:*   Raised by `make_chsi(self, fish, boundary_shp)` of the [*SHArC*][6]'s `CHSI()` class in `HabitatEvaluation/cHSI.py` when it could associate a flow depth Raster based on the name of a habitat suitability index (HSI) Raster name.
+    - *Cause:*   Raised by `make_chsi(self, fish, boundary_shp)` of the [*SHArC*][6]'s `CHSI()` class in `SHArC/cHSI.py` when it could associate a flow depth Raster based on the name of a habitat suitability index (HSI) Raster name.
     - *Remedy:*
         + Ensure that the flow depth Raster names in `RiverArchitect/01_Conditions/CONDITION/` strictly comply with the naming conventions described in the [Conditions / Input Rasters section](Signposts#conditions).
         + Ensure that the HSI Rasters are stored in `.../SHArC/HSI/CONDITION/`, with the correct Raster names including information about the discharge (see the [SHArC output section](SHArC#heoutput)).
@@ -360,7 +360,7 @@ Error messages
     - *Cause:*   Raised by the `get_map_extent(self, direction)` function of the `Info()` class in either `LifespanDesign/cReadInpLifespan.py` or `MaxLifespan/cReadActionInput.py` when `mapping.inp` has bad assignments of *x*-*y* coordinates (not a number).
     - *Remedy:*  See `ERROR: Bad call of map centre coordinates ... *
 
- - **`ERROR: Failed calling *PAR* analysis of *FEATURE*.`**
+ - **`ERROR: Failed checking *PAR* of *FEATURE*.`**
     - *Cause:*   Special case of **`ERROR: Function analysis`**, which may occur after code modifications.
     - *Remedy:*
         + Make sure that The `self.parameter_list`s of features ([Code Extension / Extend Features within the *LifespanDesign* module](LifespanDesign-code)) has valid entries that also occur in `analysis_call(*args)` (`LifespanDesign/feature_analysis.py`).
@@ -497,7 +497,7 @@ Error messages
 
  - **`ERROR: Invalid x-y coordinates in extent source [mapping.inp / reaches].`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper` class in `.site_packages/riverpy/cMapper.py` raises this error when either the `LifespanDesign/.templates/mapping.inp`, `MaxLifespan/.templates/mapping.inp`, or `ModifyTerrain/.templates/computation_extents.xlsx` contains invalid map definitions (extents).
-    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](ModifyTerrain#mtsetreaches) are valid numeric values according to the module descriptions.
+    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](RiverReaches) are valid numeric values according to the module descriptions.
 
 
  - **`ERROR: Invalid keyword for feature type.`**
@@ -505,6 +505,10 @@ Error messages
     - *Remedy:*
         + Ensure that code extensions comply with coding conventions and instructions in the [MaxLifespan module code modification possibilities](MaxLifespan#actcode). 
         + Ensure that external calls of `geo_file_maker(condition, feature_type, *args)` contain an acceptable  `feature_type` (i.e., `feature_type=` either  `"terraforming"`, `"plantings"`, `"bioengineering"`, or `"maintenance"`).
+
+- **`ERROR: Invalid reference map for [...] (skipping).`**
+    - *Cause:*   Error raised by mapping routines when the reference map is not present in the mapping project template or the *Condition* project file (*.aprx*).
+    - *Remedy:*  Verify that the project file contains all [default layouts and maps](Mapping#lyts) (layout and map names should be identic).
 
  - **`ERROR: Invalid volume name.`**
     - *Cause:*   Error raised by the `write_volumes(self, ...)` function of the `Writer()` class in `.site_packages/riverpy/cReachManager.py`, when the `template` sheet in the output (or template) workbook (`VolumeAssessment/Output/CONDITION_volumes.xlsx` or `VolumeAssessment/.templates/volume_template.xlsx`) are inaccessible.
@@ -713,16 +717,16 @@ Warning messages
 
  - **`WARNING: Cannot identify reaches.`**
     - *Cause:*   Raised by `VolumeAssessment().__init__(...)` in `VolumeAssessment/cVolumeAssessment.py` when the provided reach names are inconsistent with those listed in `ModifyTerrain/.templates/computation_extents.xlsx`.
-    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13* contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](RiverReaches)).
+    - *Remedy:*  Ensure that `ModifyTerrain/.templates/computation_extents.xlsx` does not contain more than eight reaches (i.e., only cells `B6:C13` contain reach names and identifiers, also see [reach preparation within the *ModifyTerrain* module](RiverReaches)).
 
- - **`WARNING: Cannot load ...\LifespanRasterSymbology.lyrx.`**
+ - **`WARNING: Cannot load ...\LifespanRasterSymbology.lyrx. `**
     - *Cause:*   Raised by `prepare_layout(...)` of the `Mapper()` (`.site_packages/riverpy/cMapper.py`) when it cannot load `/RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx`.
     - *Remedy:*  Ensure that `/RiverArchitect/02_Maps/templates/symbology/LifespanRasterSymbology.lyrx` exists and that the layer file is not broken (e.g., by opening the file in *ArcGIS Pro*).
     
  - **`WARNING: Cannot zoom to defined extent.`**
     - *Cause:*   Raised by the `zoom2map(...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) when it cannot interprete the provided coordinates.
     - *Remedy:*
-	    + All modules: Ensure that the [`mapping.inp`](Signposts#inpfile) and the [`reach definitions`](ModifyTerrain#mtsetreaches) files contain valid data.
+	    + All modules: Ensure that the [`mapping.inp`](Signposts#inpfile) and the [`reach definitions`](RiverReaches) files contain valid data.
     	+ [[LifespanDesign]]: Ensure that either a correct background Raster dataset was defined prior to mapping.
 
 
@@ -745,8 +749,15 @@ Warning messages
     - *Remedy:*  Make sure that no other software, including *ArcPro* or `explorer.exe` uses the `MODULE/.cache` folder.
 
  - **`WARNING: Could not clean up PDF map temp_pages.`**
-    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) or the [reach coordinates workbook](https://github.com/RiverArchitect/Welcome/wiki/ModifyTerrain#mtsetreaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
+    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](Signposts#inpfile#mapping) or the [reach coordinates workbook](RiverReaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
     - *Remedy:*  Ensure that no other program is using the `PDF` files in `RiverArchitect/02_Maps/CONDITION/` while mapping is in progress (close *ArcPro*).
+
+ - **`WARNING: Could not crop lifespan Raster extents to wetted area.`**
+    - *Cause:*   Raised by the `ArcPyAnalysis` class (`LifespanDesign/cLifespanDesignAnalysis.py`) when it failed to crop lifespan maps (Rasters) to the extents of the depth Raster associated with the highest discharge analyzed.
+    - *Remedy:*
+        + Manually / visually verify the provided flow depth Rasters and make corrections / overwrite it if necessary.
+        + If cropping the lifespan Raster to the wetted area of the highest discharge is not desired, apply the following Raster calculation to the highest discharge's flow depth Raster to eliminate `NoData` values (otherwise, all `NoData` pixels are excluded from the lifespan Raster):\
+        `Con((IsNull(hQQQQQQ) == 1), (IsNull(hQQQQQQ) * 0), Float(hQQQQQQ))`
 
 
  - **`WARNING: Could not divide [...] by [...]"`**
@@ -782,7 +793,7 @@ Warning messages
     - *Remedy:*  Occurs when the CHSI Raster associated with a certain discharge is empty. Ignore this Warning if the CHSI Raster was correctly identified as being empty, otherwise, revise CHSI Raster creation with the [*SHArC*][6] module.		
 
  - **`WARNING: Design map - Could not assign frequency threshold. [...]`**
-    - *Cause:*   Design maps, such as stable grain size, refer to hydraulic data related to a defined return period. If`design_...` functions ) `LifespanDesign/cLifespanDesignAnalysis.py`) cannot identify a particular`threshold_freq* value,`design_...` functions automatically try to use hydraulic data related to the first entry of `lifespans* (`Return periods` entry in `01_Conditions/CONDITION/input_definitions.inp`, see the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile)).
+    - *Cause:*   Design maps, such as stable grain size, refer to hydraulic data related to a defined return period. If`design_...` functions ) `LifespanDesign/cLifespanDesignAnalysis.py`) cannot identify a particular`threshold_freq` value,`design_...` functions automatically try to use hydraulic data related to the first entry of `lifespans* (`Return periods` entry in `01_Conditions/CONDITION/input_definitions.inp`, see the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile)).
     - *Remedy:*
         + Assign a float value to the concerned feature in the `Mobility frequency threshold` row of the `LifespanDesign/.templates/threshold_values.xlsx` spreadsheet (see also [Modify Threshold Values within the *LifespanDesign* module](LifespanDesign#modthresh)).
 	    + Make sure that the defined defined `Mobility frequency threshold* float is consistent with the defined `Return periods` in `01_Conditions/CONDITION/input_definitions.inp` (see the [Input definitions files of the *LifespanDesign* module](Signposts#inpfile)).
@@ -819,7 +830,7 @@ Warning messages
  - **`WARNING: Invalid curve data (Fish.xlsx): PAR= ... , HSI= ... .`**
     - *Cause:*   Raised by `HHSI().nested_con_raster_calc(self, ...)` in `SHArC/cHSI.py` when the *HSI* curve data provided  in `.site_packages/templates/Fish.xlsx` are non-numeric or otherwise invalid.
     - *Remedy:* 
-        + Ensure that *Aquatic Ambiances* in `Fish.xlsx` are correctly defined according to the [definitions](https://github.com/RiverArchitect/Welcome/wiki/HabitatEvaluation#hefish).
+        + Ensure that *Aquatic Ambiances* in `Fish.xlsx` are correctly defined according to the [definitions](SHArC#hefish).
         + Ensure that the curve data in `Fish.xlsx` are suitable numeric values for linear interpolation.
 
  - **`WARNING: Invalid feature names for column headers.`**
