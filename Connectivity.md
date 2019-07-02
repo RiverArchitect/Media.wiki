@@ -18,6 +18,8 @@ Outputs produced are:
 
 - `Q_disconnect` map: a raster showing the highest model discharge for which areas are disconnected from the main river channel. Locations that are not disconnected at any modeled discharge are assigned a value of zero. Thus, this map indicates locations and discharges below which stranding risks may occur.
 
+More to come...
+
 # Defining Travel Thresholds
 
 Whether or not areas are considered to be connected/navigable for a given fish species/lifestage is dependent upon travel thresholds that are defined in the `Fish.xlsx` workbook (see [[ShArC]] for more details). These include a minimum swimming depth and maximum swimming speed.
@@ -29,6 +31,3 @@ Travel thresholds in `Fish.xlsx` were provided by the following sources:
 [CDFG. (2012). Standard Operating Procedure for Critical Riffle Analysis for Fish Passage in California DFG-IFP-001, updated February 2013. California Department of Fish and Game, DFG-IFP-00(September), 1–25.](https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=150377)
 
 [U.S. Forest Service FishXing Data Table](http://www.fsl.orst.edu/geowater/FX3/help/SwimData/swimtable.htm) (various sources)
-
-
-More to come...
