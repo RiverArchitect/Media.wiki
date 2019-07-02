@@ -21,7 +21,7 @@ SHArC - Code modification
   * [Cover HSI: Vegetation](SHArC-working-principles#veghsi)
   * [Cover HSI combination methods](SHArC-working-principles#hecombinecov)
   * [Usable habitat area calculation](SHArC-working-principles#hewuamethods)
-- **Modify Fish Template (Code modification and structure of `Fish.xlsx`)**
+- **More about Aquatic Ambiances and Modifying `Fish.xlsx`**
 ***
 
 # Code modification: Changing the structure of `Fish.xlsx`<a name="hecode"></a>
