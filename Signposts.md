@@ -36,6 +36,7 @@ A new popup window inquires following inputs for generating a new *Condition* fr
 - A folder containing flow depth Rasters (any Raster type is permitted) corresponding to multiple discharges ([read more on discharge definitions](#inputs)).  A *Raster string* may be defined to select only Rasters that contain certain letters in their name from the defined folder (e.g., enter `h`).
 - A *DEM* (Digital Elevation Model) or *DTM* (Digital Terrain elevation Model) of the terrain covered by the flow depth and velocity Rasters.
 - A *Grain Size* Raster (U.S. customary: in feet or SI metric: in meters).
+- An optional folder containing velocity angle Rasters (any Raster type is permitted) corresponding to multiple discharges ([read more on discharge definitions](#inputs)). Note that velocity angles are defined in degrees from North, i.e. North=0, East=90, West=-90, South=180/-180. A *Raster string* may be defined to select only Rasters that contain certain letters in their name from the defined folder (e.g., enter `va`).
 - An optional *Scour* Raster (U.S. customary: in feet or SI metric: in meters) containing annual scour rates, which may result from terrain change detection analyses ([Pasternack and Wyrick 2017](http://dx.doi.org/10.1002/esp.4064)) or hydro-morphodynamic modeling (tricky).
 - An optional *Fill* Raster (U.S. customary: in feet or SI metric: in meters) containing annual fill rates, which may result from terrain change detection analyses ([Pasternack and Wyrick 2017](http://dx.doi.org/10.1002/esp.4064)) or hydro-morphodynamic modeling (tricky).
 - A background Raster.
@@ -58,6 +59,7 @@ Once the input is defined, clicking on the `CREATE CONDITION` button will create
 
 - `scour.tif` is topographic change Raster indicating annual terrain erosion rates, which are required by the [[LifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
 
+- `vaQQQQQQ.tif` are flow velocity direction rasters required by the [[Connectivity]] module. [Read more about file name conventions.](#terms)
 
 The flow depth and velocity Rasters may require manual renaming to adapt to the [Raster name conventions](#terms). Subsequently, populating the created *Condition* is strongly recommended
 
