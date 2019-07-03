@@ -150,7 +150,7 @@ Error messages
  - **`ERROR: Could not append PDF page XX to map assembly.`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when it failed to map the current page (extent).
     - *Remedy:*
-	    + [[LifespanDesign]] / [[MaxLifespan]]: Ensure that the definitions in [`LifespanDesign/.templates/mapping.inp`](Signposts#inpfile#mapping) are correct.
+	    + [[LifespanDesign]] / [[MaxLifespan]]: Ensure that the definitions in [`LifespanDesign/.templates/mapping.inp`](Signposts#inpfile) are correct.
 	    + [[VolumeAssessment]]: Verify the definitions in the [reach coordinates workbook](RiverReaches) and also refer to error message `ERROR: Could not create new project`.
 	    + General: Ensure that no other program accesses the `LifespanDesign/.cache/`, `MaxLifespan/.cache/`, `MaxLifespan/Output/`, `VolumeAssessment/Output/`, or `02_Maps/*` directories or their contents (close *ArcPro*).
 
@@ -180,7 +180,7 @@ Error messages
 
  - **`ERROR: Could not export PDF page no. XX`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when `LifespanDesign/.templates/mapping.inp` or `MaxLifespan/.templates/mapping.inp` contain invalid xy-coordinates (format).
-    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) are correct.
+    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile) are correct.
 
 
  - **`ERROR: Could not find / access input Rasters.`**
@@ -497,7 +497,7 @@ Error messages
 
  - **`ERROR: Invalid x-y coordinates in extent source [mapping.inp / reaches].`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper` class in `.site_packages/riverpy/cMapper.py` raises this error when either the `LifespanDesign/.templates/mapping.inp`, `MaxLifespan/.templates/mapping.inp`, or `ModifyTerrain/.templates/computation_extents.xlsx` contains invalid map definitions (extents).
-    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile#mapping) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](RiverReaches) are valid numeric values according to the module descriptions.
+    - *Remedy:*  Ensure that the extent definitions in [`LifespanDesign/.templates/mapping.inp`](Signposts#inpfile) and/or [`ModifyTerrain/.templates/computation_extents.xlsx`](RiverReaches) are valid numeric values according to the module descriptions.
 
 
  - **`ERROR: Invalid keyword for feature type.`**
@@ -520,11 +520,10 @@ Error messages
         + Check lifespan/design folder definitions (review [MaxLifespan Quick GUIde](MaxLifespan#actquick)).
         + Ensure that lifespan and/or design Rasters are in the defined folder.
 
-
  - **`ERROR: Mapping could not assign xy-values. Undefined zoom.`**
     - *Cause:*   Error raised by the `zoom2map(self, xy)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) when it receives a bad format of *x*-*y* values.
     - *Remedy:*
-	    + [*LifespanDesign*][3] or [*MaxLifespan*][4]: Ensure the correct format of [`mapping.inp`](Signposts#inpfile#mapping) is correct.
+	    + [*LifespanDesign*][3] or [*MaxLifespan*][4]: Ensure the correct format of [`mapping.inp`](Signposts#inpfile) is correct.
         + [*ModifyTerrain*][5]: Ensure correct setup of `ModifyTerrain/.templates/computation_extents.xlsx` ([reach preparation within the *ModifyTerrain* module](RiverReaches)).
         + For more settings, review the [Mapping wiki](Mapping#modify-map-extents).
 
@@ -537,7 +536,7 @@ Error messages
     - *Remedy:*
         + [*LifespanDesign*][3]: If a layout was modified ([see default list](Mapping#standard-layouts)), ensure that links to databases and datasets are correct.
         + [*MaxLifespan*][4]: Ensure that all relevant layouts ([see default list](Mapping#standard-layouts)) are contained in the *ArcGIS* project file (see [mapping descriptions](Mapping#about-mapping-with-river-architect)). If needed, add new layouts after code modifications (the [MaxLifespan module code modification possibilities](MaxLifespan#actcode)).
-	    + [[VolumeAssessment]]*: Ensure that all relevant layouts ([see default list](VolumeAssessment#vamap)) are contained in the *ArcGIS* project file (see [mapping descriptions](Mapping#about-mapping-with-river-architect)).
+	    + [[VolumeAssessment]]: Ensure that all relevant layouts ([see default list](VolumeAssessment#vamap)) are contained in the *ArcGIS* project file (see [mapping descriptions](Mapping#about-mapping-with-river-architect)).
 
 
  - **`ERROR: Missing (or wrong format of) Raster input definitions.`**
@@ -605,7 +604,7 @@ Error messages
     
  - **`ERROR: The Raster name is not coherent with the name conventions. Name correction needed.`**
     - *Cause:*   Error raised by the `MakeFlowTable` class (`riverpy/cMakeTable.py`) when a Raster was wrongly identified as being a flow depth Raster because of a violation of file name conventions.
-    - *Remedy:* Ensure that all file names in the `01_Conditions/CONDITION/` folder follow the [file name conventions](https://github.com/RiverArchitect/Welcome/wiki/Signposts#terms). If the *Condition* folder contains other files than flow depth and velocity *GeoTiff*s starting with the letter `h` or `u`, rename these files or remove them from the *Condition* folder.
+    - *Remedy:* Ensure that all file names in the `01_Conditions/CONDITION/` folder follow the [file name conventions](Signposts#terms). If the *Condition* folder contains other files than flow depth and velocity *GeoTiff*s starting with the letter `h` or `u`, rename these files or remove them from the *Condition* folder.
     
  - **`ERROR: The selected folder does not contain any depth/velocity Raster containing the defined string.`**
     - *Cause:*   Error raised by the `ConditionCreator` class (`GetStarted/cConditionCreator.py`) when the defined folder does not contain any valid depth or velocity Raster.
@@ -615,7 +614,7 @@ Error messages
 
  - **`ERROR: The source discharge file contains non-detectable formats (...).`**
     - *Cause:* The date format provided in the hydraulic habitat suitability index flow duration curve preparation file contains invalid date formats.
-    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](https://github.com/RiverArchitect/Welcome/wiki/SHArC#input-hhsi). Use the provided example data file (`RiverArchitect/SHArC/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
+    - *Remedy:* Ensure that the select flow series file corresponds to the [file requirements](SHArC#input-hhsi). Use the provided example data file (`RiverArchitect/SHArC/FlowDurationCurves/flow_series_example_data.xlsx`) as template workbook for preparing flow series. The flow series workbook must be an `.xlsx` file and the dates must be contained in col. `A`, starting from row `3`. The default format is `DD-MMM-YY` (e.g., 14-June-88 for June 14<sup>th</sup>, 1988).
 
  - **`ERROR: u/h/hyd--Raster analysis does not accept ras_*name* Raster.`**
     - *Cause:*   Internal programming error: A parameter module called a Raster which does not match the batch processing hierarchy.
@@ -689,7 +688,7 @@ Error messages
 
 - **`OSError: ....`**
     - *Cause:*   `arcpy` raises this error for various reasons; in particular, if code was modified or the code environment is not set up properly.
-    - *Remedy:*  Check the correct installation of *River Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages and use the [good Python environment](Installation#install-and-get-started)). Make sure that no other program uses files required by *River Architect*.
+    - *Remedy:*  Check the correct installation of *River Architect* and input files (refer to the [[Installation]]  and [[Signposts]] pages and use the [correct Python environment](Installation#install-and-get-started)). Make sure that no other program uses files required by *River Architect*.
 
 - **`WindowsError: [Error 32] The process cannot access the file because ...`**
     - *Cause:*   Files in the `.cache` folder or the `Output` folder are used by another program.
@@ -749,7 +748,7 @@ Warning messages
     - *Remedy:*  Make sure that no other software, including *ArcPro* or `explorer.exe` uses the `MODULE/.cache` folder.
 
  - **`WARNING: Could not clean up PDF map temp_pages.`**
-    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](Signposts#inpfile#mapping) or the [reach coordinates workbook](RiverReaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
+    - *Cause:*   The `make_pdf_maps(self, map_name, *args, **kwargs)` functions of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) creates single `PDF`s of every map image (extents defined in [mapping.inp](Signposts#inpfile) or the [reach coordinates workbook](RiverReaches)). These single-page `PDF`s are finally combined into one `PDF` map assembly and the single-page `PDF`s are deleted afterward. 
     - *Remedy:*  Ensure that no other program is using the `PDF` files in `RiverArchitect/02_Maps/CONDITION/` while mapping is in progress (close *ArcPro*).
 
  - **`WARNING: Could not crop lifespan Raster extents to wetted area.`**
@@ -760,7 +759,7 @@ Warning messages
         `Con((IsNull(hQQQQQQ) == 1), (IsNull(hQQQQQQ) * 0), Float(hQQQQQQ))`
 
 
- - **`WARNING: Could not divide [...] by [...]"`**
+ - **`WARNING: Could not divide [...] by [...]`**
     - *Cause:*   Raised by `calculate_relative_exceedance(self)` of [*SHArC*][6]'s `FlowAssessment()` class in `SHArC/cFlows.py` when the flow duration curve contains invalid data.
     - *Remedy:*  Ensure the correct setup of the used flow duration curve in `SHArC/FlowDurationCurves/`. The data types and file structure must correspond to that of the provided template `flow_duration _template.xlsx` and all discharge values need to be positive floats. Review the [HHSI input preparation](SHArC#hemakehsi) for details.
 
@@ -786,7 +785,11 @@ Warning messages
 
  - **`WARNING: Could not read project area extents.`**
     - *Cause:*   Raised by `SHArC.get_extents(self, ...)` in `ProjectMaker/cSHArC.py` when the function failed to read the project area extents from the `ProjectArea.shp` shapefile.
-    - *Remedy:*  Ensure that the `ProjectArea.shp` shapefile is correctly created (in particular the *Attributes Table*), according to [Project Area Polygon preparation](ProjectMaker#pminp2).		
+    - *Remedy:*  Ensure that the `ProjectArea.shp` shapefile is correctly created (in particular the *Attributes Table*), according to [Project Area Polygon preparation](ProjectMaker#pminp2).
+
+ - **`WARNING: Could not remove .cache folder.`**
+    - *Cause:*   Raised by multiple modules, if deleting the temporary `.cacheXXXXXXX` folder failed.
+    - *Remedy:*  Ensure that no other program uses the cache folder and delete exiting `.cache` folders in the concerned modules manually.	
 
  - **`WARNING: Could not set project area extents ().`**
     - *Cause:*   Raised by `SHArC().set_env(self)` in `/ProjectMaker/cSHArC.py` when the function failed to set project area extents.
