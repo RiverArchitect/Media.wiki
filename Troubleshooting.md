@@ -31,7 +31,8 @@ Error messages
     - *Cause:*   `arcpy` failed to register datasets, which basically means that the dataset does not exist. Moreover, this arbitrary error may occur if, for example, multiple [subsets of a *Condition*](Signposts#sub-condition) were created without closing *River Architect* between each creation.
     - *Remedy:*
         + Make sure that the dataset exists (read error message information).
-        + When creating *Condition*s, ensure to restart River Architect after every single creation of a *Condition* or *Condition* subset. This issue is related to `arcpy`, which will not [register datasets](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/a-quick-tour-of-registering-and-unregistering-data-as-versioned.htm) unless *River Architect* is completely closed. We are developing work-arounds.
+        + [GetStarted](Signposts): When creating *Condition*s, ensure to restart River Architect after every single creation of a *Condition* or *Condition* subset. This issue is related to `arcpy`, which will not [register datasets](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/a-quick-tour-of-registering-and-unregistering-data-as-versioned.htm) unless *River Architect* is completely closed. We are developing work-arounds.
+        + [[ProjectMaker]]: Ensure that the project polygon and the selected habitat condition (from [[SHArC]]) overlap (otherwise, the intersecting dataset is empty).
 
 - **`ERROR 000641: Too few records for analysis.`**
     - *Cause:*   This  `arcpy` error message occurs here when `arcpy.CalculateGeometryAttributes_management` tries to compute the area of an empty shapefile.
