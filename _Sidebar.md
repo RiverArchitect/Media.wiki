@@ -117,6 +117,7 @@
   - [Features](River-design-features)
   - [Lifespans and Return periods](Signposts#ana-flows)
   - [Morphological Units](Signposts#mu)
+  - [Parameter calculation](LifespanDesign#inpras)
   - [Seasonal Habitat Area (SHArea)](SHArC#herunSHArea)
   - [Threshold values (lifespans)](LifespanDesign#modthresh)
 
