@@ -115,6 +115,7 @@
   - [Depth to groundwater](Signposts#d2w)
   - [Detrended DEM](Signposts#det)
   - [Features](River-design-features)
+  - [Lifespans and Return periods](Signposts#ana-flows)
   - [Morphological Units](Signposts#mu)
   - [Seasonal Habitat Area (SHArea)](SHArC#herunSHArea)
   - [Threshold values (lifespans)](LifespanDesign#modthresh)
