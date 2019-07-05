@@ -11,8 +11,7 @@ Feature lifespan and design assessment
 ***
 
 # Parameter hypotheses<a name="par"></a>
-Combinations of recurring parameters determine the lifespans of features. The code analyses the following parameters, where the application order (hierarchy) differs from the alphabetic order for reasons of map integrity (see coding conventions in
-the [Signposts][2]).
+Combinations of recurring parameters determine the lifespans of features. The code analyses the following parameters, where the application order (hierarchy) differs from the alphabetic order for reasons of map integrity (see coding conventions in the [Signposts][2]). **Calculation details** are provided within the [**descriptions for defining threshold values**](LifespanDesign#inpras).
 
 -   `chsi` composite Habitat Suitability Index (dimensionless value between 0 and 1)
 
