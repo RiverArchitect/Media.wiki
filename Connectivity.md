@@ -14,9 +14,11 @@ The *Connectivity* module is used to identify wetted areas that are disconnected
 
 Select a condition and at least one aquatic ambiance (fish species/lifestage as defined in `Fish.xlsx`. Then click the "Run Analysis" button to begin calculations.
 
-Outputs produced are:
+Outputs are stored in `Connectivity\Output\reach_id\`. The outputs produced are:
 
-- `Q_disconnect` map: a raster showing the highest model discharge for which areas are disconnected from the main river channel. Locations that are not disconnected at any modeled discharge are assigned a value of zero. Thus, this map indicates locations and discharges below which stranding risks may occur.
+- `Q_disconnect.tif`: a raster showing the highest model discharge for which areas are disconnected from the main river channel. Locations that are not disconnected at any modeled discharge are assigned a value of zero. Thus, this map indicates locations and discharges below which stranding risks may occur.
+
+- `shortest_paths\`: folder containing a raster for each model discharge indicating the number of pixel steps required to escape to the low flow river mainstem and subject to constraints imposed by the travel thresholds for the selected aquatic ambiance.
 
 More to come...
 
