@@ -42,7 +42,7 @@ Error messages
 
     - *Cause:*   Usage of the wrong python interpreter
     - *Remedy:*
-        + Make sure to use the correct *Python* environment ([see installation guide](https://github.com/RiverArchitect/Welcome/wiki/Installation#install-and-get-started))
+        + Make sure to use the correct *Python* environment ([see installation guide](Installation#install-and-get-started))
         + Make sure that all input Rasters are in *GeoTIFF* format and well placed in the folder `RiverArchitect/01_Conditions/CONDITION/`.
         + Rebooting the system can help in some cases.
 
@@ -160,14 +160,20 @@ Error messages
  - **`ERROR: Could not calculate CellStatistics (Raster comparison).`**
     - *Cause:*   Raised by `compare_raster_set(self, ...)` function of the `arcpyAnalysis()` class in `LifespanDesign/cLifespanDesignAnalysis.py` when the provided it failed to combine the lifespan according to the provided input Rasters (hydraulic or scour fill or morphological units).
     - *Remedy:*  Manually open the input Rasters and ensure that they comply with the requirements stated in the [Conditions / Input Rasters section](Signposts#conditions).
+
+ - **`ERROR: Could not calculate stable grain size Raster for ... .`**
+    - *Cause:*   Error raised by the `ProjectMaker/s30_terrain_stabilization/`'s `main()` function when it cannot calculate the stable grain size for a user-defined minimum (critical) lifespan and *Condition*.
+    - *Remedy:*  Open `RiverArchitect/logfile.log` and verify that the stated source data exist and are not empty (if necessary, open geofiles in *ArcPro* and verify contents).
     
 - **`ERROR: Could not create new project (...)`**
     - *Cause:*   A module cannot find a project for mapping when it tries to open `aprx_origin = arcpy.mp.ArcGISProject(self.ref_lyt_dir + "module_name.aprx")` or when it tries to save a copy of the source project (`aprx_origin.saveACopy(self.output_mxd_dir + "module_name.aprx")`).
     - *Remedy:*  Ensure that the source project `aprx_origin` exists (quoted in ERROR-message brackets) and that the target directory (`to:`) can be accessed (writing rights / close *ArcPro*). If the source project is missing, re-download it from the [source code][sourcecode].
 
  - **`ERROR: Could not create Raster of the project area.`**
-    - *Cause:*   Raised by `set_project_area(self)` of *ProjectMakers*'s `SHArC()` class in `ProjectMaker/cSHArC.py` when it failed to convert the project area shapefile to a Raster, which it needs for limiting spatial calculations to the project extent.
-    - *Remedy:*  Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
+    - *Cause:*   Raised by `set_project_area(self)` of *ProjectMakers*'s `SHArC()` class in `ProjectMaker/cSHArC.py` or the `main()` function in `ProjectMaker/s20_plantings_delineation.py`) when it failed to convert the project area shapefile to a Raster, which it needs for limiting spatial calculations to the project extent.
+    - *Remedy:*
+        + Ensure that the project was correctly delineated ([Project Area Polygon preparation](ProjectMaker#pminp2)).
+        + If the Error message occurred within the terrain stabilization process, either restart the Project creation while propperly implementing the [Project Area Polygon preparation](ProjectMaker#pminp2), OR manually create a project area Raster (save as `ProjectMaker/ProjectName_vXX/Geodata/Rasters/ProjectArea.tif`, where in-values=`Int(1)` and out-values=`NoData`).
     
 - **`ERROR: Could not create sub-condition folder: ... .`**
     - *Cause:*   Raised by `make_sub_condition(...)` (`GetStarted/fSubCondition`) when the defined sub-*Condition* name is invalid.
@@ -183,7 +189,7 @@ Error messages
 
  - **`ERROR: Could not export PDF page no. XX`**
     - *Cause:*   The `make_pdf_maps(self, ...)` function of the `Mapper()` class (`.site_packages/riverpy/cMapper.py`) raises this error when `LifespanDesign/.templates/mapping.inp` or `MaxLifespan/.templates/mapping.inp` contain invalid xy-coordinates (format).
-    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](https://github.com/RiverArchitect/Welcome/wiki/Signposts#inpfile) are correct.
+    - *Remedy:*  Ensure the definitions in [`LifespanDesign/.templates/mapping.inp` and `MaxLifespan/.templates/mapping.inp`](Signposts#inpfile) are correct.
 
 
  - **`ERROR: Could not find / access input Rasters.`**
@@ -205,6 +211,14 @@ Error messages
         + Ensure the correct usage of `.site_packages/templates/Fish.xlsx` ([SHArC Fish section](SHArC#hefish)).
         + Ensure the correct adaptation of `ProjectMaker/.../REACH_stn_assessment_vii.xlsx` ([ProjectMaker's Cost quantity workbook](ProjectMaker#pmcq)).
         + Open `SHArC/SHArea/CONDITION_sharea_FILI.xlsx`, verify the data contents and make sure that the file is not opened in any other program.
+
+ - **`ERROR: Could not find hydraulic Rasters for CONDITION.`**
+    - *Cause:*   Error raised by the `ProjectMaker/s30_terrain_stabilization/`'s `main()` function when it cannot find hydraulic Rasters for the selected lifespan-design condition.
+    - *Remedy:*  Ensure that the hydraulic Rasters used for generating Lifespan and Design Rasters are available in *RiverArchitect*/`01_Conditions/CONDITION/` (also: close all other programs that potentially use these Rasters).
+
+ - **`ERROR: Could not find Lifespan Raster (...).`**
+    - *Cause:*   Error raised by the `ProjectMaker/s30_terrain_stabilization/`'s `main()` function when it cannot find lifespan Rasters.
+    - *Remedy:*  Ensure to run the [[LifespanDesign]] module for the select *Condition* first. The program absolutely requires `Grains / Boulders` (`lf_grains.tif`), and optionally requires `Streamwood` (`lf_wood.tif`) and `Bioengineering (other)` (`lf_bio.tif`).
 
  - **`ERROR: Could not find sheet "extents" in computation_extents.xlsx.`**
     - *Cause:*   Error raised by the `get_reach_coordinates(self, internal_reach_id)` function of the `Read()` class in `RiverArchitect/.site_packages/riverpy/cReachManager.py`) when the `extents` sheet in the reach coordinate workbook (`ModifyTerrain/.templates/computation_extents.xlsx`) could not be read.
@@ -853,13 +867,21 @@ Warning messages
     - *Cause:*  Raised by `ModifyTerrain.__init__()` ( `ModifyTerrain/cModifyTerrain.py`) or the `VolumeAssessment.__init__()` ( `VolumeAssessment/cVolumeAssessment.py`) when the unit system identifier is not either `us` or `si`. The program will use the default unit system (*U.S. customary*).
     - *Remedy:*  This warning message only occurs if the GUI application was changed or when the [*ModifyTerrain*][5] module is externally called with bad argument order. Review the argument order/assignments in the external call`var = mt.ModifyTerrain(condition=..., unit_system=..., ...)`.
 
+ - **`WARNING: Merge operation failed (empty shapefiles?).`**
+    - *Cause:*   Error raised by the `ProjectMaker/s30_terrain_stabilization/`'s `main()` function when the Bioengineering and Angular Boulder shaepfiles for stabilizing the terrain failed.
+    - *Remedy:*  One or both stabilization shapefiles (`ProjectMaker/ProjectName/Geodata/Shaepfiles/Terrain_stab.shp` or `.../Terrain_boulder_stab.shp`) may be empty. Check source data or consider to change the user-defined requried critical lifespan.
+
  - **`WARNING: Non-numeric values in data.`**
     - *Cause:*   Raised by the interpolation functions of the `Interpolator` class (`.site_packages/riverpy/cInterpolator.py`) when the x data points that should get an interpolated y-value are not numeric.
     - *Remedy:*  Check the condition flow duration and / or time duration curve and remove any non-numeric value from the discharge columns.
     
  - **`WARNING: Old logfile is locked [...].`**
     - *Cause:*   Raised by the `logging_start(logfile_name)` function (multiple classes) when the logfiles are locked by another process. The parenthesis `[...]` indicate the concerned run task.
-    - *Remedy:*  Ensure that the logfiles of the concerned module are not opened in any other process/program.
+    - *Remedy:*  Ensure that the logfiles of the concerned module are not opened in any other process or program.
+
+ - **`WARNING: Substituting user-defined crit. lifespan (...) with ....`**
+    - *Cause:*   Error raised by the `ProjectMaker/s30_terrain_stabilization/`'s `main()` function when the user-defined critical lifespan for terrain stabilization does not exaclty correspond to the available hydraulic Rasters defined for the provided *Condition*.
+    - *Remedy:*  Ensure to only use lifespans defined for the provided *Condition* ([cf. definition of flow duration periods](Signposts#ana-flows)).
 
  - **`WARNING: The provided path to Rasters for mapping is invalid. Using templates instead.`**
     - *Cause:*   Raised by the `Mapper()` class in `.site_packages/riverpy/cMapper.py` when it could not process the provided input Raster path.
