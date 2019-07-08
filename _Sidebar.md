@@ -39,13 +39,13 @@
 </p></details>
 
 
-<details><summary>Terraforming</summary><p>
+<details><summary>Morphology (Terraforming)</summary><p>
 
    - [River **Reach** definitions](RiverReaches)
    - [[ModifyTerrain]]
        + [Quick GUIde](ModifyTerrain#mtgui)
-	   + [Threshold-based Grading](ModifyTerrain#mtdemmod)
-	   + [Threshold-based Widening (Broaden)](ModifyTerrain#mtdemmod)
+       + [Threshold-based Grading and Widening (Broaden)](ModifyTerrain#mtdemmod)
+       + [River Builder](RiverBuilder)
        + [Working principle](ModifyTerrain#mtprin)
        + [Code extension and modification](ModifyTerrain#mtcode)
    - [[VolumeAssessment]]
@@ -56,15 +56,15 @@
 </p></details>
 
 
-<details><summary>Eco-Morphology</summary><p>
+<details><summary>Ecohydraulics</summary><p>
 
-   - [SHArC (Seasonal Habitat Area Calculator)](SHArC)
+   - [Seasonal Habitat Area Calculator (SHArC)](SHArC)
        + [Quick GUIde](SHArC#hegui)
        + [Aquatic Ambiances for Fish](SHArC#hefish)
        + [SHArea calculation](SHArC#herunSHArea)
        + [Working principles](SHArC-working-principles#heprin)
        + [Edit Fish template](aqua-modification#hecode)
-   - [Connectivity(Floodplains)](Connectivity)
+   - [Habitat Connectivity](Connectivity)
 
 </p></details>
 
