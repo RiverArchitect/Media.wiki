@@ -115,7 +115,7 @@ The main directory (`/RiverArchitect/`) contains the  program launcher named `St
     [Performs half-automated terrain modifications and calculates excavation / fill volumes of terraforming features.][5]
     -   `Input` folder containing optional modified DEMs for volume difference assessment.
     -   `Output` folder with sub-folders `Rasters` from individual module runs.
-    -   `RiverBuilder` folder contains original [River Builder](RiverBuilder) code and input files, as well as help messages.
+    -   `RiverBuilder` folder contains original [River Builder](RiverBuilder) code (`riverbuilder.r`) and input files, as well as help messages.
     -   `.cache` folder occurs when the module is executed.
     -   `.templates` folder contains the [reach](RiverReaches)-defining workbook `computation_extents.xlsx`.
     -   `cModifyTerrain.py` contains GIS-based functional core for modifying DEM `Raster`s with threshold values ([grading](River-design-features#grade) and [widening](River-design-features#berms)).
