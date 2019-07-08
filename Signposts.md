@@ -195,27 +195,23 @@ The input Rasters need to be in **GeoTIFF** (*.tif*) format, notably, a `raster_
 **Note the importance of `back.tif` for calculation extents.**
 
 # Manual input data preparation<a name="inputs"></a>
-The package does not consider pixels with `noData` values and *River Architect* has its own routines to handle `noData` during the calculation. To ensure computation stability and pertinence, the hydraulic input Rasters (flow depth and flow velocity) need to be fitted manually to assign zero values to `noData` pixels, even in the absence of water. This can be achieved with the following formula either in python using the `arcpy.sa` package or in *ArcPro* using the `Raster Calculator`:\
 
-```python
-Con((IsNull(”hQQQQQQ.tif”)== 1), (IsNull(”hQQQQQQ.tif”)∗ 0), Float(”hQQQQQQ.tif”)) for flow depth and Con((IsNull(”uQQQQQQ.tif”)== 1), (IsNull(”uQQQQQQ.tif”)∗ 0), Float(”uQQQQQQ.tif”))
-```
+Relevant Raster names for calculation are defined in an input file ([`.inp`](#inpfile)) of the [*LifespanDesign*][3] module (input section see for details and definitions). Please note that *.inp* files for lifespan mapping are different from the input (*.txt*) files required for [River Builder](RiverBuilder).
+Sample data representing a patch of a Californian gravel-cobble bed river in 2100 can be downloaded [here](https://github.com/RiverArchitect/SampleData/archive/master.zip). The input file of the sample case is located in `01_Conditions/2100_sample/input_definitions.inp` file. The sample case includes a set of Rasters for flow scenarios corresponding to return periods of < 1.0 (ignored in the input file), 1.0,  ... , 2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, and 50.0 years, as well as a couple of annual discharges for habitat assessments. The according flows are defined in `01_Conditions/2100_sample/flow_definitions.xlsx`, with pre-compiled flow duration curves for whetted area (`alhy`), Chinook salmon juveniles (`chju`), fry (`chfr`), and spawning (`chju`) lifestages that are stored in `00_Flows/2100_sample/flow_duration_FILI.xlsx` (see above [flow definitions](#ana-flows)).
 
-The `QQQQQQ` strings indicate that the formulae need to be applied to all `h` and `u` Rasters.\
-Relevant Raster names for calculation are defined in an input file ([`.inp`](#inpfile)) of the [*LifespanDesign*][3] module (input section see for details and definitions). More Rasters indicating morphological units (e.g., [Wyrick and Pasternack 2014][wyrick14]) or topographic change (e.g., [Carley et al. 2012][carley12]) as well as a detrended digital elevation model (DEM), surface grain size estimate and a depth to groundwater Raster are (optionally) required.\
-*River Architect* can be downloaded with example data. The input files of the example case (defined in the [*.inp* files](#inpfile)) represent a patch of a Californian gravel-cobble bed river in 20XX. The sample case includes a set of Rasters for flood scenarios corresponding to flood return periods of <1.0, 1.0, 1.1, 1.4, 2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0, and 50.0 years, as well as a couple of annual discharges for habitat assessments. The below listed Rasters are available in GeoTIFF format in `01_Conditions/20XX_sample/` for the sample case `condition` = `20XX_sample`. *Italic font* indicates *optional* Rasters, which are, however, recommended to use because they significantly increase the pertinence of lifespan maps; Rasters written in **bold font** font are **required** for *River Architect* to work. The Raster names correspond to the above-described naming conventions.
+The below listed Rasters are available in GeoTIFF format in `01_Conditions/2100_sample/` for the sample case `condition` = `2100_sample`. *Italic font* indicates *optional* Rasters, which are, however, recommended to use because they significantly increase the pertinence of lifespan maps; Rasters written in **bold font** font are **required** for *River Architect* to work. The Raster names correspond to the above-described naming conventions.
 
 | **Flow velocity** | (in fps or m/s) |
 | ---------------------------------- | :--------- |
-| u000530    | for habitat evaluation     |
-| u000622    | for habitat evaluation     |
+| u000300    | lowest     |
+| u000350    | ...     |
 | u......    | ...                        |
-| u166954    | highest                    |
+| u088053    | highest                    |
 | **Flow depth**       | **(in ft or m)** |
-| h000530      | for habitat evaluation   |
-| h000620      | for habitat evaluation   |
+| h000300      | lowest   |
+| h000350      | ...   |
 | h......      | ...                      |
-| h166954      | highest                  |
+| h088053      | highest                  |
 | *Topographic change* | (in ft or m) |
 | dodfill    |average annual deposition height  |
 | dodscour   |average annual scour depths       |
@@ -236,7 +232,11 @@ Relevant Raster names for calculation are defined in an input file ([`.inp`](#in
 | *Wildcard*                         | (0/nodata (= off) and 1 (= on)) |
 | wild         | On/ off values for any purpose to confine analyses |
 
+More Rasters indicating morphological units (e.g., [Wyrick and Pasternack 2014][wyrick14]) or topographic change (e.g., [Carley et al. 2012][carley12]) as well as a detrended digital elevation model (DEM), surface grain size estimate and a depth to groundwater Raster are (optionally) required.
+
 Some parameters, such as the dimensionless bed shear stress or the mobile grain size, can be directly computed from the flow velocity, depth, and present grain size. Additional input Rasters could be used for every parameter to shorten calculation duration, but this approach required large storage capacity on the hard disk and it is less flexible regarding computation methods. Therefore, the *River Architect* uses its own routines for calculating parameters such as the dimensionless bed shear stress or mobile grain sizes.
+
+`NoData` handling: *River Architect* does not consider pixels with `noData` values and has its own routines to handle `noData` during the calculation. 
 
 
 
