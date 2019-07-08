@@ -26,34 +26,34 @@ Welcome to the River Architect ![logo](https://github.com/RiverArchitect/Welcome
          + [Quick GUIde](MaxLifespan#actgui)
          + [Working principles](MaxLifespan#actprin)
          + [Code extension and modification](MaxLifespan#actcode)
-   - Terraforming
+   - Morphology (Terraforming)
        * [River **Reach** definitions](RiverReaches)
        * [[ModifyTerrain]]
            + [Quick GUIde](ModifyTerrain#mtgui)
-           + [Threshold-based Grading](ModifyTerrain#mtdemmod)
-           + [Threshold-based Widening (Broaden)](ModifyTerrain#mtdemmod)
+           + [Threshold-based Grading or Widening (Broaden)](ModifyTerrain#mtdemmod)
+           + [River Builder](RiverBuilder)
            + [Working principle](ModifyTerrain#mtprin)
            + [Code extension and modification](ModifyTerrain#mtcode)
        * [[VolumeAssessment]]
            + [Quick GUIde](VolumeAssessment#gui)
            + [Working principle](VolumeAssessment#vaprin)
            + [Set level of detection](VolumeAssessment#vacode)
-   - Eco-Morphology
-       * Assess habitat with the [`SHArC` module][6]
+   - Ecohydraulics
+       * Assess habitat area with the [`SHArC` module][6]
            + [Quick GUIde](SHArC#hegui)
            + [Define **Aquatic Ambiances** for **Fish**](SHArC#hefish)
            + [**SHArea** calculation](SHArC#herunSHArea)
            + [Working principles](SHArC-working-principles#heprin)
            + [Predefined **Fish** species](SHArC#hefish)
            + [Edit Fish template](aqua-modification#hecode)
-       * Floodplain [[Connectivity]]
-           + Implementation pending.
+       * [Habitat Connectivity](Connectivity)
+           + Wiki pending.
        * Make eco-morphological assessments of river conditions with the [`EcoMorphology` module][60]
            + Implementation pending.
    - [`ProjektMaker`][7] generates cost-benefit plans and tables of river designs
      * [Quick GUIde](ProjectMaker#pmquick)
      * [**Cost** quantity assessment](ProjectMaker#pmcq)
-     * [Ecological benefit assessment (Calculate **SHArea**)](ProjectMaker#pmSHArea)
+     * [Ecological (habitat) benefit assessment (Calculate **SHArea**)](ProjectMaker#pmSHArea)
    - [`Tools`][8] contain beta-version routines (under development)
 1. [FAQ][9]
 1. [Troubleshooting and Error message handling][10]
@@ -68,13 +68,13 @@ Welcome to the River Architect ![logo](https://github.com/RiverArchitect/Welcome
 
 [*River Architect*](https://github.com/RiverArchitect/Welcome/raw/master/docs/RiverArchitect.pdf) serves for the GIS-based planning of habitat enhancing river design features regarding their lifespans, parametric characteristics, optimum placement in the terrain, and ecological benefit. A main graphical user interface (GUI) provides five modules for generating lifespan and design maps, action (optimum lifespan) maps, terrain modification (terraforming) assessment of digital elevation models (DEM), habitat evaluation, and project cost-benefit analyses.
 
-*River Architect* invites to analyses and modifications of the longevity and ecological quality of riverscapes. Different planning bases ("conditions") can be easily created using an introductory module called **[GetStarted](Signposts#getstarted)**. **Lifespan**, **Terraforming** and **Eco-Morphology** assessments can then be created on the basis of the *Conditions*, including the creation of project plans and cost tables with a **Project Maker** module.
+*River Architect* invites to analyses and modifications of the longevity and ecological quality of riverscapes. Different planning bases ("conditions") can be easily created using an introductory module called **[GetStarted](Signposts#getstarted)**. **Lifespan**, **Morphology (Terraforming)** and **Ecohydraulic** assessments can then be created on the basis of the *Conditions*, including the creation of project plans and cost tables with a **Project Maker** module.
 
 [**Lifespan**][3] maps indicate the expected longevity of restoration features as a function of terrain change, morphological characteristics, and 2D hydrodynamic modeling results. **Design maps** are a side product of [lifespan and design mapping][3] and indicate required feature dimensions for stability, such as the minimum required size of angular boulders to avoid their mobilization during floods (more information in [Schwindt et al.2019][11]). **Best lifespan maps** result from the comparison of lifespan and design maps of multiple restoration features and assign features with the highest longevity to each pixel of a raster. Thus, the [**Max Lifespan**][4] module assess optimum features as a function of highest lifespans among comparable feature groups such as terraforming or vegetation planting species.
 
-**Terraforming** includes routines for [**Modifying Terrain**][5] for river restoration purposes. Currently, only basic threshold value-based terrain modifications in terms of [grading](River-design-features#grading) or [widening / broaden rivers](River-design-features#berms) for riparian forest establishment are implemented. A **[[VolumeAssessment]]** module can compares an original (pre-project or pre-terraforming application) and a modified DEM (\"with implementation\" or post-feature application) to determine required earth movement (terraforming volumes) works.
+**Morphology (Terraforming)** includes routines to [**Modify Terrain**][5] for river restoration purposes. Currently, two terrain modification algorithms are implemented: (1) Threshold value-based terrain modifications in terms of [grading](River-design-features#grading) or [widening / broaden rivers](River-design-features#berms) for riparian forest establishment; and (2) [River Builder](RiverBuilder) for the creation of synthetic river valley. A **[[VolumeAssessment]]** module can compares an original (pre-project or pre-terraforming application) and a modified DEM (\"with implementation\" or post-feature application) to determine required earth movement (terraforming volumes) works.
 
-**Eco-Morphology** assessments include the evaluation of the ecohydraulic state and connectivity of riverscapes. The **[[SHArC]]** (Seasonal Habitat Area Calculator) module applies user-defined flows (discharges) for the spatial evaluation of the habitat suitability index (*HSI*) in terms of Seasonal Habitat Area (SHArea). The hydraulic habitat suitability results from 2D hydrodynamic numerical model outputs of flow depth and velocity. In addition, a  \"cover\" option can be used to assess ecohydraulic effects of cobble, boulder, vegetation, and streamwood. The **[[Connectivity]]** module provides insights into the connection of wetted areas on floodplains and how these may be improved to enhance the survivorship of fry / juvenile fish.
+**Ecohydraulics** assessments include the evaluation of the ecohydraulic state and connectivity of riverscapes. The **[Habitat Area](SHArC)** (Seasonal Habitat Area Calculator) module applies user-defined flows (discharges) for the spatial evaluation of the habitat suitability index (*HSI*) in terms of Seasonal Habitat Area (SHArea). The hydraulic habitat suitability results from 2D hydrodynamic numerical model outputs of flow depth and velocity. In addition, a  \"cover\" option can be used to assess ecohydraulic effects of cobble, boulder, vegetation, and streamwood. The **[Habitat Connectivity](Connectivity)** module provides insights into the connection of wetted areas on floodplains and how these may be improved to enhance the survivorship of fry / juvenile fish.
 
 The [**Project Maker**][7] module creates preliminary construction plans and evaluates the costs for gain in usable habitat for target fish species and lifestages. A unit cost workbook provides relevant costs and the gain in usable habitat area results from the *SHArC* module.
 
@@ -119,13 +119,13 @@ The procedure of project design following the flowchart involves the following s
 
 7.  Iterative terraforming (if relevant):
 
-    -   Use the [*ModifyTerrain*][5] module for systematic terrain [grading](River-design-features#grading) or [broaden the river bed](River-design-features#berms), however, adaptations are required and computer-aided design must be manually applied to modify the initial (pre-project) DEM, where the [*Tools*][8] may provide assistance for designing self-sustaining pool-riffle channels.
+    -   Use the [*ModifyTerrain*][5] module for creating synthetic river valley with [River Builder](RiverBuilder); or apply threshold value-based terrain [grading](River-design-features#grading) or [broadening of the river bed](River-design-features#berms). *Please note that both routines require post-processing with computer-aided design (translation into real world coordinates and / or edge smoothing).*
 
     -   Re-compile the flow depth and velocity maps (re-run 2D model) with the modified DEM.
 
     -   Verify the suitability of the modified DEM (e.g., barrier height to ensure flood safety and habitat suitability with the [[SHArC]] module); if the verification show weaknesses adapt the terraforming and re-compile the flow depth and velocity maps until terraforming is satisfactory.
 
-    -   Use the *[[VolumeAssessment]]* module (Terraforming tab) to compare pre- (initial) and post-project (modified) DEMs for determining required excavation and fill volumes.
+    -   Use the *[[VolumeAssessment]]* module (Morphology tab) to compare pre- (initial) and post-project (modified) DEMs for determining required excavation and fill volumes.
 
 8.  Apply the [*LifespanDesign*][3] module to [vegetation plantings](River-design-features#plants) and [(other) bioengineering features](River-design-features#bioeng) based on the terraformed DEM (or the original / initial DEM if no terraforming applies).
 
@@ -140,7 +140,7 @@ The procedure of project design following the flowchart involves the following s
 
 13. Use the *[[ProjectMaker]]* to calculate costs, the net gain in SHArea, and their ratio as a metric defining the project trade-off.
 
-The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4], [*ModifyTerrain*][5], [[VolumeAssessment]], [*SHArC*][6], and [*ProjectMaker*][7] modules are explained on their own Wiki pages. The differentiation between [terraforming (framework)](River-design-features#featoverview), [vegetation plantings and other bioengineering](River-design-features#featoverview), and [connectivity features](River-design-features#featoverview) is described within the [LifespanDesign Wiki](River-design-features). The [[Installation]] Wiki pages describe the propper installation, file organization and environment of *River Architect*.
+The working principles of the [*LifespanDesign*][3], [*MaxLifespan*][4], [*ModifyTerrain*][5], [[*VolumeAssessment*]], [*SHArC*][6], and [*ProjectMaker*][7] modules are explained on their own Wiki pages. The differentiation between [terraforming (framework)](River-design-features#featoverview), [vegetation plantings and other bioengineering](River-design-features#featoverview), and [connectivity features](River-design-features#featoverview) is described within the [LifespanDesign Wiki](River-design-features). The [[Installation]] Wiki pages describe the propper installation, file organization and environment of *River Architect*.
 
 ***
 
