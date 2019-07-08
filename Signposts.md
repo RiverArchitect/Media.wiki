@@ -17,8 +17,8 @@
 
 ![ragui](https://github.com/RiverArchitect/Welcome/raw/master/images/gui_start.PNG)
 
-Basically, a *Condition* is a folder filled with Rasters that represent a temporal snapshot (situation) of a river. *Conditions* are stored in `RiverArchitect/01_Conditions/`. For example, if the goal is to assess feature lifespans based on the situation in the year 2008, the condition folder name may be `2008` and the Raster input folder is `RiverArchitect/01_Conditions/2008/`.
-The *Condition* name may NOT include any SPACE character and good practice is that the first 4 characters are a 4-digit year.
+A *Condition* is a folder filled with Rasters that represent a temporal snapshot (situation) of a river. *Conditions* are stored in `RiverArchitect/01_Conditions/`. For example, if the goal is to assess feature lifespans based on the situation in the year 2008, the condition folder name may be `2008` and the corresponding folder is `RiverArchitect/01_Conditions/2008/`.
+The *Condition* name may NOT include any SPACE character and good practice is that the first 4 characters represent a 4-digit year.
 All other modules build on the data provided in `RiverArchitect/01_Conditions/` and the modules create output folders beginning with the defined *Condition* name and ending with specifiers such as [feature layer](River-design-features), [reach](ModifyTerrain#mtsetreaches), or fish ([see bottom of HHSI output descriptions](SHArC#hemakehsi)) information.
 
 The *Get Started*-tab buttons invite the user to create conditions from scratch, populate (new) conditions, and make spatial subsets. Every button opens up a new window with the following options:
@@ -59,7 +59,7 @@ Once the input is defined, clicking on the `CREATE CONDITION` button will create
 
 - `scour.tif` is topographic change Raster indicating annual terrain erosion rates, which are required by the [[LifespanDesign]], and indirectly, the [[MaxLifespan]] and [[ProjectMaker]] modules.
 
-- `vaQQQQQQ.tif` are flow velocity direction rasters required by the [[Connectivity]] module. [Read more about file name conventions.](#terms)
+- `vaQQQQQQ.tif` are flow velocity direction rasters required by the [Habitat Connectivity](Connectivity) module. [Read more about file name conventions.](#terms)
 
 The flow depth and velocity Rasters may require manual renaming to adapt to the [Raster name conventions](#terms). Subsequently, populating the created *Condition* is strongly recommended
 
@@ -117,7 +117,7 @@ If a shapefile is selected:
  - River Architect automatically uses the `gridcode` Field in the Shapefile\'s Attribute Table.
  - If the `gridcode` Field cannot be found, the third Field or the `FID` Field is used. (in that order). Note that the enforced usage of the `FID` Field may cause errors later on.
  - Ensure that the `gridcode` / third Field contains On-Off Integers only, where 0=Outside and 1=Inside boundary. 
- - **Restart River Architect to create multiple subsets.** This issue is related to `arcpy`, which will not [register datasets](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/a-quick-tour-of-registering-and-unregistering-data-as-versioned.htm) unless *River Architect* is completely closed. We are developing work-arounds.
+ - **Restart River Architect to create multiple subsets.** This issue is related to `arcpy`, which will not release the new datasets unless *River Architect* is closed ([otherwise there will be an error missage refering to registering datasets](https://pro.arcgis.com/en/pro-app/help/data/geodatabases/overview/a-quick-tour-of-registering-and-unregistering-data-as-versioned.htm)) We are developing work-arounds.
 
 If a Raster is selected:
  - Ensure that the Raster contains On-Off Integers only, where 0=Outside and 1=Inside boundary.
