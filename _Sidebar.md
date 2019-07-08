@@ -46,8 +46,6 @@
        + [Quick GUIde](ModifyTerrain#mtgui)
        + [Threshold-based Grading and Widening (Broaden)](ModifyTerrain#mtdemmod)
        + [River Builder](RiverBuilder)
-       + [Working principle](ModifyTerrain#mtprin)
-       + [Code extension and modification](ModifyTerrain#mtcode)
    - [[VolumeAssessment]]
        + [Quick GUIde](VolumeAssessment#gui)
        + [Working principle](VolumeAssessment#vaprin)
