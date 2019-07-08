@@ -44,7 +44,7 @@ Changes in this workbook should limit to cells with `INPUT`-type formatting and 
 
 -   **Other bioengineering features** have a direct effect on habitat suitability and stabilize terrain modifications (framework features). These features are considered:
     -   Streamwood, engineered log jams (ELJ) and large woody material (LWM) placement including rootstocks (*shortname: elj*)
-    -   Angular boulders (rocks), representative for bolder or rock placements (*shortname: rocks*)
+    -   Grains / Boulders (angular), representative for coarse material placement (*shortname: grains*)
     -   Other soil-bioengineering for terrain (slope) stabilization comprises for instance brush layers and / or fascines (*shortname: bio*)
 
 -   **Connectivity features** enhance the stability of (artificial) river systems that result from the above feature applications:
@@ -57,13 +57,11 @@ Changes in this workbook should limit to cells with `INPUT`-type formatting and 
 In addition, the *River Architect* provides the option of limiting restoration feature maps to zones of low habitat suitability (see details in the descriptions of the [*SHArC*][6] module).
 
 
-
-
 # Predefined features and hypotheses<a name="feat"></a>
 
-The *River Architect* package applies the following hypothesis to habitat enhancement features referring to a sample case at the lower Yuba River in its 2017-condition (cf. [Schwindt et al. 2019][schwindt19]). For the topographic change, scour and fill rates are considered over a 3-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The sample case stores the below-stated threshold parameters in `RiverArchitect/LifespanDesign/.templates/threshold_values.xlsx`.
+The standard installation of *River Architect* comes with a set of pre-defined river design features (cf. [Schwindt et al. 2019][schwindt19]). For topographic change, scour and fill rates are considered over a 3-year observation period (2008 to 2014, see [Weber and Pasternack 2017][weber17]). The following hypotheses apply to the pre-defined features.
 
-## Angular boulders (rocks) and grain mobility<a name="rocks"></a>
+## Grains, Angular boulders and grain mobility<a name="rocks"></a>
 
 The punctual placing of boulders and comprehensive rock cover is referred to as "angular boulders" for stabilizing banks or erosion-prone surfaces (e.g., [Maynord and Neill 2008][maynord08]). The mobility of the present terrain refers to the present grain size and indicates the necessity of boulder placement on the basis of lifespan maps. The required minimum diameter for boulders or mobile grains results from the spatial evaluation of *D<sub>cr</sub>* on mobile grain design maps, where the following parameters apply:
 
@@ -78,10 +76,10 @@ The punctual placing of boulders and comprehensive rock cover is referred to as 
 
 The minimum required grain sizes are determined in a two-way analysis (i.e., two minimum angular boulders (rocks) size maps are produced based on the highest discharge where hydraulic data is available):
 
-1.  `ds_rocks_Dcr` is a derivative of the Gauckler-Manning-Strickler formula using [Manning\'s *n*][manningsn]:\
+1.  `ds_grains_Dcr` is a derivative of the Gauckler-Manning-Strickler formula using [Manning\'s *n*][manningsn]:\
     *D<sub>cr</sub>* =  *SF* *· u<sup>2</sup> · n<sup>2</sup>* / *\[(s - 1) · h<sup>1/3</sup> · &tau;<sub>\*,cr</sub> \]*
 
-2.  `ds_rocks_Dcr` is a derivative of the Chézy formula using the energy slope:\
+2.  `ds_grains_Dcr` is a derivative of the Chézy formula using the energy slope:\
     *D<sub>cr</sub>* = *SF* *· h · S<sub>e</sub>* / *\[(s - 1) · &tau;<sub>\*,cr</sub> ]*
 
 where:
