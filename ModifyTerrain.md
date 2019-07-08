@@ -1,31 +1,24 @@
-Modification of terrain (terraforming) 
+Modify Terrain (terraforming) 
 ======================================
 - [Introduction to the ModifyTerrain module](#mtintro)
 - [Quick GUIde to terrain modifications](#mtquick)
-  * [Main window](#mtgui)
-  * [Input: Set Reaches](#mtsetreaches)
-  * [Input: Set Condition](#mtinp)
-  * [Input: Widen and Grading options](#mtdemmod)
+- [Threshold value-based terraforming (widening and grading)](#mtdemmod)
   * [Run](#mtrun)
   * [Alternative run options](#mtaltrun)
   * [Output](#mtoutput)
-  * [Mapping](#mtmap)
-- [Working principles](#mtprin)
-- [Code modification](#mtcode)
+  * [Working principles](#mtprin)
+  * [Code modification](#mtcode)
+- [River Builder](RiverBuilder)
+
 ***
 
 # Introduction<a name="mtintro"></a>
 
-The *ModifyTerrain* module can remodel the terrain DEM according to [widen (berm setback)](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#berms) and [grading](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#grading) threshold values to enable plantings. While the input DEMs are not necessarily required to be part of a *River Architect* [*Condition*](Signposts#conditions), the definition of [*Condition*](Signposts#conditions)s is still required because the module uses maximum lifepsan maps and depth to groundwater Rasters. The module produces modified Raster DEMs, and `pdf`-maps. This wiki explains the module application in the following sections:
-
- - [Quick Guide](#mtquick) to the application of the GUI with descriptions of input requirements and output descriptions.
-
- - [Outputs](#mtoutput).
-
- - [Code conventions and extension](#mtcode).
+The *ModifyTerrain* module can (re)model existing terrain DEMs based on threshold values or using the [River Builder](RiverBuilder) [R](https://www.r-project.org/) package.
+Threshold value-based terraforming uses DEMs of existing rivers and applies either  [widening (berm setback)](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#berms) or [grading](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#grading), primarily to enable plant survival (for [phreatophytes](https://en.wikipedia.org/wiki/Phreatophyte)). While the input DEMs are not necessarily required to be part of a *River Architect* [*Condition*](Signposts#conditions), the definition of [*Condition*](Signposts#conditions)s is still required because the module uses maximum lifespan maps and depth to groundwater Rasters to identify candidate pixels for terraforming.
 
 
-# Quick GUIde to terrain assessment<a name="mtquick"></a>
+# Quick GUIde to terrain modifications<a name="mtquick"></a>
 ## Main window set-up and run<a name="mtgui"></a>
 
 The GUI start-up takes a couple of seconds because the module updates reach information from a spreadsheet until the following window opens.
@@ -42,8 +35,9 @@ This module enables analysis for specific [river reaches](RiverReaches), which c
 
 For terrain modifications, the module requires an input topo (DEM), which it looks up in the `RiverArchitect/LifespanDesign/Input/CONDITION/` directory by default. The input directory can be modified by clicking on the "Change input DEM directory (optional)" button. Note that the input folder needs to contain a *GeoTIFF* DEM Raster with the name `dem`; other Raster names are not recognized and the input `dem` is crucial for any operation of the module.
 
-## Input: Widen and Grading options<a name="mtdemmod"></a>
+# Threshold value-based terraforming: Widening and Grading options<a name="mtdemmod"></a>
 
+## Introduction
 The ["Widen"](River-design-features#berms) and ["Grading"](River-design-features#grading) features use the maximum required distance to the groundwater table, which is admissible for plantings. These threshold values are defined in the [*LifespanDesign*][3] module's workbook `RiverArchitect/LifespanDesign/Input/.templates/threshold_values.xlsx`. The prior run of the [*MaxLifespan*][4] module is required to enable *ModifyTerrain* reading Rasters containing the keywords `grade` or `widen` from the folder `RiverArchitect/MaxLifespan/Output/Rasters/CONDITION/`. Moreover, a depth to groundwater table Raster (*GeoTIFF* format) with the name [`d2w.tif`](Signposts#make-depth-to-groundwater-rasters) is required in the directory `RiverArchitect/01_Conditions/CONDITION/` (use the [Get Started](Signposts#getstarted)'s [`Populate Condition`](Signposts#pop-condition) function to create a depth to the groundwater Raster).\
 The directory of maximum lifespan and depth to groundwater Rasters can be modified by clicking on the `Change feature max. lifespan Raster directory (optional)` button. This directory needs to contain *GeoTIFF*-Rasters, which have the keywords `grade` or `widen` in their filename.
 
@@ -89,7 +83,7 @@ Please note that automated mapping is currently deactivated for the *ModifyTerra
  - `volumes_grade_neg` for mapping the terrain differences of parametrically (threshold-based) floodplain [grading](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#grading) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
  - `volumes_widen_neg` for mapping the terrain differences of parametrically (threshold-based) river [widening](https://github.com/RiverArchitect/Welcome/wiki/River-design-features#berms) within the [[ModifyTerrain]] module (only excavation `neg` is meaningful)
 
-# Working principles<a name="mtprin"></a>
+## Working principles<a name="mtprin"></a>
 
 The module can lower the terrain for grading and/or widen features to make relevant areas adequate for plantings. It looks up the maximum possible depth to groundwater for the considered planting types in `RiverArchitect/LifespanDesign/Input/.templates/threshold_values.xlsx`, cells `J6:M6`. The required lowering *dz* results from the minimum depth
 to groundwater value of the latter cells:\
@@ -99,7 +93,7 @@ The `condition` DEM (`act_dem`) is lowered using the `arcpy`'s spatial analyst:\
 
 
 
-# Code modification: Add routines for automated DEM modification<a name="mtcode"></a>
+## Code modification: Add routines for automated DEM modification<a name="mtcode"></a>
 
 
 Other routines for the automated generation of modified terrains can be added as follows:
@@ -190,6 +184,9 @@ Note:
 
 4.  The adapted code can now be executed using the [alternative run options](#mtaltrun), where `feature_ids = ["shortname of new feature"]`.\
     *Hint:* The new method can also be implemented in the GUI by adding `self.featmenu.add_command(label="New Feature", command=lambda: self.define_feature("new ID")` to `def __init__(...)` of the `FaGui()` class in the file `modify_terrain_gui.py`. This requires adding an `if not(feature_id == "new ID"): ... else: ...` statement in the `self.define_feature` function according to the function environment.
+    
+# River Builder
+[Continue reading on *River Builder*'s own Wiki page](RiverBuilder).
 
 [1]: https://github.com/RiverArchitect/Welcome/wiki/Installation
 [2]: https://github.com/RiverArchitect/Welcome/wiki/Signposts
