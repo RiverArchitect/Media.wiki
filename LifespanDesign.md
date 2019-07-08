@@ -44,7 +44,7 @@ To begin with lifespan/design mapping, click on the drop-down menu "Add Features
 
 ## Input: Condition and preparation of Rasters<a name="inpras"></a>
 The names of input Raster files are defined in a proper file format (*.inp*), which can be changed directly from the GUI button "Modify Raster input". The *.inp* files indicate after the `#` if it requires a single Raster name only (`STRING`) or a list of Rasters (min. two Rasters, `LIST`). _The extension **.tif** is not required for in the Raster names._\
-The maximum number of hydraulic Rasters is unlimited. The lifespans related to the hydraulic Rasters are also defined in the [separate *.inp* file](Signposts#inpfile). The [Get Started](Signposts#inpfile) module provides routines for setting up input files that must be stored as `RiverArchitect/01_Conditions/CONDITION/input_definitions.inp` for every *Condition*.\
+The maximum number of hydraulic Rasters is unlimited. The lifespans related to the hydraulic Rasters are also defined in the [separate *.inp* file](Signposts#inpfile). The [Get Started](Signposts#inpfile) module provides routines for setting up input files that must be stored as `RiverArchitect/01_Conditions/CONDITION/input_definitions.inp` for every [*Condition*](Signposts#conditions).\
 Modifications of [map extents](Signposts#inpmaps) can be made by clicking on the "Modify map extent" button or (un-)check the `Limit computation extent to background (back.tif) Raster` box.
 
 
@@ -165,7 +165,7 @@ Once the module is imported three methods are available and their use is intende
 
 The following steps illustrate the application for creating Rasters.
 
--   Basic execution: `fa.Raster_maker("condition")`, for example: `fa.Raster_maker("2008_rrr")`
+-   Basic execution: `fa.raster_maker("condition")`, for example: `fa.Raster_maker("2008_rrr")`
 
 -   The code is now running (this takes two to four hours) and it will prompt its activities.
 
@@ -215,7 +215,7 @@ The second alternative run option for the *LifespanDesign* module is to run it a
 
 6.  The program is now running (this takes time) and it will prompt when it finished.
 
-Calling the module as `.py` script may cause errors because of differences between path interpretation methods and it is limited to the creation of Rasters only. Therefore, the fastest and most consistent way for using the `feature_analysis` module is to import it as above described.
+Calling the module as `.py` script may cause errors because of differences between path interpretation methods and it is limited to the creation of Rasters only. Therefore, the fastest and most consistent way for using the `feature_analysis` script is to import it as above described.
 
 ## Output<a name="output"></a>
 
